@@ -382,8 +382,10 @@ $('#req').addEventListener('submit',async e=>{e.preventDefault();const f=e.targe
  const body=Object.entries(data).map(([k,v])=>k+': '+v).join('\n');
  const btn=$('#send');btn.disabled=true;btn.textContent='Enviando…';
  let ok=false;
- try{const r=await fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...data,_subject:'Nueva solicitud: '+svc+' — '+nom,_replyto:em,_template:'table',_captcha:'false'})});
+ const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),15000);
+ try{const r=await fetch('https://formsubmit.co/ajax/d650bdb1d734ad7bbbf220980dcf7a5a',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...data,_subject:'Nueva solicitud: '+svc+' — '+nom,_replyto:em,_template:'table',_captcha:'false'})});
   const j=await r.json().catch(()=>({}));ok=r.ok&&String(j.success)!=='false'}catch(_){ok=false}
+ clearTimeout(timer);
  btn.disabled=false;btn.textContent='Enviar solicitud';
  const out=$('#out');
  if(ok){f.hidden=true;out.innerHTML=`<div class="status reveal"><h3>¡Solicitud enviada!</h3><p class="lead">Gracias, ${esc(nom)}. Te responderemos a ${esc(em)} lo antes posible.</p></div>`;return}
