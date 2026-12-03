@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cross Corp</title>
+<meta name="description" content="Cross Corp: páginas web, tiendas online y sistemas a medida.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%23111'/%3E%3Cpath d='M60 26L94 88H26Z' fill='%23fff'/%3E%3Cpath d='M38 47L82 91M82 47L38 91' stroke='%23111' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sobria, segura, de estudio; pocas palabras, mucho aire.
+   IDEA: la marca es un triángulo cortado por una X; la página se arma con esos cortes.
+   PICTURE: campo animado de triángulos que se cortan + vitrina de plantillas en movimiento.
+   COLOUR and TYPE: blanco y negro puros; Space Grotesk para títulos, Inter para texto.
+   LAYOUT: bandas a todo el ancho, contenido hasta 1240px, formulario en una columna tranquila. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f4f4f4);--mute:light-dark(#5c5c5c,#a3a3a3);--line:light-dark(#e3e3e3,#2a2a2a);--soft:light-dark(#f4f4f4,#171717);--inv:light-dark(#ffffff,#0e0e0e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.wm{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(40px,6.4vw,84px);line-height:1;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(32px,4vw,52px);line-height:1.05;font-weight:700;text-wrap:balance}
+h3{font-size:20px;line-height:1.2;font-weight:500}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,8vw,120px) max(5vw,16px)}
+.lead{font-size:17px;color:var(--mute);max-width:56ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:500 16px Inter,sans-serif;text-decoration:none;border:1px solid var(--ink);cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.btn.solid{background:var(--ink);color:var(--inv)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{transform:translateY(-2px)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.wm{font-size:22px;line-height:1;white-space:nowrap}.wm b{font-weight:700}.wm span{font-weight:400}
+.o{display:inline-block;width:.7em;height:.72em;margin:0 .035em;border:.075em solid currentColor;border-radius:50%;position:relative;vertical-align:baseline}
+.o::after{content:"";position:absolute;left:50%;top:50%;width:.13em;height:.13em;margin:-.065em 0 0 -.065em;border-radius:50%;background:currentColor}
+.links{display:flex;gap:28px;align-items:center}
+.links a{text-decoration:none;color:var(--mute);font-size:15px}.links a:hover{color:var(--ink)}
+.links .btn{color:var(--inv);min-height:42px;padding:0 18px;font-size:15px}
+@media(max-width:860px){.links a:not(.btn){display:none}}
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.hero .wrap{position:relative;display:grid;gap:28px;padding:clamp(80px,13vw,170px) max(5vw,16px) clamp(64px,9vw,120px);max-width:1240px}
+.hero h1 .x{display:inline-block;width:.78em;height:.78em;vertical-align:-.04em}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;color:var(--mute);font-size:14px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--bg)}
+/* servicios */
+.sec-head{display:grid;gap:14px;margin-bottom:48px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.svc{background:var(--bg);padding:36px 32px;display:grid;gap:14px;align-content:start;transition:background .3s}
+.svc:hover{background:var(--soft)}
+.svc svg{width:44px;height:44px}
+.svc ul{margin:6px 0 0;padding:0;list-style:none;color:var(--mute);font-size:15px;display:grid;gap:6px}
+.svc li::before{content:"—  ";color:var(--ink)}
+@media(max-width:900px){.grid3{grid-template-columns:minmax(0,1fr)}}
+/* plantillas */
+.dark{background:#0e0e0e;color:#f4f4f4}
+.dark .lead{color:#a3a3a3}
+.rail-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:40px}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid #444;background:transparent;color:#f4f4f4;font-size:20px;cursor:pointer}
+.arrows button:hover{background:#f4f4f4;color:#0e0e0e}
+.rail{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;scrollbar-width:thin}
+.tpl{flex:0 0 min(440px,82vw);scroll-snap-align:start;display:grid;gap:14px}
+.tpl figcaption{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:#a3a3a3}
+.tpl figcaption b{color:#f4f4f4;font-weight:500}
+.tpl{margin:0}
+.shot{height:300px;border-radius:14px;overflow:hidden;background:#fff;color:#111;border:1px solid #2a2a2a;display:grid;grid-template-rows:28px 1fr}
+.bar{background:#ececec;display:flex;align-items:center;gap:6px;padding:0 12px}
+.bar i{width:8px;height:8px;border-radius:50%;background:#c9c9c9}
+.bar em{margin-left:10px;font:11px Inter;color:#777;font-style:normal;background:#fff;border-radius:6px;padding:1px 10px}
+.view{overflow:hidden;position:relative}
+.scrl{animation:pan 14s ease-in-out infinite alternate}
+@keyframes pan{0%,12%{transform:translateY(0)}88%,100%{transform:translateY(calc(-100% + 272px))}}
+.m{padding:14px 16px;display:grid;gap:10px}
+.mr{display:flex;justify-content:space-between;align-items:center;font:600 11px Inter}
+.mr span{display:flex;gap:10px;font-weight:400;color:#777}
+.blk{background:#eee;border-radius:8px}
+.k{background:#111;color:#fff}
+.ttl{font:700 20px/1.05 "Space Grotesk";letter-spacing:-.02em}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ln{height:6px;border-radius:3px;background:#ddd}
+.pill{display:inline-block;background:#111;color:#fff;border-radius:99px;font:500 10px Inter;padding:4px 10px;width:max-content}
+/* proceso */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;counter-reset:s}
+.step{border-top:1px solid var(--ink);padding-top:20px;display:grid;gap:10px}
+.step p{color:var(--mute);font-size:15px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+/* formulario */
+.form-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(32px,6vw,96px);align-items:start}
+@media(max-width:900px){.form-wrap{grid-template-columns:minmax(0,1fr)}}
+.side{display:grid;gap:24px;position:sticky;top:100px}
+@media(max-width:900px){.side{position:static}}
+.contact-list{display:grid;gap:0;border-top:1px solid var(--line)}
+.contact-list a{display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:15px}
+.contact-list a span{color:var(--mute)}
+.contact-list a:hover b{text-decoration:underline}
+form{display:grid;gap:28px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:12px}
+legend{font:500 18px "Space Grotesk";margin-bottom:12px;padding:0}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt label{display:flex;align-items:center;gap:10px;min-height:52px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;cursor:pointer;font-size:15px;line-height:1.3;transition:border-color .2s,background .2s}
+.opt label::before{content:"";flex:none;width:16px;height:16px;border:1.5px solid var(--mute);border-radius:50%}
+.opt input[type=checkbox]+label::before{border-radius:4px}
+.opt input:checked+label{border-color:var(--ink);background:var(--soft)}
+.opt input:checked+label::before{background:var(--ink);border-color:var(--ink);box-shadow:inset 0 0 0 3px var(--bg)}
+.opt input:focus-visible+label{outline:2px solid var(--ink);outline-offset:2px}
+.big .opt label{min-height:88px;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding:16px 18px}
+.big .opt label::before{display:none}
+.big .opt label b{font:500 17px "Space Grotesk"}
+.big .opt label small{color:var(--mute);font-size:13px}
+.reveal{display:grid;gap:28px;animation:in .45s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:600px){.fields{grid-template-columns:minmax(0,1fr)}}
+.f{display:grid;gap:6px}.f.full{grid-column:1/-1}
+.f label{font-size:14px;color:var(--mute);white-space:nowrap}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px 14px;min-height:48px}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink)}
+.hp{position:absolute;left:-9999px}
+.note{font-size:13px;color:var(--mute)}
+.status{border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;gap:12px;background:var(--soft)}
+.status pre{white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;margin:0;max-height:240px;overflow:auto}
+.status .cta .btn{min-height:44px}
+.err{color:light-dark(#b42318,#ff8a80);font-size:14px}
+/* marquee */
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:22px 0}
+.marq div{display:flex;gap:48px;width:max-content;animation:mq 38s linear infinite;font:500 clamp(22px,3vw,34px) "Space Grotesk";letter-spacing:-.02em;white-space:nowrap}
+.marq svg{width:.8em;height:.8em;align-self:center}
+@keyframes mq{to{transform:translateX(-50%)}}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding:40px max(5vw,16px);max-width:none}
+footer nav{position:static;background:none;border:0;backdrop-filter:none;display:flex;flex-wrap:wrap;gap:22px}
+footer nav a{text-decoration:none;color:var(--mute);font-size:14px}footer nav a:hover{color:var(--ink)}
+.small{font-size:13px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<mask id="cut"><rect width="120" height="120" fill="#fff"/><path d="M30 44L90 104M90 44L30 104" stroke="#000" stroke-width="5"/></mask>
+<symbol id="mark" viewBox="0 0 120 120"><path d="M60 14L108 100H12Z" fill="currentColor" mask="url(#cut)"/></symbol>
+</defs>
+</svg>
+
+<nav aria-label="Principal">
+<div class="wrap">
+<a class="brand" href="#inicio" aria-label="Cross Corp, inicio">
+<svg width="30" height="30" aria-hidden="true"><use href="#mark"/></svg>
+<span class="wm"><b>CROSS</b><span>C<i class="o"></i>RP</span></span>
+</a>
+<div class="links">
+<a href="#servicios">Servicios</a>
+<a href="#plantillas">Plantillas</a>
+<a href="#proceso">Proceso</a>
+<a href="#contacto">Contacto</a>
+<a class="btn solid" href="#solicitar">Solicitar servicio</a>
+</div>
+</div>
+</nav>
+
+<header class="hero" id="inicio">
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="wrap">
+<h1>Construimos la web<br>y los sistemas que<br>tu negocio necesita.</h1>
+<p class="lead">Páginas web, tiendas online y sistemas a medida. Diseño limpio, código propio y un equipo que te acompaña desde la idea hasta el lanzamiento.</p>
+<div class="cta">
+<a class="btn solid" href="#solicitar">Solicitar servicio</a>
+<a class="btn ghost" href="#plantillas">Ver plantillas</a>
+</div>
+<div class="chips"><span>Páginas web</span><span>Tiendas online</span><span>Sistemas de gestión</span><span>Dominio y correo</span></div>
+</div>
+</header>
+
+<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+
+<section class="band" id="servicios">
+<div class="wrap">
+<div class="sec-head">
+<h2>Qué hacemos</h2>
+<p class="lead">Tres formas de llevar tu negocio a lo digital. Cada proyecto parte de lo que realmente necesitas.</p>
+</div>
+<div class="grid3">
+<article class="svc">
+<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="8" width="36" height="28" rx="3"/><path d="M4 15h36M10 22h14M10 28h20"/></svg>
+<h3>Páginas web</h3>
+<p class="lead">Sitios corporativos, landing pages y portafolios rápidos, que se ven bien en el celular y aparecen en Google.</p>
+<ul><li>Diseño a medida</li><li>Formularios y WhatsApp</li><li>SEO básico incluido</li></ul>
+</article>
+<article class="svc">
+<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 12h28l-3 18H11z"/><circle cx="15" cy="36" r="2"/><circle cx="30" cy="36" r="2"/><path d="M4 7h4l1 5"/></svg>
+<h3>Tiendas online</h3>
+<p class="lead">Catálogo, carrito y pagos en línea para vender las 24 horas, con un panel simple para administrar tus productos.</p>
+<ul><li>Pagos y despacho</li><li>Control de stock</li><li>Cupones y ofertas</li></ul>
+</article>
+<article class="svc">
+<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="6" width="36" height="32" rx="3"/><path d="M4 14h36M16 14v24M21 22h14M21 28h10"/></svg>
+<h3>Sistemas a medida</h3>
+<p class="lead">Inventario, ventas, reservas, clientes o lo que tu operación necesite, en un sistema hecho para tu forma de trabajar.</p>
+<ul><li>Usuarios y permisos</li><li>Reportes y exportación</li><li>Acceso desde cualquier lugar</li></ul>
+</article>
+</div>
+</div>
+</section>
+
+<section class="band dark" id="plantillas">
+<div class="wrap">
+<div class="rail-head">
+<div class="sec-head" style="margin:0">
+<h2>Plantillas y ejemplos</h2>
+<p class="lead">Puntos de partida que adaptamos a tu marca. Desliza para verlos.</p>
+</div>
+<div class="arrows"><button type="button" id="prev" aria-label="Anterior">←</button><button type="button" id="next" aria-label="Siguiente">→</button></div>
+</div>
+<div class="rail" id="rail" tabindex="0" aria-label="Plantillas"></div>
+<p class="small" style="margin-top:20px;color:#8a8a8a">Diseños de muestra para ilustrar estilos; cada proyecto se hace a medida.</p>
+</div>
+</section>
+
+<section class="band" id="proceso">
+<div class="wrap">
+<div class="sec-head"><h2>Cómo trabajamos</h2></div>
+<div class="steps">
+<div class="step"><h3>Conversamos</h3><p>Nos cuentas tu idea y lo que necesitas. Te respondemos con una propuesta clara.</p></div>
+<div class="step"><h3>Diseñamos</h3><p>Te mostramos el diseño antes de programar, y lo ajustamos contigo.</p></div>
+<div class="step"><h3>Construimos</h3><p>Desarrollamos, probamos en celular y computador, y conectamos tu dominio.</p></div>
+<div class="step"><h3>Lanzamos</h3><p>Publicamos y te enseñamos a usarlo. Seguimos disponibles para soporte.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="solicitar" style="background:var(--soft)">
+<div class="wrap form-wrap">
+<aside class="side" id="contacto">
+<h2>Solicitar servicio</h2>
+<p class="lead">Cuéntanos qué necesitas y te respondemos con una propuesta. Toma menos de dos minutos.</p>
+<div class="contact-list">
+<a href="mailto:contacto@crosscorp.company"><span>Contacto</span><b>contacto@crosscorp.company</b></a>
+<a href="mailto:info@crosscorp.company"><span>Información</span><b>info@crosscorp.company</b></a>
+<a href="https://www.instagram.com/cross.corp_company/" target="_blank" rel="noopener"><span>Instagram</span><b>@cross.corp_company</b></a>
+</div>
+</aside>
+
+<div>
+<form id="req" novalidate>
+<fieldset class="big">
+<legend>¿Qué servicio buscas?</legend>
+<div class="opts" id="svcOpts"></div>
+</fieldset>
+<div id="dyn"></div>
+<fieldset>
+<legend>Tus datos</legend>
+<div class="fields">
+<div class="f"><label for="nombre">Nombre *</label><input type="text" id="nombre" name="nombre" autocomplete="name" required></div>
+<div class="f"><label for="empresa">Empresa o proyecto</label><input type="text" id="empresa" name="empresa" autocomplete="organization"></div>
+<div class="f"><label for="email">Correo *</label><input type="email" id="email" name="email" autocomplete="email" required></div>
+<div class="f"><label for="tel">Teléfono / WhatsApp</label><input type="tel" id="tel" name="telefono" autocomplete="tel"></div>
+<div class="f"><label for="plazo">¿Para cuándo lo necesitas?</label>
+<select id="plazo" name="plazo"><option>Lo antes posible</option><option>En 1 mes</option><option>En 2 a 3 meses</option><option>Sin apuro, estoy cotizando</option></select></div>
+<div class="f"><label for="ref">¿Tienes dominio y logo?</label>
+<select id="ref" name="dominio_logo"><option>Tengo ambos</option><option>Solo dominio</option><option>Solo logo</option><option>Ninguno todavía</option></select></div>
+<div class="f full"><label for="msg">Cuéntanos más</label><textarea id="msg" name="mensaje" placeholder="Qué hace tu negocio, páginas que te gustan, ideas…"></textarea></div>
+</div>
+<input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+</fieldset>
+<p class="err" id="err" role="alert" hidden></p>
+<div class="cta"><button class="btn solid" type="submit" id="send">Enviar solicitud</button></div>
+<p class="note">Tu solicitud llega a contacto@crosscorp.company. No compartimos tus datos.</p>
+</form>
+<div id="out" aria-live="polite"></div>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<a class="brand" href="#inicio" aria-label="Cross Corp, inicio">
+<svg width="26" height="26" aria-hidden="true"><use href="#mark"/></svg>
+<span class="wm" style="font-size:19px"><b>CROSS</b><span>C<i class="o"></i>RP</span></span>
+</a>
+<nav aria-label="Pie de página">
+<a href="#servicios">Servicios</a><a href="#plantillas">Plantillas</a><a href="#solicitar">Solicitar servicio</a>
+<a href="https://www.instagram.com/cross.corp_company/" target="_blank" rel="noopener">Instagram</a>
+<a href="mailto:info@crosscorp.company">info@crosscorp.company</a>
+</nav>
+<p class="small">© <span id="yr"></span> Cross Corp</p>
+</div>
+</footer>
+
+<script>
+{
+const TO='contacto@crosscorp.company';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('#yr').textContent=new Date().getFullYear();
+
+/* marquee */
+const words=['Páginas web','Tiendas online','Sistemas a medida','Landing pages','Reservas online','Inventario','Portafolios','Dominio y correo'];
+const one=words.map(w=>`<span>${w}</span><svg aria-hidden="true"><use href="#mark"/></svg>`).join('');
+$('#mq').innerHTML=one+one;
+
+/* hero: campo animado de triángulos cortados */
+const cv=$('#field'),cx=cv.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,tris=[],mx=-999,my=-999,raf=0;
+const ink=()=>getComputedStyle(document.body).color;
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+ tris=[];const step=Math.max(54,W/22);for(let y=step/2;y<H+step;y+=step*.9)for(let x=((y/step)%2?step/2:0);x<W+step;x+=step)tris.push({x,y,p:Math.random()*6.28,s:.5+Math.random()*.6});draw(0)}
+function tri(x,y,s,a,rot){cx.save();cx.translate(x,y);cx.rotate(rot);cx.globalAlpha=a;cx.beginPath();cx.moveTo(0,-s*.58);cx.lineTo(s*.5,s*.29);cx.lineTo(-s*.5,s*.29);cx.closePath();cx.stroke();
+ if(a>.18){cx.beginPath();cx.moveTo(-s*.2,-s*.05);cx.lineTo(s*.2,s*.29);cx.moveTo(s*.2,-s*.05);cx.lineTo(-s*.2,s*.29);cx.stroke()}cx.restore()}
+function draw(t){cx.clearRect(0,0,W,H);cx.strokeStyle=ink();cx.lineWidth=1;
+ const fade=y=>Math.max(0,1-y/H*1.1);
+ for(const o of tris){const d=Math.hypot(o.x-mx,o.y-my),near=Math.max(0,1-d/220);
+  const wave=(Math.sin(t/1400+o.p+o.x/180)+1)/2;
+  const a=(.05+wave*.09+near*.5)*fade(o.y)*(o.x>W*.42||W<700?1:.45);
+  tri(o.x,o.y,14*o.s+near*14,a,near*.6+Math.sin(t/3000+o.p)*.15)}
+ if(!reduce)raf=requestAnimationFrame(draw)}
+const ro=new ResizeObserver(size);ro.observe(cv);
+$('.hero').addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;if(reduce)draw(0)});
+$('.hero').addEventListener('pointerleave',()=>{mx=my=-999});
+
+/* plantillas */
+const T=[
+ {n:'Corporativa',k:'Empresa de servicios',u:'tuempresa.cl',h:`<div class="m"><div class="mr">NORTE<span>Servicios · Nosotros · Contacto</span></div><div class="ttl">Soluciones claras<br>para empresas.</div><span class="pill">Agendar reunión</span><div class="blk" style="height:120px"></div><div class="g3"><div class="blk" style="height:70px"></div><div class="blk" style="height:70px"></div><div class="blk" style="height:70px"></div></div><div class="ln" style="width:70%"></div><div class="ln" style="width:50%"></div><div class="g2"><div class="blk" style="height:90px"></div><div class="blk k" style="height:90px"></div></div><div class="blk k" style="height:60px"></div></div>`},
+ {n:'Tienda online',k:'Catálogo, carrito y pagos',u:'mitienda.cl',h:`<div class="m"><div class="mr">ATELIER<span>Mujer · Hombre · Carrito (2)</span></div><div class="blk k" style="height:110px;display:grid;place-items:center;font:700 18px 'Space Grotesk'">Nueva temporada</div><div class="g3">${'<div style="display:grid;gap:5px"><div class="blk" style="height:84px"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:40%;background:#111"></div></div>'.repeat(6)}</div><div class="blk" style="height:70px"></div><div class="g2"><div class="blk" style="height:60px"></div><div class="blk" style="height:60px"></div></div></div>`},
+ {n:'Restaurante',k:'Menú y reservas',u:'turestaurante.cl',h:`<div class="m"><div class="mr">OLIVO<span>Menú · Reservas</span></div><div class="blk" style="height:130px;background:#222"></div><div class="ttl" style="text-align:center">Cocina de estación</div><div style="display:grid;gap:8px">${'<div class="mr" style="font-weight:500"><span style="color:#111">Plato del día</span>$ —</div><div class="ln"></div>'.repeat(4)}</div><div class="blk k" style="height:70px;display:grid;place-items:center;font:500 12px Inter">Reservar mesa</div><div class="g2"><div class="blk" style="height:80px"></div><div class="blk" style="height:80px"></div></div></div>`},
+ {n:'Sistema de inventario',k:'Panel de gestión',u:'app.tuempresa.cl',h:`<div style="display:grid;grid-template-columns:70px 1fr;height:100%"><div style="background:#111;padding:12px 8px;display:grid;gap:10px;align-content:start">${'<div class="ln" style="background:#444"></div>'.repeat(6)}</div><div class="m"><div class="mr">Inventario<span>Hoy</span></div><div class="g3">${['Productos','Bajo stock','Ventas'].map(x=>`<div class="blk" style="padding:8px;font:500 10px Inter;height:56px">${x}<div class="ln" style="width:50%;margin-top:10px;background:#111"></div></div>`).join('')}</div><div class="blk" style="height:90px;display:flex;align-items:end;gap:6px;padding:10px">${[40,65,50,80,58,90,72].map(h=>`<div style="flex:1;height:${h}%;background:#111;border-radius:3px"></div>`).join('')}</div>${'<div class="mr" style="font-weight:400;border-bottom:1px solid #eee;padding:4px 0"><span style="color:#111">Producto</span>—</div>'.repeat(6)}</div></div>`},
+ {n:'Portafolio',k:'Para creativos y profesionales',u:'tunombre.com',h:`<div class="m"><div class="mr">ESTUDIO<span>Trabajos · Sobre mí</span></div><div class="ttl">Diseño, foto<br>y dirección de arte.</div><div class="g2"><div class="blk" style="height:120px;background:#222"></div><div class="blk" style="height:120px"></div><div class="blk" style="height:120px"></div><div class="blk" style="height:120px;background:#222"></div><div class="blk" style="height:120px;background:#222"></div><div class="blk" style="height:120px"></div></div><span class="pill">Escríbeme</span></div>`},
+ {n:'Agenda y reservas',k:'Clínicas, estética, talleres',u:'reservas.tunegocio.cl',h:`<div class="m"><div class="mr">AGENDA<span>Servicios · Mis horas</span></div><div class="ttl">Reserva tu hora</div><div class="g3">${Array.from({length:21},(_,i)=>`<div class="blk${i==9?' k':''}" style="height:30px;display:grid;place-items:center;font:500 10px Inter">${i+1}</div>`).join('')}</div><div class="g3">${['10:00','11:30','15:00'].map(x=>`<div class="blk" style="height:34px;display:grid;place-items:center;font:500 10px Inter;border:1px solid #111;background:#fff">${x}</div>`).join('')}</div><div class="blk k" style="height:44px;display:grid;place-items:center;font:500 11px Inter">Confirmar reserva</div><div class="blk" style="height:80px"></div></div>`}
+];
+$('#rail').innerHTML=T.map((t,i)=>`<figure class="tpl"><div class="shot"><div class="bar"><i></i><i></i><i></i><em>${t.u}</em></div><div class="view"><div class="scrl" style="animation-delay:${-i*2.3}s">${t.h}</div></div></div><figcaption><b>${t.n}</b>${t.k}</figcaption></figure>`).join('');
+const rail=$('#rail');const go=d=>{const c=rail.querySelector('.tpl');rail.scrollBy({left:d*(c.offsetWidth+24),behavior:reduce?'auto':'smooth'})};
+$('#prev').addEventListener('click',()=>go(-1));$('#next').addEventListener('click',()=>go(1));
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+
+/* formulario dinámico */
+const SV=[
+ {id:'web',t:'Página web',d:'Sitio, landing o portafolio'},
+ {id:'tienda',t:'Tienda online',d:'Vender por internet'},
+ {id:'sistema',t:'Sistema a medida',d:'Gestión interna o app'},
+ {id:'otro',t:'Otro',d:'Mantenimiento, rediseño, asesoría'}
+];
+const OPT={
+ web:{tl:'¿Qué tipo de página web?',tipos:['Landing page (una página)','Página corporativa / empresa','Portafolio personal','Blog o sitio de noticias','Página para restaurante','Página con reservas','Rediseño de mi página actual'],
+  fl:'¿Qué funciones necesitas?',fx:['Formulario de contacto','Botón de WhatsApp','Galería de fotos o videos','Blog / noticias','Reservas o agenda','Varios idiomas','Integración con Instagram','Mapa y ubicación','Posicionamiento en Google (SEO)','Panel para editar contenido','Dominio y correos corporativos','Chat en vivo']},
+ tienda:{tl:'¿Qué tipo de tienda?',tipos:['Tienda de productos físicos','Productos digitales o cursos','Catálogo sin pago en línea','Tienda con suscripciones'],
+  fl:'¿Qué funciones necesitas?',fx:['Pagos en línea (Webpay, Mercado Pago, etc.)','Cálculo de despacho','Control de stock','Cupones y descuentos','Cuentas de clientes','Boleta / factura electrónica','Integración con Instagram Shopping','Botón de WhatsApp']},
+ sistema:{tl:'¿Qué tipo de sistema?',tipos:['Inventario y bodega','Ventas / punto de venta','Clientes (CRM)','Reservas y agenda','Facturación y cobranza','Recursos humanos / turnos','Gestión de proyectos y tareas','Otro sistema a medida'],
+  fl:'¿Qué funciones necesitas?',fx:['Usuarios con distintos permisos','Reportes y gráficos','Exportar a Excel / PDF','App para celular','Notificaciones por correo o WhatsApp','Integración con otros sistemas','Varias sucursales','Respaldo automático de datos'],
+  extra:true},
+ otro:{tl:'¿Qué necesitas?',tipos:['Mantenimiento de mi sitio','Rediseño de marca o logo','Configurar dominio y correos','Asesoría digital'],fl:null}
+};
+$('#svcOpts').innerHTML=SV.map(s=>`<div class="opt"><input type="radio" name="servicio" id="s-${s.id}" value="${s.t}" data-k="${s.id}"><label for="s-${s.id}"><b>${s.t}</b><small>${s.d}</small></label></div>`).join('');
+const chk=(name,type,arr,pre)=>`<div class="opts">${arr.map((v,i)=>`<div class="opt"><input type="${type}" name="${name}" id="${pre}${i}" value="${esc(v)}"><label for="${pre}${i}">${esc(v)}</label></div>`).join('')}</div>`;
+$('#svcOpts').addEventListener('change',e=>{const k=e.target.dataset.k,o=OPT[k];
+ $('#dyn').innerHTML=`<div class="reveal"><fieldset><legend>${o.tl}</legend>${chk('tipo','radio',o.tipos,k+'t')}</fieldset>${o.fl?`<fieldset><legend>${o.fl}</legend>${chk('funciones','checkbox',o.fx,k+'f')}</fieldset>`:''}${o.extra?`<fieldset><legend>¿Cuántas personas lo usarían?</legend>${chk('usuarios','radio',['Solo yo','2 a 5','6 a 20','Más de 20'],'u')}</fieldset>`:''}</div>`;
+ $('#err').hidden=true});
+
+$('#req').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,err=$('#err');
+ const fd=new FormData(f);
+ const svc=fd.get('servicio'),nom=(fd.get('nombre')||'').trim(),em=(fd.get('email')||'').trim();
+ const miss=[];if(!svc)miss.push('el servicio');if(!nom)miss.push('tu nombre');if(!/^\S+@\S+\.\S+$/.test(em))miss.push('un correo válido');
+ if(miss.length){err.textContent='Falta '+miss.join(', ')+'.';err.hidden=false;return}
+ if(fd.get('_honey'))return;
+ err.hidden=true;
+ const data={Servicio:svc,Tipo:fd.get('tipo')||'—',Funciones:fd.getAll('funciones').join(', ')||'—',Usuarios:fd.get('usuarios')||'—',Nombre:nom,Empresa:fd.get('empresa')||'—',Correo:em,Telefono:fd.get('telefono')||'—',Plazo:fd.get('plazo'),'Dominio y logo':fd.get('dominio_logo'),Mensaje:fd.get('mensaje')||'—'};
+ const body=Object.entries(data).map(([k,v])=>k+': '+v).join('\n');
+ const btn=$('#send');btn.disabled=true;btn.textContent='Enviando…';
+ let ok=false;
+ try{const r=await fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...data,_subject:'Nueva solicitud: '+svc+' — '+nom,_replyto:em,_template:'table',_captcha:'false'})});
+  const j=await r.json().catch(()=>({}));ok=r.ok&&String(j.success)!=='false'}catch(_){ok=false}
+ btn.disabled=false;btn.textContent='Enviar solicitud';
+ const out=$('#out');
+ if(ok){f.hidden=true;out.innerHTML=`<div class="status reveal"><h3>¡Solicitud enviada!</h3><p class="lead">Gracias, ${esc(nom)}. Te responderemos a ${esc(em)} lo antes posible.</p></div>`;return}
+ const mail='mailto:'+TO+'?subject='+encodeURIComponent('Solicitud: '+svc+' — '+nom)+'&body='+encodeURIComponent(body);
+ out.innerHTML=`<div class="status reveal"><h3>No pudimos enviarla automáticamente</h3><p class="lead">Envíanos este resumen a <b>${TO}</b> desde tu correo. Puedes abrirlo con el botón o copiarlo.</p><pre id="sum">${esc(body)}</pre><div class="cta"><a class="btn solid" href="${mail}">Abrir en mi correo</a><button class="btn ghost" type="button" id="cp">Copiar resumen</button></div></div>`;
+ $('#cp').addEventListener('click',async ev=>{try{await navigator.clipboard.writeText(body);ev.target.textContent='Copiado'}catch(_){ev.target.textContent='Selecciona el texto y cópialo'}});
+});
+}
+</script>
+</body>
+</html>
