@@ -383,8 +383,8 @@ $('#req').addEventListener('submit',async e=>{e.preventDefault();const f=e.targe
  const btn=$('#send');btn.disabled=true;btn.textContent='Enviando…';
  let ok=false;
  const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),15000);
- try{const r=await fetch('https://formsubmit.co/ajax/d650bdb1d734ad7bbbf220980dcf7a5a',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...data,_subject:'Nueva solicitud: '+svc+' — '+nom,_replyto:em,_template:'table',_captcha:'false'})});
-  const j=await r.json().catch(()=>({}));ok=r.ok&&String(j.success)!=='false'}catch(_){ok=false}
+ try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'cdad9e3c-601d-4258-b3b5-b287095dd819',subject:'Nueva solicitud: '+svc+' — '+nom,from_name:'Web Cross Corp',replyto:em,email:em,...data})});
+  const j=await r.json().catch(()=>({}));ok=r.ok&&(j.success===true||(j.body&&j.body.success===true))}catch(_){ok=false}
  clearTimeout(timer);
  btn.disabled=false;btn.textContent='Enviar solicitud';
  const out=$('#out');
