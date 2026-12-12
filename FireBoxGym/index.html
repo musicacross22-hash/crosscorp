@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Boceto FireBox Gym por Cross Corp</title>
+<title>FireBox Gym · Coronel</title>
+<link rel="icon" href="logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--negro:#0c0c0e;--gris:#17171b;--naranja:#f0561a;--amarillo:#e8921f;--texto:#f3efe9}
@@ -13,82 +14,106 @@ html{scroll-behavior:smooth}
 body{font-family:'DM Sans',sans-serif;background:var(--negro);color:var(--texto);line-height:1.5;padding-bottom:80px}
 h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.05}
 .aviso{background:var(--amarillo);color:#0c0c0e;text-align:center;font-size:12px;font-weight:700;padding:6px 16px}
-.caja{max-width:920px;margin:auto;padding:0 16px}
-header{background:radial-gradient(circle at 80% 0%,#ff5a1f55,transparent 55%),linear-gradient(180deg,#1c0d06,var(--negro));padding:20px 0 56px}
-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:56px;font-size:14px}
-nav b{font-family:Anton,Impact,sans-serif;font-size:24px;letter-spacing:.04em}
-nav b i{color:var(--naranja);font-style:normal}
-nav a{color:var(--texto);margin-left:14px;text-decoration:none}
+.caja{max-width:980px;margin:auto;padding:0 16px}
+header{background:radial-gradient(circle at 80% 0%,#ff5a1f55,transparent 55%),linear-gradient(180deg,#1c0d06,var(--negro));padding:16px 0 56px}
+nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:44px;font-size:14px;gap:10px;flex-wrap:wrap}
+nav img{width:64px;height:64px;border-radius:12px;display:block}
+nav div a{color:var(--texto);margin-left:14px;text-decoration:none}
+.eti{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--amarillo);margin-bottom:12px}
 h1{font-size:clamp(46px,12vw,84px);max-width:12ch}
 h1 span{color:var(--naranja)}
-header p{max-width:38ch;margin:16px 0 26px;opacity:.85}
+header p{max-width:40ch;margin:16px 0 26px;opacity:.85}
 .btn{display:inline-block;background:var(--naranja);color:#0c0c0e;font:700 15px 'DM Sans',sans-serif;text-transform:uppercase;letter-spacing:.05em;padding:14px 24px;border-radius:8px;border:0;text-decoration:none;cursor:pointer}
 .btn.linea{background:none;color:var(--texto);border:1.5px solid #ffffff66;margin-left:6px}
 section{padding:46px 0}
 h2{font-size:38px;margin-bottom:6px}
 h2+p{opacity:.7;margin-bottom:22px;font-size:14px}
-.datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.card{background:var(--gris);border:1px solid #ffffff14;border-radius:12px;padding:20px}
+.datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.card{background:var(--gris);border:1px solid #ffffff14;border-radius:12px;padding:20px;display:flex;flex-direction:column}
 .card h3{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:24px;text-transform:uppercase;color:var(--amarillo);margin-bottom:6px}
-.card .pr{font-size:13px;opacity:.7;margin-top:10px;border-top:1px dashed #ffffff30;padding-top:10px}
-.horas{width:100%;border-collapse:collapse;max-width:420px}
+.card small{opacity:.7;font-size:13px}
+.card ul{margin:8px 0 0 18px;font-size:14px}
+.card .btn{margin-top:auto;align-self:flex-start}
+.monto{font-family:Anton,Impact,sans-serif;font-size:34px;color:var(--texto);margin:12px 0}
+.monto em{font:500 13px 'DM Sans',sans-serif;opacity:.7;display:block;font-style:normal}
+.destacado{border:2px solid var(--naranja);background:linear-gradient(160deg,#2a1206,var(--gris) 60%)}
+.destacado .nuevo{background:var(--naranja);color:#0c0c0e;font-size:11px;font-weight:700;text-transform:uppercase;padding:3px 8px;border-radius:4px;align-self:flex-start;margin-bottom:8px}
+.btn.mini{padding:10px 16px;font-size:13px;margin-top:6px}
+.pagos{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pagos span{background:#ffffff12;border:1px solid #ffffff22;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:start}
+.horas{width:100%;border-collapse:collapse}
 .horas td{padding:10px 0;border-bottom:1px solid #ffffff1f}
 .horas td:last-child{text-align:right;font-weight:700;color:var(--amarillo)}
-.monto{font-family:Anton,Impact,sans-serif;font-size:34px;color:var(--texto);margin:12px 0}
-.btn.mini{padding:10px 16px;font-size:13px;margin-top:6px}
+.mapa{width:100%;height:340px;border:0;border-radius:12px;filter:grayscale(.2)}
 .agenda{background:var(--gris)}
 form{display:grid;gap:12px;max-width:420px}
 label{font-size:13px;display:grid;gap:4px}
 input{width:100%;padding:12px;border-radius:8px;border:0;font:16px 'DM Sans',sans-serif;background:var(--texto);color:#0c0c0e}
-footer{text-align:center;font-size:12px;padding:24px 16px;opacity:.75}
+footer{text-align:center;font-size:12px;padding:28px 16px;opacity:.8}
+footer img{width:56px;border-radius:10px;margin-bottom:8px}
+footer a{color:var(--texto)}
 .wsp{position:fixed;right:16px;bottom:16px;z-index:9;background:#1f8f4e;color:#fff;box-shadow:0 6px 18px #000a}
 </style>
 </head>
 <body>
 <div class="aviso">Boceto de propuesta de Cross Corp. No es el sitio oficial de FireBox Gym.</div>
 <header><div class="caja">
-<nav><b>Fire<i>Box</i> Gym</b><div><a href="#planes">Planes</a><a href="#tienda">Tienda</a><a href="#agenda">Agendar</a></div></nav>
+<nav><img src="logo.png" alt="FireBox Gym"><div><a href="#planes">Planes</a><a href="#tienda">Tienda</a><a href="#ubicacion">Ubicación</a><a href="#agenda">Agendar</a></div></nav>
+<span class="eti">Abierto de lunes a domingo</span>
 <h1>Entrena en <span>Coronel</span></h1>
-<p>Un gimnasio cercano, con ambiente cómodo y ropa e implementos deportivos a buen precio.</p>
-<a class="btn" href="#agenda">Agendar visita</a><a class="btn linea" href="#planes">Ver planes</a>
+<p>Gimnasio, entrenamiento personalizado y asesoría deportiva. Un lugar cómodo y diferente para entrenar, con ropa e implementos deportivos a buen precio.</p>
+<a class="btn" href="#planes">Ver planes</a><a class="btn linea" href="#agenda">Agendar visita</a>
 </div></header>
 
 <section><div class="caja">
-<h2>Por qué FireBox</h2><p>Lo que ofrece el local hoy.</p>
+<h2>Por qué FireBox</h2><p>Lo que ofrece el local.</p>
 <div class="datos">
-<div class="card"><h3>Gimnasio</h3>Un espacio pensado para acercar el deporte a la comunidad.</div>
-<div class="card"><h3>Tienda</h3>Venta de ropa e implementos deportivos de calidad a precios accesibles.</div>
-<div class="card"><h3>Todos bienvenidos</h3>Ambiente inclusivo y seguro, con Wi-Fi gratis.</div>
+<div class="card"><h3>Gimnasio</h3>Sala de musculación y cardio, pensada para acercar el deporte a la comunidad.</div>
+<div class="card"><h3>Entrenamiento personalizado</h3>Clases guiadas y rutinas armadas según tu objetivo.</div>
+<div class="card"><h3>Asesoría deportiva</h3>Evaluación antropométrica y orientación para avanzar con seguridad.</div>
+<div class="card"><h3>Tienda</h3>Suplementos, ropa e implementos deportivos de calidad a precios accesibles.</div>
 </div></div></section>
 
 <section id="planes" style="background:var(--gris)"><div class="caja">
-<h2>Planes</h2><p>Inscríbete online y paga con tarjeta de crédito o débito, con Webpay.</p>
+<h2>Planes</h2><p>Paga en el local o inscríbete online con tarjeta de crédito o débito por Webpay.</p>
 <div class="datos">
-<div class="card"><h3>Plan 3 meses</h3>Acceso a la sala de musculación y cardio.<div class="monto">$70.000</div><a class="btn mini" target="_blank" rel="noopener" href="https://www.webpay.cl/form-pay/154860">Inscríbete ya</a></div>
-<div class="card"><h3>Plan anual</h3>Plan anual sala de musculación y cardio.<div class="monto">$200.000</div><a class="btn mini" target="_blank" rel="noopener" href="https://www.webpay.cl/form-pay/56809">Inscríbete ya</a></div>
-<div class="card"><h3>Pago diferido</h3>Planes y servicios pagados en cuotas.<div class="monto">Consulta en el local</div><a class="btn mini" target="_blank" rel="noopener" href="https://www.webpay.cl/form-pay/104561">Pagar en cuotas</a></div>
-</div></div></section>
+<div class="card destacado"><span class="nuevo">Nuevo</span><h3>Mensual Pluss</h3>
+<ul><li>Plan mensual libre</li><li>3 clases guiadas</li><li>Rutina personalizada</li><li>Evaluación antropométrica</li></ul>
+<div class="monto">$35.000</div><small>Rutina básica enfocada en 3 grupos musculares. Clases guiadas durante la primera semana.</small>
+<a class="btn mini" style="margin-top:14px" target="_blank" rel="noopener" href="https://www.webpay.cl/form-pay/104561">Pagar online</a></div>
+<div class="card"><h3>Pase diario</h3>Entrena un día en la sala de musculación y cardio.<div class="monto">$4.000</div><a class="btn mini" target="_blank" rel="noopener" href="https://www.webpay.cl/form-pay/104561">Pagar online</a></div>
+<div class="card"><h3>Mensual</h3>Acceso libre a la sala de musculación y cardio por un mes.<div class="monto">$28.000</div><a class="btn mini" target="_blank" rel="noopener" href="https://www.webpay.cl/form-pay/104561">Pagar online</a></div>
+<div class="card"><h3>Estudiante</h3>Plan mensual presentando certificado de alumno regular.<div class="monto">$23.000</div><a class="btn mini" target="_blank" rel="noopener" href="https://www.webpay.cl/form-pay/104561">Pagar online</a></div>
+<div class="card"><h3>Faenero</h3>Plan mensual para trabajadores de faena.<div class="monto">$20.000</div><a class="btn mini" target="_blank" rel="noopener" href="https://www.webpay.cl/form-pay/104561">Pagar online</a></div>
+<div class="card"><h3>3 meses</h3>Acceso a la sala de musculación y cardio.<div class="monto">$70.000</div><a class="btn mini" target="_blank" rel="noopener" href="https://www.webpay.cl/form-pay/154860">Inscríbete ya</a></div>
+<div class="card"><h3>Anual</h3>Plan anual sala de musculación y cardio.<div class="monto">$190.000<em>Efectivo o transferencia · $200.000 con tarjeta online</em></div><a class="btn mini" target="_blank" rel="noopener" href="https://www.webpay.cl/form-pay/56809">Inscríbete ya</a></div>
+<div class="card"><h3>Pago diferido</h3>Paga planes y servicios en cuotas con tu tarjeta de crédito.<div class="monto">Tú eliges el monto</div><a class="btn mini" target="_blank" rel="noopener" href="https://www.webpay.cl/form-pay/104561">Pagar en cuotas</a></div>
+</div>
+<div class="pagos"><span>💵 Efectivo</span><span>🏦 Transferencia</span><span>💳 Link de pago Webpay</span></div>
+</div></section>
 
 <section id="tienda"><div class="caja">
 <h2>Suplementos y promociones</h2><p>Suplementos, ropa e implementos deportivos. Paga con tus tarjetas de crédito y débito.</p>
 <div class="datos">
-<div class="card"><h3>Suplementos</h3>Catálogo con fotos y precios, y pago con tarjeta.<a class="btn mini" target="_blank" rel="noopener" href="https://www.webpay.cl/form-pay/207278">Pagar suplementos</a></div>
-<div class="card"><h3>Implementos</h3>Ropa y accesorios para entrenar, con consulta de stock por WhatsApp.</div>
-<div class="card"><h3>Promociones</h3>Ofertas del mes destacadas en la portada.</div>
+<div class="card"><h3>Suplementos</h3>Consulta disponibilidad en el local o por WhatsApp y paga online con tarjeta.<a class="btn mini" style="margin-top:14px" target="_blank" rel="noopener" href="https://www.webpay.cl/form-pay/207278">Pagar suplementos</a></div>
+<div class="card"><h3>Implementos</h3>Ropa y accesorios para entrenar, con venta y postventa en el local.<a class="btn mini" style="margin-top:14px" target="_blank" rel="noopener" href="https://wa.me/56956268754?text=Hola%2C%20quiero%20consultar%20stock%20de%20implementos">Consultar stock</a></div>
+<div class="card"><h3>Promociones</h3>Las ofertas del mes se publican en nuestro Instagram.<a class="btn mini" style="margin-top:14px" target="_blank" rel="noopener" href="https://www.instagram.com/firebox_gym/">Ver Instagram</a></div>
 </div></div></section>
 
-<section><div class="caja">
-<h2>Horario</h2><p>Los Pehuenches 2116, Coronel</p>
+<section id="ubicacion"><div class="caja">
+<h2>Horario y ubicación</h2><p>Los Pehuenches 2116, Coronel</p>
+<div class="dos">
 <table class="horas">
 <tr><td>Lunes a jueves</td><td>8:00 a 22:30</td></tr>
 <tr><td>Viernes</td><td>8:00 a 22:00</td></tr>
 <tr><td>Sábado y domingo</td><td>10:00 a 15:30</td></tr>
 </table>
-<p style="margin-top:18px"><a class="btn" target="_blank" rel="noopener" href="https://maps.google.com/maps?cid=10767596737930947090">Cómo llegar</a></p>
-</div></section>
+<iframe class="mapa" title="Mapa de FireBox Gym" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Los%20Pehuenches%202116%2C%20Coronel%2C%20Chile&z=16&output=embed"></iframe>
+</div></div></section>
 
 <section class="agenda" id="agenda"><div class="caja">
-<h2>Agenda tu visita</h2><p>El gimnasio atiende con hora agendada.</p>
+<h2>Agenda tu visita</h2><p>Elige día y hora y te confirmamos por WhatsApp.</p>
 <form id="form">
 <label>Nombre<input id="n" required></label>
 <label>Fecha<input id="f" type="date" required></label>
@@ -96,7 +121,9 @@ footer{text-align:center;font-size:12px;padding:24px 16px;opacity:.75}
 <button class="btn">Pedir hora por WhatsApp</button>
 </form></div></section>
 
-<footer>Propuesta de diseño web por Cross Corp · contacto@crosscorp.company<br>Instagram: @firebox_gym</footer>
+<footer><img src="logo.png" alt="FireBox Gym"><br>FireBox Gym · Los Pehuenches 2116, Coronel · +56 9 5626 8754<br>
+<a href="https://www.instagram.com/firebox_gym/" target="_blank" rel="noopener">Instagram @firebox_gym</a><br><br>
+Propuesta de diseño web por Cross Corp · contacto@crosscorp.company</footer>
 <a class="btn wsp" href="https://wa.me/56956268754" target="_blank" rel="noopener">WhatsApp</a>
 <script>
 const v=id=>document.getElementById(id).value;
