@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Boceto FireBox Gym por Cross Corp</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--negro:#0c0c0e;--gris:#17171b;--naranja:#f0561a;--amarillo:#e8921f;--texto:#f3efe9}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--negro);color:var(--texto);line-height:1.5;padding-bottom:80px}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.05}
+.aviso{background:var(--amarillo);color:#0c0c0e;text-align:center;font-size:12px;font-weight:700;padding:6px 16px}
+.caja{max-width:920px;margin:auto;padding:0 16px}
+header{background:radial-gradient(circle at 80% 0%,#ff5a1f55,transparent 55%),linear-gradient(180deg,#1c0d06,var(--negro));padding:20px 0 56px}
+nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:56px;font-size:14px}
+nav b{font-family:Anton,Impact,sans-serif;font-size:24px;letter-spacing:.04em}
+nav b i{color:var(--naranja);font-style:normal}
+nav a{color:var(--texto);margin-left:14px;text-decoration:none}
+h1{font-size:clamp(46px,12vw,84px);max-width:12ch}
+h1 span{color:var(--naranja)}
+header p{max-width:38ch;margin:16px 0 26px;opacity:.85}
+.btn{display:inline-block;background:var(--naranja);color:#0c0c0e;font:700 15px 'DM Sans',sans-serif;text-transform:uppercase;letter-spacing:.05em;padding:14px 24px;border-radius:8px;border:0;text-decoration:none;cursor:pointer}
+.btn.linea{background:none;color:var(--texto);border:1.5px solid #ffffff66;margin-left:6px}
+section{padding:46px 0}
+h2{font-size:38px;margin-bottom:6px}
+h2+p{opacity:.7;margin-bottom:22px;font-size:14px}
+.datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.card{background:var(--gris);border:1px solid #ffffff14;border-radius:12px;padding:20px}
+.card h3{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:24px;text-transform:uppercase;color:var(--amarillo);margin-bottom:6px}
+.card .pr{font-size:13px;opacity:.7;margin-top:10px;border-top:1px dashed #ffffff30;padding-top:10px}
+.horas{width:100%;border-collapse:collapse;max-width:420px}
+.horas td{padding:10px 0;border-bottom:1px solid #ffffff1f}
+.horas td:last-child{text-align:right;font-weight:700;color:var(--amarillo)}
+.monto{font-family:Anton,Impact,sans-serif;font-size:34px;color:var(--texto);margin:12px 0}
+.btn.mini{padding:10px 16px;font-size:13px;margin-top:6px}
+.agenda{background:var(--gris)}
+form{display:grid;gap:12px;max-width:420px}
+label{font-size:13px;display:grid;gap:4px}
+input{width:100%;padding:12px;border-radius:8px;border:0;font:16px 'DM Sans',sans-serif;background:var(--texto);color:#0c0c0e}
+footer{text-align:center;font-size:12px;padding:24px 16px;opacity:.75}
+.wsp{position:fixed;right:16px;bottom:16px;z-index:9;background:#1f8f4e;color:#fff;box-shadow:0 6px 18px #000a}
+</style>
+</head>
+<body>
+<div class="aviso">Boceto de propuesta de Cross Corp. No es el sitio oficial de FireBox Gym.</div>
+<header><div class="caja">
+<nav><b>Fire<i>Box</i> Gym</b><div><a href="#planes">Planes</a><a href="#tienda">Tienda</a><a href="#agenda">Agendar</a></div></nav>
+<h1>Entrena en <span>Coronel</span></h1>
+<p>Un gimnasio cercano, con ambiente cómodo y ropa e implementos deportivos a buen precio.</p>
+<a class="btn" href="#agenda">Agendar visita</a><a class="btn linea" href="#planes">Ver planes</a>
+</div></header>
+
+<section><div class="caja">
+<h2>Por qué FireBox</h2><p>Lo que ofrece el local hoy.</p>
+<div class="datos">
+<div class="card"><h3>Gimnasio</h3>Un espacio pensado para acercar el deporte a la comunidad.</div>
+<div class="card"><h3>Tienda</h3>Venta de ropa e implementos deportivos de calidad a precios accesibles.</div>
+<div class="card"><h3>Todos bienvenidos</h3>Ambiente inclusivo y seguro, con Wi-Fi gratis.</div>
+</div></div></section>
+
+<section id="planes" style="background:var(--gris)"><div class="caja">
+<h2>Planes</h2><p>Inscríbete online y paga con tarjeta de crédito o débito, con Webpay.</p>
+<div class="datos">
+<div class="card"><h3>Plan 3 meses</h3>Acceso a la sala de musculación y cardio.<div class="monto">$70.000</div><a class="btn mini" target="_blank" rel="noopener" href="https://www.webpay.cl/form-pay/154860">Inscríbete ya</a></div>
+<div class="card"><h3>Plan anual</h3>Plan anual sala de musculación y cardio.<div class="monto">$200.000</div><a class="btn mini" target="_blank" rel="noopener" href="https://www.webpay.cl/form-pay/56809">Inscríbete ya</a></div>
+<div class="card"><h3>Pago diferido</h3>Planes y servicios pagados en cuotas.<div class="monto">Consulta en el local</div><a class="btn mini" target="_blank" rel="noopener" href="https://webpay.cl/company/54913">Ver opciones</a></div>
+</div></div></section>
+
+<section id="tienda"><div class="caja">
+<h2>Suplementos y promociones</h2><p>Suplementos, ropa e implementos deportivos. Paga con tus tarjetas de crédito y débito.</p>
+<div class="datos">
+<div class="card"><h3>Suplementos</h3>Catálogo con fotos y precios, y pago con tarjeta.<a class="btn mini" target="_blank" rel="noopener" href="https://webpay.cl/company/54913">Pagar suplementos</a></div>
+<div class="card"><h3>Implementos</h3>Ropa y accesorios para entrenar, con consulta de stock por WhatsApp.</div>
+<div class="card"><h3>Promociones</h3>Ofertas del mes destacadas en la portada.</div>
+</div></div></section>
+
+<section><div class="caja">
+<h2>Horario</h2><p>Los Pehuenches 2116, Coronel</p>
+<table class="horas">
+<tr><td>Lunes a jueves</td><td>8:00 a 22:30</td></tr>
+<tr><td>Viernes</td><td>8:00 a 22:00</td></tr>
+<tr><td>Sábado y domingo</td><td>10:00 a 15:30</td></tr>
+</table>
+<p style="margin-top:18px"><a class="btn" target="_blank" rel="noopener" href="https://maps.google.com/maps?cid=10767596737930947090">Cómo llegar</a></p>
+</div></section>
+
+<section class="agenda" id="agenda"><div class="caja">
+<h2>Agenda tu visita</h2><p>El gimnasio atiende con hora agendada.</p>
+<form id="form">
+<label>Nombre<input id="n" required></label>
+<label>Fecha<input id="f" type="date" required></label>
+<label>Hora<input id="h" type="time" required></label>
+<button class="btn">Pedir hora por WhatsApp</button>
+</form></div></section>
+
+<footer>Propuesta de diseño web por Cross Corp · contacto@crosscorp.company<br>Instagram: @firebox_gym</footer>
+<a class="btn wsp" href="https://wa.me/56956268754" target="_blank" rel="noopener">WhatsApp</a>
+<script>
+const v=id=>document.getElementById(id).value;
+document.getElementById('form').onsubmit=e=>{
+  e.preventDefault();
+  const t=`Hola, soy ${v('n')}. Quiero agendar una visita al gimnasio el ${v('f').split('-').reverse().join('-')} a las ${v('h')}.`;
+  window.open('https://wa.me/56956268754?text='+encodeURIComponent(t),'_blank');
+};
+</script>
+</body>
+</html>
