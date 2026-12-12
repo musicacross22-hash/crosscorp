@@ -83,6 +83,12 @@ h2{font-size:clamp(46px,8vw,72px);margin-bottom:12px}
 .resumen input,.resumen select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #ccc;font-family:inherit;font-size:15px}
 .resumen .btn{width:100%;justify-content:center;background:var(--negro);color:var(--blanco);margin-top:14px}
 .resumen .falta{font-size:13px;color:#b3261e;margin-top:8px;min-height:1em}
+.modo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.modo button{padding:11px 6px;border-radius:12px;border:1.5px solid #ccc;background:#fff;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.modo button.on{background:var(--negro);color:var(--blanco);border-color:var(--negro)}
+.nota-modo{font-size:13px;color:#555;margin-top:6px}
+.zona{background:#fff4d6;border:1px solid #f2c94c;border-radius:10px;padding:10px 12px;font-size:13px;margin-top:10px}
+.ubic{margin-top:8px;width:100%;padding:10px;border-radius:10px;border:1.5px dashed #999;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
 .cant{display:flex;align-items:center;gap:10px}
 .cant button{width:36px;height:36px;border-radius:50%;border:1px solid #bbb;background:#fff;font-size:20px;cursor:pointer}
 .cant output{font-weight:700;min-width:20px;text-align:center}
@@ -154,11 +160,20 @@ footer .cc{font-size:12px}
         <div class="total"><span>Total</span><b id="total">$4.000</b></div>
         <label>Cantidad</label>
         <div class="cant"><button type="button" id="menos">−</button><output id="cant">1</output><button type="button" id="mas">+</button></div>
-        <label for="entrega">Entrega</label>
-        <select id="entrega"><option>Retiro en local</option><option>Delivery</option></select>
+        <label>¿Cómo lo quieres?</label>
+        <div class="modo">
+          <button type="button" class="on" data-modo="Retiro en local">🏪 Retiro en local</button>
+          <button type="button" data-modo="Delivery">🛵 Delivery</button>
+        </div>
+        <p class="nota-modo" id="notaRetiro">Retiras en <b>Las Heras 69, Concepción</b>.</p>
         <div id="dirBox" hidden>
+          <div class="zona">⚠️ <b>Solo repartimos en Concepción centro y alrededores</b> (hasta la Vega Monumental y Plaza Acevedo).</div>
           <label for="direccion">Dirección</label>
-          <input id="direccion" placeholder="Calle, número, depto">
+          <input id="direccion" placeholder="Calle, número, depto o block">
+          <label for="referencia">Referencia (opcional)</label>
+          <input id="referencia" placeholder="Ej: frente a la farmacia, timbre 2">
+          <button type="button" class="ubic" id="ubic">📍 Agregar mi ubicación actual</button>
+          <p class="nota-modo" id="ubicTxt"></p>
         </div>
         <label for="nombre">Tu nombre</label>
         <input id="nombre" placeholder="Para el pedido">
@@ -271,8 +286,26 @@ function pintar(){
 }
 document.getElementById('menos').onclick=()=>{if(cant>1){cant--;pintar()}};
 document.getElementById('mas').onclick=()=>{if(cant<20){cant++;pintar()}};
-const entrega=document.getElementById('entrega');
-entrega.onchange=()=>document.getElementById('dirBox').hidden=entrega.value!=='Delivery';
+const entrega={value:'Retiro en local'};
+let ubicLink='';
+document.querySelectorAll('.modo button').forEach(b=>b.onclick=()=>{
+ entrega.value=b.dataset.modo;
+ document.querySelectorAll('.modo button').forEach(x=>x.classList.toggle('on',x===b));
+ const del=entrega.value==='Delivery';
+ document.getElementById('dirBox').hidden=!del;
+ document.getElementById('notaRetiro').hidden=del;
+ document.getElementById('falta').textContent='';
+});
+document.getElementById('ubic').onclick=()=>{
+ const t=document.getElementById('ubicTxt');
+ if(!navigator.geolocation){t.textContent='Tu navegador no permite compartir ubicación. Escribe la dirección.';return}
+ t.textContent='Buscando tu ubicación…';
+ navigator.geolocation.getCurrentPosition(p=>{
+  const la=p.coords.latitude.toFixed(6),lo=p.coords.longitude.toFixed(6);
+  ubicLink=`https://maps.google.com/?q=${la},${lo}`;
+  t.textContent='✅ Ubicación agregada al pedido.';
+ },()=>{t.textContent='No pudimos obtener tu ubicación. Escribe la dirección.'},{enableHighAccuracy:true,timeout:10000});
+};
 
 document.getElementById('pedir').onclick=()=>{
  const falta=[];
@@ -285,9 +318,15 @@ document.getElementById('pedir').onclick=()=>{
  const nombre=document.getElementById('nombre').value.trim();
  let m=`Hola Badana! Quiero pedir:\n\n${cant} × ${tm.nombre} (${tm.detalle})\n`;
  PASOS.forEach(p=>{if(sel[p.id].length)m+=`• ${p.titulo}: ${sel[p.id].join(', ')}\n`});
- m+=`\nTotal: ${fmt(total())}\nEntrega: ${entrega.value}`;
- if(entrega.value==='Delivery')m+=`\nDirección: ${dir}`;
+ m+=`\nTotal: ${fmt(total())}`;
+ if(entrega.value==='Delivery'){
+  const ref=document.getElementById('referencia').value.trim();
+  m+=`\n\n🛵 DELIVERY\nDirección: ${dir}`;
+  if(ref)m+=`\nReferencia: ${ref}`;
+  if(ubicLink)m+=`\nUbicación: ${ubicLink}`;
+ }else m+=`\n\n🏪 RETIRO EN LOCAL (Las Heras 69)`;
  if(nombre)m+=`\nNombre: ${nombre}`;
+ document.getElementById('falta').textContent='';
  window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(m),'_blank');
 };
 
