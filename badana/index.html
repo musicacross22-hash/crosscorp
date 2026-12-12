@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Badana Concepción · Bowls</title>
+<meta name="description" content="Los bowls más ricos y contundentes de Concepción. Arma tu bowl y pídelo por WhatsApp. Las Heras 69.">
+<link rel="icon" href="logo.png">
+<meta property="og:title" content="Badana Concepción · Arma tu bowl">
+<meta property="og:image" content="bowl-palta.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--negro:#0b0b0b;--gris:#161616;--gris2:#222;--linea:#2e2e2e;--blanco:#f5f3ee;--suave:#a9a69f;--palta:#9bc53d;--choclo:#f2d544;--zanahoria:#f08a24}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Outfit,system-ui,sans-serif;background:var(--negro);color:var(--blanco);line-height:1.5;padding-bottom:84px}
+h1,h2,h3{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;letter-spacing:.02em;line-height:.95}
+a{color:inherit}
+.caja{max-width:1040px;margin:auto;padding:0 18px}
+nav{position:sticky;top:0;z-index:20;background:#0b0b0bdd;backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
+nav .caja{display:flex;align-items:center;justify-content:space-between;height:64px}
+nav img{width:44px;height:44px;display:block}
+nav .links{display:flex;gap:18px;font-size:14px;font-weight:500}
+nav .links a{text-decoration:none;color:var(--suave)}
+nav .links a:hover{color:var(--blanco)}
+@media(max-width:600px){nav .links a.ocultable{display:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--blanco);color:var(--negro);font-weight:700;text-decoration:none;padding:14px 22px;border-radius:999px;border:0;font-size:16px;cursor:pointer;font-family:inherit}
+.btn.verde{background:var(--palta);color:#111}
+.btn.borde{background:transparent;color:var(--blanco);border:1.5px solid var(--blanco)}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:48px 0 0}
+.hero .caja{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:center}
+.hero h1{font-size:clamp(64px,13vw,132px)}
+.hero h1 span{color:var(--palta)}
+.hero p{color:var(--suave);font-size:18px;max-width:440px;margin:16px 0 26px}
+.hero .acciones{display:flex;gap:12px;flex-wrap:wrap}
+.hero .foto{border-radius:28px;overflow:hidden;aspect-ratio:1/1}
+.hero .foto img{width:100%;height:100%;object-fit:cover;object-position:45% 50%;display:block}
+.estado{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--gris2);margin-bottom:18px}
+.estado i{width:8px;height:8px;border-radius:50%;background:#777}
+.estado.abierto i{background:var(--palta);box-shadow:0 0 0 4px #9bc53d33}
+.estado.cerrado i{background:#e5533d}
+@media(max-width:780px){.hero .caja{grid-template-columns:1fr}.hero .foto{aspect-ratio:4/3;order:-1}}
+.cinta{margin-top:48px;border-block:1px solid var(--linea);overflow:hidden;white-space:nowrap}
+.cinta div{display:inline-block;padding:14px 0;font-family:'Bebas Neue';font-size:26px;letter-spacing:.04em;animation:corre 28s linear infinite}
+.cinta b{color:var(--palta);font-weight:400;margin:0 18px}
+@keyframes corre{to{transform:translateX(-50%)}}
+section{padding:72px 0}
+.eti{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--palta);margin-bottom:10px}
+h2{font-size:clamp(46px,8vw,72px);margin-bottom:12px}
+.sub{color:var(--suave);max-width:560px}
+/* armador */
+.armador{display:grid;grid-template-columns:1fr 340px;gap:24px;margin-top:34px;align-items:start}
+@media(max-width:880px){.armador{grid-template-columns:1fr}}
+.paso{background:var(--gris);border:1px solid var(--linea);border-radius:20px;padding:20px;margin-bottom:14px}
+.paso header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px}
+.paso h3{font-size:30px}
+.paso h3 em{font-style:normal;color:var(--palta);margin-right:6px}
+.paso small{color:var(--suave);font-size:13px;text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--gris2);border:1.5px solid var(--linea);color:var(--blanco);padding:9px 14px;border-radius:999px;font-size:15px;font-family:inherit;cursor:pointer;transition:.15s}
+.chip:hover{border-color:#555}
+.chip.on{background:var(--palta);border-color:var(--palta);color:#111;font-weight:600}
+.chip[disabled]{opacity:.35;cursor:not-allowed}
+.chip .n{font-size:11px;font-weight:700;background:var(--zanahoria);color:#111;border-radius:6px;padding:1px 5px;margin-left:6px}
+.tamanos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tam{background:var(--gris2);border:1.5px solid var(--linea);border-radius:16px;padding:14px;text-align:left;color:var(--blanco);font-family:inherit;cursor:pointer}
+.tam b{font-family:'Bebas Neue';font-size:34px;font-weight:400;display:block;line-height:1}
+.tam span{color:var(--suave);font-size:14px}
+.tam.on{border-color:var(--palta);background:#9bc53d1a}
+.tam.on b{color:var(--palta)}
+.aviso-extra{font-size:13px;color:var(--choclo);margin-top:10px;min-height:1em}
+.resumen{position:sticky;top:84px;background:var(--blanco);color:var(--negro);border-radius:22px;padding:22px}
+.resumen h3{font-size:34px;margin-bottom:10px}
+.resumen ul{list-style:none;font-size:14px;margin-bottom:14px}
+.resumen li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed #ccc}
+.resumen li span:first-child{color:#555;flex-shrink:0}
+.resumen li span:last-child{text-align:right}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 14px}
+.total b{font-family:'Bebas Neue';font-size:46px;font-weight:400}
+.resumen label{font-size:13px;font-weight:600;display:block;margin:8px 0 4px}
+.resumen input,.resumen select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #ccc;font-family:inherit;font-size:15px}
+.resumen .btn{width:100%;justify-content:center;background:var(--negro);color:var(--blanco);margin-top:14px}
+.resumen .falta{font-size:13px;color:#b3261e;margin-top:8px;min-height:1em}
+.cant{display:flex;align-items:center;gap:10px}
+.cant button{width:36px;height:36px;border-radius:50%;border:1px solid #bbb;background:#fff;font-size:20px;cursor:pointer}
+.cant output{font-weight:700;min-width:20px;text-align:center}
+/* delivery */
+.delivery{background:var(--gris)}
+.delivery .caja{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+@media(max-width:780px){.delivery .caja{grid-template-columns:1fr}}
+.delivery img{width:100%;border-radius:24px;display:block}
+.pagos{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px}
+.pagos span{border:1px solid var(--linea);background:var(--gris2);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600}
+.tel{font-family:'Bebas Neue';font-size:40px;color:var(--zanahoria);text-decoration:none;display:block;margin-top:8px}
+/* horario */
+.info{display:grid;grid-template-columns:1fr 1.3fr;gap:24px;margin-top:30px}
+@media(max-width:780px){.info{grid-template-columns:1fr}}
+.tarjeta{background:var(--gris);border:1px solid var(--linea);border-radius:20px;padding:24px}
+.dia{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--linea);font-size:17px}
+.dia:last-child{border:0}
+.dia.hoy{color:var(--palta);font-weight:700}
+.mapa{width:100%;height:100%;min-height:320px;border:0;border-radius:20px;filter:grayscale(.35) contrast(1.05)}
+.dir{margin-top:20px;font-size:17px}
+.dir a{color:var(--palta)}
+footer{border-top:1px solid var(--linea);padding:36px 0;color:var(--suave);font-size:14px}
+footer .caja{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer img{width:56px}
+footer .cc{font-size:12px}
+.flotante{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:30;box-shadow:0 10px 30px #0008;white-space:nowrap}
+.flotante.oculto{display:none}
+</style>
+</head>
+<body>
+
+<nav><div class="caja">
+  <a href="#"><img src="logo.png" alt="Badana"></a>
+  <div class="links">
+    <a href="#arma">Arma tu bowl</a>
+    <a href="#delivery" class="ocultable">Delivery</a>
+    <a href="#horario">Horario</a>
+  </div>
+</div></nav>
+
+<header class="hero">
+  <div class="caja">
+    <div>
+      <div class="estado" id="estado"><i></i><span>Revisando horario…</span></div>
+      <h1>Los bowls más<br>ricos y <span>contundentes</span></h1>
+      <p>Arma el tuyo en cinco pasos: base, proteína, verduras, salsas y toppings. Retira en Las Heras 69 o pídelo a domicilio.</p>
+      <div class="acciones">
+        <a href="#arma" class="btn verde">Arma tu bowl →</a>
+        <a href="#delivery" class="btn borde">Delivery</a>
+      </div>
+    </div>
+    <div class="foto"><img src="bowl-palta.jpg" alt="Bowl de Badana con palta, choclo, zanahoria y lechuga"></div>
+  </div>
+  <div class="cinta"><div id="cinta"></div></div>
+</header>
+
+<section id="arma">
+  <div class="caja">
+    <div class="eti">La carta</div>
+    <h2>¡Arma tu bowl!</h2>
+    <p class="sub">Sigue los pasos, elige el tamaño y te armamos el pedido listo para mandarlo por WhatsApp.</p>
+
+    <div class="armador">
+      <div id="pasos"></div>
+
+      <aside class="resumen" id="resumen">
+        <h3>Tu bowl</h3>
+        <ul id="lista"></ul>
+        <div class="total"><span>Total</span><b id="total">$4.000</b></div>
+        <label>Cantidad</label>
+        <div class="cant"><button type="button" id="menos">−</button><output id="cant">1</output><button type="button" id="mas">+</button></div>
+        <label for="entrega">Entrega</label>
+        <select id="entrega"><option>Retiro en local</option><option>Delivery</option></select>
+        <div id="dirBox" hidden>
+          <label for="direccion">Dirección</label>
+          <input id="direccion" placeholder="Calle, número, depto">
+        </div>
+        <label for="nombre">Tu nombre</label>
+        <input id="nombre" placeholder="Para el pedido">
+        <button class="btn" id="pedir" type="button">Pedir por WhatsApp</button>
+        <div class="falta" id="falta"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="delivery" class="delivery">
+  <div class="caja">
+    <div>
+      <div class="eti">Pide a domicilio</div>
+      <h2>Tenemos delivery</h2>
+      <p class="sub">Escríbenos o llámanos y te llevamos tu bowl. También puedes armarlo arriba y mandarnos el pedido directo.</p>
+      <a class="tel" href="tel:+56936836171">+569 3683 6171</a>
+      <div class="pagos">
+        <span>Edenred</span><span>Pluxee</span><span>Amipass</span><span>Redcompra</span><span>Visa</span><span>Mastercard</span>
+      </div>
+      <a class="btn verde" href="https://wa.me/56936836171?text=Hola%20Badana!%20Quiero%20hacer%20un%20pedido" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+    <img src="bowl-delivery.jpg" alt="Bowls con repollo morado, arvejas, choclo y salsa de cilantro">
+  </div>
+</section>
+
+<section id="horario">
+  <div class="caja">
+    <div class="eti">Visítanos</div>
+    <h2>Horario y ubicación</h2>
+    <div class="info">
+      <div class="tarjeta">
+        <div id="dias"></div>
+        <p class="dir">📍 Las Heras 69, Concepción<br><a href="https://www.google.com/maps/search/?api=1&query=Las+Heras+69+Concepci%C3%B3n+Chile" target="_blank" rel="noopener">Cómo llegar</a></p>
+      </div>
+      <iframe class="mapa" loading="lazy" title="Mapa Badana" src="https://maps.google.com/maps?q=Las%20Heras%2069%2C%20Concepci%C3%B3n%2C%20Chile&z=16&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer><div class="caja">
+  <div style="display:flex;gap:14px;align-items:center">
+    <img src="logo.png" alt="">
+    <div>Badana Concepción<br><a href="https://www.instagram.com/badanaconcepcion/" target="_blank" rel="noopener">@badanaconcepcion</a></div>
+  </div>
+  <div class="cc">Página hecha por <a href="https://crosscorp.company">Cross Corp</a></div>
+</div></footer>
+
+<a href="#arma" class="btn verde flotante" id="flotante">Arma tu bowl →</a>
+
+<script>
+const WA='56936836171';
+const fmt=n=>'$'+n.toLocaleString('es-CL');
+const TAMANOS=[{id:'M',nombre:'Bowl M',detalle:'750 cc',precio:4000},{id:'L',nombre:'Bowl L',detalle:'1000 cc',precio:4500}];
+const PASOS=[
+ {id:'base',titulo:'Base',nota:'Escoge una',max:1,min:1,ops:['Arroz clásico','Arroz al cilantro','Lechuga','Repollo']},
+ {id:'proteina',titulo:'Proteína',nota:'Escoge una · proteína extra +$1.000',max:2,min:1,ops:['Pollo','Camarón','Poroto negro','Proteína de soya'],extraDesde:2,extraPrecio:1000},
+ {id:'verduras',titulo:'Verduras',nota:'Máximo tres',max:3,min:0,ops:['Porotos verdes','Lechuga','Arvejas','Repollo morado','Zanahoria','Choclo'],nuevo:['Porotos verdes']},
+ {id:'salsas',titulo:'Salsas',nota:'Máximo tres',max:3,min:0,ops:['Cilantro','Ajo','Queso crema','Cúrcuma','Merkén']},
+ {id:'toppings',titulo:'Toppings',nota:'Máximo dos',max:2,min:0,ops:['Sésamo','Chía','Merkén','Limón','Soya']},
+ {id:'extras',titulo:'Extras',nota:'+$800 c/u',max:99,min:0,ops:['Champiñón','Palmito','Aceitunas en rodajas','Tomate cherry','Palta','Choclo baby','Kanikama'],precio:800}
+];
+const sel={tam:'M'};PASOS.forEach(p=>sel[p.id]=[]);
+let cant=1;
+
+const cont=document.getElementById('pasos');
+let html=`<div class="paso"><header><h3><em>0</em>Tamaño</h3><small>Elige uno</small></header><div class="tamanos">`+
+ TAMANOS.map(t=>`<button type="button" class="tam" data-tam="${t.id}"><b>${t.nombre}</b><span>${t.detalle} · ${fmt(t.precio)}</span></button>`).join('')+`</div></div>`;
+PASOS.forEach((p,i)=>{
+ html+=`<div class="paso" data-paso="${p.id}"><header><h3><em>${i+1}</em>${p.titulo}</h3><small>${p.nota}</small></header><div class="chips">`+
+ p.ops.map(o=>`<button type="button" class="chip" data-op="${o}">${o}${(p.nuevo||[]).includes(o)?'<span class="n">NUEVO</span>':''}</button>`).join('')+
+ `</div>${p.id==='proteina'?'<div class="aviso-extra" id="avisoProt"></div>':''}</div>`;
+});
+cont.innerHTML=html;
+
+cont.addEventListener('click',e=>{
+ const t=e.target.closest('.tam');
+ if(t){sel.tam=t.dataset.tam;pintar();return}
+ const c=e.target.closest('.chip');if(!c||c.disabled)return;
+ const p=PASOS.find(x=>x.id===c.closest('.paso').dataset.paso),arr=sel[p.id],o=c.dataset.op;
+ if(arr.includes(o))arr.splice(arr.indexOf(o),1);
+ else if(p.max===1){arr.length=0;arr.push(o)}
+ else if(arr.length<p.max)arr.push(o);
+ pintar();
+});
+
+function total(){
+ let t=TAMANOS.find(x=>x.id===sel.tam).precio;
+ if(sel.proteina.length>1)t+=1000*(sel.proteina.length-1);
+ t+=800*sel.extras.length;
+ return t*cant;
+}
+function pintar(){
+ document.querySelectorAll('.tam').forEach(b=>b.classList.toggle('on',b.dataset.tam===sel.tam));
+ PASOS.forEach(p=>{
+  const arr=sel[p.id];
+  document.querySelectorAll(`[data-paso="${p.id}"] .chip`).forEach(b=>{
+   const on=arr.includes(b.dataset.op);b.classList.toggle('on',on);
+   b.disabled=!on&&p.max>1&&arr.length>=p.max;
+  });
+ });
+ document.getElementById('avisoProt').textContent=sel.proteina.length>1?`Segunda proteína: ${sel.proteina[1]} (+$1.000)`:'¿Con hambre? Elige una segunda proteína por +$1.000.';
+ const tm=TAMANOS.find(x=>x.id===sel.tam);
+ const filas=[['Tamaño',`${tm.nombre} (${tm.detalle})`]];
+ PASOS.forEach(p=>filas.push([p.titulo,sel[p.id].join(', ')||'—']));
+ document.getElementById('lista').innerHTML=filas.map(f=>`<li><span>${f[0]}</span><span>${f[1]}</span></li>`).join('');
+ document.getElementById('total').textContent=fmt(total());
+ document.getElementById('cant').textContent=cant;
+ document.getElementById('falta').textContent='';
+}
+document.getElementById('menos').onclick=()=>{if(cant>1){cant--;pintar()}};
+document.getElementById('mas').onclick=()=>{if(cant<20){cant++;pintar()}};
+const entrega=document.getElementById('entrega');
+entrega.onchange=()=>document.getElementById('dirBox').hidden=entrega.value!=='Delivery';
+
+document.getElementById('pedir').onclick=()=>{
+ const falta=[];
+ if(!sel.base.length)falta.push('la base');
+ if(!sel.proteina.length)falta.push('la proteína');
+ const dir=document.getElementById('direccion').value.trim();
+ if(entrega.value==='Delivery'&&!dir)falta.push('la dirección');
+ if(falta.length){document.getElementById('falta').textContent='Te falta elegir '+falta.join(' y ')+'.';return}
+ const tm=TAMANOS.find(x=>x.id===sel.tam);
+ const nombre=document.getElementById('nombre').value.trim();
+ let m=`Hola Badana! Quiero pedir:\n\n${cant} × ${tm.nombre} (${tm.detalle})\n`;
+ PASOS.forEach(p=>{if(sel[p.id].length)m+=`• ${p.titulo}: ${sel[p.id].join(', ')}\n`});
+ m+=`\nTotal: ${fmt(total())}\nEntrega: ${entrega.value}`;
+ if(entrega.value==='Delivery')m+=`\nDirección: ${dir}`;
+ if(nombre)m+=`\nNombre: ${nombre}`;
+ window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(m),'_blank');
+};
+
+// horario
+const HORARIO=[null,[630,1020],[630,1020],[630,1020],[630,1020],[630,1020],[660,990]]; // 0=domingo
+const NOMBRES=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const hh=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const ahora=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Santiago'}));
+const hoy=ahora.getDay(),min=ahora.getHours()*60+ahora.getMinutes();
+document.getElementById('dias').innerHTML=[1,2,3,4,5,6,0].map(d=>`<div class="dia${d===hoy?' hoy':''}"><span>${NOMBRES[d]}${d===hoy?' · hoy':''}</span><span>${HORARIO[d]?hh(HORARIO[d][0])+' – '+hh(HORARIO[d][1]):'Cerrado'}</span></div>`).join('');
+const est=document.getElementById('estado'),h=HORARIO[hoy];
+if(h&&min>=h[0]&&min<h[1]){est.className='estado abierto';est.querySelector('span').textContent='Abierto ahora · cierra a las '+hh(h[1])}
+else{
+ let txt='Cerrado ahora';
+ if(h&&min<h[0])txt+=' · abre hoy a las '+hh(h[0]);
+ else{let d=(hoy+1)%7;while(!HORARIO[d])d=(d+1)%7;txt+=` · abre el ${NOMBRES[d].toLowerCase()} a las ${hh(HORARIO[d][0])}`}
+ est.className='estado cerrado';est.querySelector('span').textContent=txt;
+}
+
+// cinta
+const palabras=['Arroz al cilantro','Pollo','Camarón','Palta','Queso crema','Merkén','Choclo','Sésamo','Kanikama','Poroto negro'];
+const linea=palabras.map(p=>p+'<b>●</b>').join('');
+document.getElementById('cinta').innerHTML=linea+linea;
+
+// botón flotante: se oculta cuando se ve el armador
+const flot=document.getElementById('flotante');
+new IntersectionObserver(es=>es.forEach(e=>flot.classList.toggle('oculto',e.isIntersecting)),{threshold:.05}).observe(document.getElementById('arma'));
+
+pintar();
+</script>
+</body>
+</html>
