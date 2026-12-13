@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banquetería Jorquera · Eventos y Jorquera Kids · Coronel</title>
+<meta name="description" content="Banquetería Jorquera: matrimonios, fiestas, ceremonias y eventos corporativos en Alto Los Maitenes, Coronel. Y Jorquera Kids, centro de eventos infantil. Cotiza tu evento en línea.">
+<meta property="og:title" content="Banquetería Jorquera · Eventos en Coronel">
+<meta property="og:description" content="Matrimonios, fiestas, ceremonias y cumpleaños infantiles en Alto Los Maitenes. Cotiza en línea.">
+<meta property="og:image" content="img/salon.jpg">
+<meta name="theme-color" content="#0e0d0c">
+<link rel="icon" href="img/logo-jorquera.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0e0d0c; --bg2:#171513; --card:#1d1a17; --ink:#f3ede4; --muted:#b5aa9b; --line:rgba(201,169,110,.22);
+  --acc:#c9a96e; --acc2:#e6cf9f; --accInk:#14110d;
+  --fh:'Cormorant Garamond',Georgia,serif; --fb:'Jost',system-ui,sans-serif;
+  --r:4px; --rBig:6px; --shadow:0 20px 50px rgba(0,0,0,.45);
+}
+body.kids{
+  --bg:#fffaf0; --bg2:#eef6ff; --card:#ffffff; --ink:#2c1d5e; --muted:#5d5487; --line:rgba(76,47,145,.14);
+  --acc:#ff3d7f; --acc2:#ffb703; --accInk:#fff;
+  --fh:'Fredoka',system-ui,sans-serif; --fb:'Fredoka',system-ui,sans-serif;
+  --r:18px; --rBig:28px; --shadow:0 14px 34px rgba(76,47,145,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--fb);font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .5s,color .5s;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+body.kids [data-mode="pro"], body:not(.kids) [data-mode="kids"]{display:none!important}
+
+/* ---------- Header ---------- */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:background .5s}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;height:74px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:46px;width:auto}
+.brand .kidslogo{height:56px;width:56px;border-radius:50%;box-shadow:0 4px 12px rgba(76,47,145,.25)}
+.switch{position:relative;display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px;flex-shrink:0}
+.switch button{position:relative;z-index:1;border:0;background:none;color:var(--muted);font:500 13.5px/1 var(--fb);letter-spacing:.04em;padding:11px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:color .3s}
+.switch button.on{color:var(--accInk)}
+.switch .pill{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:var(--acc);transition:all .45s cubic-bezier(.65,0,.35,1)}
+body.kids .switch .pill{background:linear-gradient(90deg,#ff3d7f,#ff8a3d)}
+.navlinks{display:flex;gap:26px;font-size:14px;letter-spacing:.06em}
+.navlinks a{text-decoration:none;color:var(--muted);transition:color .2s}
+.navlinks a:hover{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:500 14px/1 var(--fb);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:16px 28px;border-radius:var(--r);border:1px solid var(--acc);background:var(--acc);color:var(--accInk);cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px color-mix(in srgb,var(--acc) 35%,transparent)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:color-mix(in srgb,var(--ink) 35%,transparent)}
+body.kids .btn{text-transform:none;letter-spacing:0;font-size:17px;font-weight:600;border-radius:999px;border:0;box-shadow:0 6px 0 #c9245c}
+body.kids .btn:hover{box-shadow:0 8px 0 #c9245c;transform:translateY(-2px)}
+body.kids .btn.ghost{background:#fff;color:var(--ink);box-shadow:0 6px 0 #d9d2f2}
+.navcta{padding:12px 20px;font-size:12.5px}
+@media(max-width:960px){.navlinks{display:none}}
+@media(max-width:560px){.navcta{display:none}.switch button{padding:10px 12px;font-size:12.5px}.brand img{height:38px}.brand .kidslogo{height:48px;width:48px}}
+
+/* ---------- Hero PRO ---------- */
+.hero{position:relative;min-height:calc(100svh - 74px);display:flex;align-items:flex-end;overflow:hidden}
+.hero .bgimg{position:absolute;inset:0;background:url(img/salon.jpg) center/cover;transform:scale(1.04);animation:kb 18s ease-out forwards}
+@keyframes kb{to{transform:scale(1.12)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,13,12,.35) 0%,rgba(14,13,12,.55) 45%,rgba(14,13,12,.97) 100%)}
+.hero .in{position:relative;z-index:2;padding:110px 0 80px;max-width:760px}
+.eyebrow{font:500 12.5px/1 var(--fb);letter-spacing:.32em;text-transform:uppercase;color:var(--acc);display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.eyebrow::before{content:"";width:38px;height:1px;background:var(--acc)}
+h1,h2,h3{font-family:var(--fh);font-weight:500;line-height:1.08}
+.hero h1{font-size:clamp(44px,7.4vw,92px);letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:var(--acc2)}
+.hero p.lead{font-size:clamp(16px,1.6vw,19px);color:#d8cfc2;max-width:560px;margin:22px 0 34px;font-weight:300}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.stats{display:flex;flex-wrap:wrap;gap:38px;margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
+.stats b{display:block;font:500 34px/1 var(--fh);color:var(--acc2)}
+.stats span{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- Hero KIDS ---------- */
+.khero{position:relative;overflow:hidden;background:
+  radial-gradient(circle at 12% 20%,#ffe3ef 0 120px,transparent 121px),
+  radial-gradient(circle at 88% 78%,#dff1ff 0 160px,transparent 161px),
+  linear-gradient(160deg,#fff7e6 0%,#fff 50%,#eaf4ff 100%)}
+.khero .in{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:70px 0 90px;position:relative;z-index:2}
+.khero h1{font-size:clamp(42px,6.4vw,78px);font-weight:700;color:#4c2f91;letter-spacing:-.01em}
+.khero h1 .c1{color:#ff3d7f}.khero h1 .c2{color:#1fa3e0}.khero h1 .c3{color:#ffb703}
+.khero p.lead{font-size:clamp(17px,1.7vw,20px);color:var(--muted);margin:18px 0 30px;max-width:520px}
+.tag{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px dashed #ffb703;color:#b36b00;font-weight:600;font-size:14.5px;padding:8px 16px;border-radius:999px;margin-bottom:20px}
+.kphoto{position:relative}
+.kphoto .frame{background:#fff;padding:12px 12px 16px;border-radius:26px;box-shadow:var(--shadow);transform:rotate(3deg);transition:transform .4s}
+.kphoto .frame:hover{transform:rotate(0) scale(1.02)}
+.kphoto .frame img{border-radius:18px;width:100%;aspect-ratio:1.15;object-fit:cover}
+.kphoto .sticker{position:absolute;left:-18px;bottom:-22px;width:130px;height:130px;border-radius:50%;box-shadow:var(--shadow);transform:rotate(-10deg);animation:bob 3.5s ease-in-out infinite}
+@keyframes bob{50%{transform:rotate(-6deg) translateY(-8px)}}
+.balloon{position:absolute;z-index:1;width:var(--s,60px);height:calc(var(--s,60px)*1.2);border-radius:50% 50% 48% 52%/55% 55% 45% 45%;background:var(--c);opacity:.9;animation:float var(--d,9s) ease-in-out infinite}
+.balloon::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:70px;background:rgba(76,47,145,.25)}
+.balloon::before{content:"";position:absolute;left:22%;top:18%;width:22%;height:26%;border-radius:50%;background:rgba(255,255,255,.55)}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-22px) rotate(3deg)}}
+.confetti{position:absolute;inset:0;z-index:0;pointer-events:none;background-image:
+ radial-gradient(#ff3d7f 2.5px,transparent 3px),radial-gradient(#1fa3e0 2.5px,transparent 3px),radial-gradient(#ffb703 2.5px,transparent 3px),radial-gradient(#7bc950 2.5px,transparent 3px);
+ background-size:120px 120px,150px 150px,170px 170px,200px 200px;background-position:0 0,40px 70px,90px 20px,30px 120px;opacity:.55}
+.wave{display:block;width:100%;height:60px;margin-top:-1px}
+@media(max-width:860px){.khero .in{grid-template-columns:1fr;padding:46px 0 70px}.kphoto{max-width:440px;margin:10px auto 0}}
+
+/* ---------- Sections ---------- */
+section{padding:110px 0}
+.sh{max-width:720px;margin-bottom:56px}
+.sh.center{margin-left:auto;margin-right:auto;text-align:center}
+.sh.center .eyebrow{justify-content:center}
+.sh.center .eyebrow::after{content:"";width:38px;height:1px;background:var(--acc)}
+.sh h2{font-size:clamp(36px,4.6vw,58px)}
+.sh h2 em{font-style:italic;color:var(--acc)}
+.sh p{color:var(--muted);font-size:17px;margin-top:16px;font-weight:300}
+body.kids .sh h2{font-weight:700;color:#4c2f91}
+body.kids .sh h2 em{font-style:normal;color:var(--acc)}
+body.kids .sh p{font-weight:400}
+body.kids .eyebrow{letter-spacing:.12em;color:#1fa3e0;font-weight:600}
+body.kids .eyebrow::before,body.kids .sh.center .eyebrow::after{background:#1fa3e0;height:3px;border-radius:3px;width:26px}
+body.kids section{padding:90px 0}
+
+/* Event cards PRO */
+.events{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.ev{background:var(--bg);padding:42px 34px;transition:background .3s;position:relative}
+.ev:hover{background:var(--card)}
+.ev .n{font:italic 400 15px/1 var(--fh);color:var(--acc)}
+.ev h3{font-size:30px;margin:18px 0 12px}
+.ev p{color:var(--muted);font-size:15.5px;font-weight:300}
+.ev a{display:inline-block;margin-top:20px;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);text-decoration:none;border-bottom:1px solid transparent}
+.ev a:hover{border-color:var(--acc)}
+.ev svg{width:34px;height:34px;stroke:var(--acc);fill:none;stroke-width:1.2;position:absolute;right:30px;top:38px;opacity:.75}
+@media(max-width:900px){.events{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.events{grid-template-columns:1fr}}
+
+/* Event cards KIDS */
+.kevents{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.kev{background:#fff;border-radius:26px;padding:30px 26px;box-shadow:var(--shadow);border:3px solid transparent;transition:transform .25s,border-color .25s;position:relative;overflow:hidden}
+.kev:hover{transform:translateY(-6px) rotate(-.6deg);border-color:var(--k)}
+.kev .ic{width:66px;height:66px;border-radius:20px;background:var(--kbg);display:grid;place-items:center;margin-bottom:16px}
+.kev .ic svg{width:36px;height:36px}
+.kev h3{font-size:24px;font-weight:600;color:#2c1d5e}
+.kev p{color:var(--muted);font-size:16px;margin-top:8px}
+.kev .chip{display:inline-block;margin-top:14px;background:var(--kbg);color:var(--k);font-weight:600;font-size:13.5px;padding:6px 12px;border-radius:999px;cursor:pointer;text-decoration:none}
+@media(max-width:900px){.kevents{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.kevents{grid-template-columns:1fr}}
+
+/* Split venue */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.split .imgs{position:relative;height:620px}
+.split .imgs img{position:absolute;object-fit:cover;border-radius:var(--rBig);box-shadow:var(--shadow)}
+.split .imgs .a{width:72%;height:78%;top:0;left:0}
+.split .imgs .b{width:52%;height:54%;right:0;bottom:0;border:8px solid var(--bg)}
+.feat{list-style:none;margin-top:30px;display:grid;gap:18px}
+.feat li{display:flex;gap:16px;align-items:flex-start}
+.feat li i{flex-shrink:0;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--acc);font:italic 18px var(--fh)}
+.feat b{display:block;font-weight:500;font-size:16.5px}
+.feat span{color:var(--muted);font-size:15px;font-weight:300}
+@media(max-width:900px){.split{grid-template-columns:1fr;gap:44px}.split .imgs{height:460px}}
+
+/* Gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:240px;gap:14px}
+.gal figure{position:relative;overflow:hidden;border-radius:var(--rBig);cursor:zoom-in;background:var(--card)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.gal figure:hover img{transform:scale(1.06)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font:italic 20px var(--fh)}
+.gal .t2{grid-row:span 2}.gal .w2{grid-column:span 2}
+@media(max-width:800px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:190px}}
+
+/* Kids extras */
+.krow{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.kx{background:var(--bg2);border-radius:22px;padding:24px 20px;text-align:center}
+.kx .big{font-size:38px;line-height:1;margin-bottom:10px;display:block}
+.kx b{display:block;font-size:18px;color:#2c1d5e;font-weight:600}
+.kx span{font-size:15px;color:var(--muted)}
+@media(max-width:800px){.krow{grid-template-columns:1fr 1fr}}
+.promo{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;background:linear-gradient(120deg,#ff3d7f,#ff8a3d);color:#fff;border-radius:30px;padding:30px 34px;margin-top:40px;box-shadow:0 16px 34px rgba(255,61,127,.3)}
+.promo .pct{font:700 64px/1 var(--fh);background:#fff;color:#ff3d7f;border-radius:24px;padding:14px 20px;transform:rotate(-4deg)}
+.promo h3{font-size:26px;font-weight:700}
+.promo p{opacity:.92;font-size:16px}
+.promo img{width:120px;border-radius:18px;border:4px solid #fff;transform:rotate(4deg)}
+@media(max-width:700px){.promo{grid-template-columns:1fr;text-align:center;justify-items:center}}
+.kgal{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.kgal img{border-radius:24px;width:100%;aspect-ratio:1;object-fit:cover;box-shadow:var(--shadow);border:6px solid #fff}
+.kgal img:nth-child(1){transform:rotate(-2deg)}.kgal img:nth-child(3){transform:rotate(2deg)}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:s}
+.step{border-top:1px solid var(--acc);padding-top:24px;counter-increment:s}
+.step::before{content:"0" counter(s);font:italic 400 40px/1 var(--fh);color:var(--acc);display:block;margin-bottom:14px}
+.step b{display:block;font-size:17px;font-weight:500;margin-bottom:6px}
+.step span{color:var(--muted);font-size:15px;font-weight:300}
+body.kids .step{border:0;background:#fff;border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+body.kids .step::before{content:counter(s);font:700 22px/44px var(--fh);width:44px;height:44px;border-radius:50%;background:#ffb703;color:#fff;text-align:center}
+body.kids .step b{font-weight:600;color:#2c1d5e}
+body.kids .step span{font-weight:400}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* ---------- Form ---------- */
+.formsec{background:var(--bg2);transition:background .5s}
+.formgrid{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:start}
+.aside p{color:var(--muted);font-weight:300;margin-top:16px}
+.aside .contact{margin-top:34px;display:grid;gap:16px}
+.aside .contact a,.aside .contact div{display:flex;gap:14px;align-items:center;text-decoration:none;font-size:15.5px}
+.aside .contact svg{width:22px;height:22px;stroke:var(--acc);fill:none;stroke-width:1.5;flex-shrink:0}
+form{background:var(--card);border:1px solid var(--line);border-radius:var(--rBig);padding:38px;box-shadow:var(--shadow)}
+body.kids form{border:0;border-radius:30px}
+.fhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.fhead h3{font-size:28px}
+body.kids .fhead h3{font-weight:700;color:#4c2f91}
+.badge{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;padding:7px 12px;border:1px solid var(--acc);color:var(--acc);border-radius:999px;white-space:nowrap}
+body.kids .badge{background:#ffe3ef;border:0;letter-spacing:.04em;text-transform:none;font-weight:600;font-size:13.5px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:18px 18px}
+.fg .full{grid-column:1/-1}
+.legend{grid-column:1/-1;font:500 12px/1 var(--fb);letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin-top:10px}
+body.kids .legend{letter-spacing:.06em;font-weight:600;font-size:14px;color:#1fa3e0}
+label{display:block;font-size:13.5px;color:var(--muted);margin-bottom:7px;letter-spacing:.02em}
+label .req{color:var(--acc)}
+input,select,textarea{width:100%;font:400 16px/1.4 var(--fb);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:14px 15px;outline:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+body.kids input,body.kids select,body.kids textarea{background:#f7f5ff;border:2px solid #ece8fb;border-radius:14px}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--acc) 50%),linear-gradient(135deg,var(--acc) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:38px}
+body.kids select{background-image:linear-gradient(45deg,transparent 50%,var(--acc) 50%),linear-gradient(135deg,var(--acc) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}
+input[type=date],input[type=time]{min-height:51px;color-scheme:dark}
+body.kids input[type=date],body.kids input[type=time]{color-scheme:light}
+textarea{min-height:110px;resize:vertical}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:inline-block;padding:10px 15px;border:1px solid var(--line);border-radius:999px;font-size:14.5px;cursor:pointer;color:var(--muted);transition:all .2s;user-select:none}
+.opt input:checked+span{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+.opt input:focus-visible+span{box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 30%,transparent)}
+body.kids .opt span{border:2px solid #ece8fb;background:#f7f5ff;font-weight:500}
+body.kids .opt input:checked+span{background:#4c2f91;border-color:#4c2f91;color:#fff}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg .opt span{display:block;text-align:center;border-radius:var(--r);padding:14px}
+body.kids .seg .opt span{border-radius:14px}
+.hide{display:none!important}
+.fnote{font-size:13.5px;color:var(--muted);margin-top:16px;font-weight:300}
+.err{color:#ff7a7a;font-size:14px;margin-top:12px;min-height:20px}
+body.kids .err{color:#e0244f}
+form .btn{width:100%;margin-top:22px;padding:19px}
+.ok{display:none;text-align:center;padding:20px 0}
+.ok.show{display:block}
+.ok h3{font-size:30px;margin:12px 0 8px}
+.ok p{color:var(--muted)}
+@media(max-width:900px){.formgrid{grid-template-columns:1fr;gap:40px}}
+@media(max-width:560px){form{padding:26px 20px}.fg{grid-template-columns:1fr}}
+
+/* Map / footer */
+.mapbox{display:grid;grid-template-columns:1fr 1.3fr;border:1px solid var(--line);border-radius:var(--rBig);overflow:hidden;background:var(--card)}
+body.kids .mapbox{border:0;box-shadow:var(--shadow);border-radius:30px}
+.mapbox .info{padding:44px}
+.mapbox h3{font-size:34px;margin-bottom:12px}
+body.kids .mapbox h3{font-weight:700;color:#4c2f91}
+.mapbox p{color:var(--muted);font-weight:300}
+.mapbox iframe{width:100%;height:100%;min-height:360px;border:0;filter:grayscale(.6) contrast(1.05)}
+body.kids .mapbox iframe{filter:none}
+.mapbox .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+@media(max-width:800px){.mapbox{grid-template-columns:1fr}.mapbox .info{padding:30px 24px}}
+footer{border-top:1px solid var(--line);padding:50px 0 34px;font-size:14px;color:var(--muted)}
+.foot{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;align-items:center}
+.foot img{height:44px}
+.foot .soc{display:flex;gap:18px}
+.foot .soc a{text-decoration:none}
+.foot .soc a:hover{color:var(--acc)}
+.credit{margin-top:28px;font-size:12.5px;text-align:center;opacity:.75}
+.credit a{color:var(--acc);text-decoration:none}
+
+/* WhatsApp float */
+.wa{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.3);transition:transform .2s}
+.wa:hover{transform:scale(1.08)}
+.wa svg{width:30px;height:30px;fill:#fff}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:80;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lb.show{display:flex}
+.lb img{max-height:90vh;border-radius:6px}
+
+/* Reveal + mode transition */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+main{transition:opacity .28s}
+main.fade{opacity:0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#inicio" aria-label="Inicio">
+      <img data-mode="pro" src="img/logo-jorquera.png" alt="Jorquera Banquetería - Eventos">
+      <img data-mode="kids" class="kidslogo" src="img/logo-kids.png" alt="Jorquera Kids Alto Los Maitenes">
+    </a>
+    <nav class="navlinks">
+      <a href="#eventos">Eventos</a>
+      <a href="#lugar" data-mode="pro">El lugar</a>
+      <a href="#entretencion" data-mode="kids">Entretención</a>
+      <a href="#galeria">Galería</a>
+      <a href="#ubicacion">Ubicación</a>
+    </nav>
+    <div class="switch" role="tablist" aria-label="Tipo de evento">
+      <span class="pill" aria-hidden="true"></span>
+      <button role="tab" id="bPro" class="on" onclick="setMode('pro')">Banquetería</button>
+      <button role="tab" id="bKids" onclick="setMode('kids')">Jorquera Kids</button>
+    </div>
+    <a href="#cotizar" class="btn navcta">Cotizar</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= HERO PRO ================= -->
+<section class="hero" id="inicio" data-mode="pro" style="padding:0">
+  <div class="bgimg" role="img" aria-label="Salón de eventos Jorquera montado para un evento"></div>
+  <div class="wrap">
+    <div class="in">
+      <div class="eyebrow">Banquetería · Eventos · Coronel</div>
+      <h1>Celebraciones que se recuerdan <em>para siempre</em></h1>
+      <p class="lead">Matrimonios, fiestas, ceremonias y eventos corporativos con banquetería propia, montaje completo y un centro de eventos en Alto Los Maitenes, rodeado de naturaleza.</p>
+      <div class="ctas">
+        <a href="#cotizar" class="btn">Cotizar mi evento</a>
+        <a href="#eventos" class="btn ghost">Ver eventos</a>
+      </div>
+      <div class="stats">
+        <div><b>Todo</b><span>en un solo lugar</span></div>
+        <div><b>Salón + jardín</b><span>interior y aire libre</span></div>
+        <div><b>VIII Región</b><span>somos de Coronel</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HERO KIDS ================= -->
+<section class="khero" id="inicio-k" data-mode="kids" style="padding:0">
+  <div class="confetti"></div>
+  <span class="balloon" style="--c:#ff3d7f;--s:58px;left:4%;top:14%;--d:8s"></span>
+  <span class="balloon" style="--c:#1fa3e0;--s:44px;left:46%;top:6%;--d:10s"></span>
+  <span class="balloon" style="--c:#ffb703;--s:52px;right:5%;top:10%;--d:7s"></span>
+  <span class="balloon" style="--c:#7bc950;--s:38px;left:40%;bottom:12%;--d:9s"></span>
+  <div class="wrap">
+    <div class="in">
+      <div>
+        <span class="tag">🎈 Centro de eventos infantil · ¡Agenda abierta!</span>
+        <h1><span class="c1">¡A</span> <span class="c2">celebrar</span><br>en grande, <span class="c3">peques!</span></h1>
+        <p class="lead">Cumpleaños, primer añito y fiestas temáticas en Jorquera Kids, Alto Los Maitenes. Inflables, juegos, comida rica y todo listo para que tú solo disfrutes.</p>
+        <div class="ctas" style="display:flex;flex-wrap:wrap;gap:14px">
+          <a href="#cotizar" class="btn">Reservar mi fecha</a>
+          <a href="#eventos" class="btn ghost">Ver fiestas</a>
+        </div>
+      </div>
+      <div class="kphoto">
+        <div class="frame"><img src="img/kids-castillo.jpg" alt="Niños jugando en el castillo inflable de Jorquera Kids"></div>
+        <img class="sticker" src="img/logo-kids.png" alt="">
+      </div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" style="position:relative;z-index:2"><path d="M0 30 C 240 70 480 0 720 26 S 1200 60 1440 22 V60 H0Z" fill="#fffaf0"/></svg>
+</section>
+
+<!-- ================= EVENTOS PRO ================= -->
+<section id="eventos" data-mode="pro">
+  <div class="wrap">
+    <div class="sh rv">
+      <div class="eyebrow">Nuestros eventos</div>
+      <h2>Cada ocasión, <em>con su propio estilo</em></h2>
+      <p>Nos encargamos de la comida, el montaje y los detalles para que tú y tus invitados solo se dediquen a disfrutar.</p>
+    </div>
+    <div class="events rv">
+      <div class="ev"><svg viewBox="0 0 24 24"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M10 5l2-2 2 2"/></svg>
+        <span class="n">01</span><h3>Matrimonios</h3><p>Ceremonia en el jardín, cóctel y cena en salón. Mesas vestidas, centros florales y pista de baile iluminada.</p><a href="#cotizar" data-ev="Matrimonio">Cotizar →</a></div>
+      <div class="ev"><svg viewBox="0 0 24 24"><path d="M4 20l5-14 9 9-14 5z"/><path d="M14 4l1 2M19 8l2-1M17 3l-1 2"/></svg>
+        <span class="n">02</span><h3>Fiestas y celebraciones</h3><p>Cumpleaños, aniversarios y quinceañeros con banquetería, música y la energía de una buena fiesta.</p><a href="#cotizar" data-ev="Fiesta / cumpleaños adulto">Cotizar →</a></div>
+      <div class="ev"><svg viewBox="0 0 24 24"><path d="M12 3c-4 4-4 8 0 12 4-4 4-8 0-12z"/><path d="M12 15v6M8 21h8"/></svg>
+        <span class="n">03</span><h3>Ceremonias</h3><p>Ceremonias civiles y simbólicas al aire libre, bajo los árboles, con altar, pasillo y sillas Tiffany.</p><a href="#cotizar" data-ev="Ceremonia civil / simbólica">Cotizar →</a></div>
+      <div class="ev"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="1"/><path d="M8 7V4h8v3"/></svg>
+        <span class="n">04</span><h3>Eventos corporativos</h3><p>Fiestas de fin de año, aniversarios de empresa, seminarios y cenas de camaradería.</p><a href="#cotizar" data-ev="Evento corporativo / fin de año">Cotizar →</a></div>
+      <div class="ev"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>
+        <span class="n">05</span><h3>Graduaciones</h3><p>Licenciaturas y cenas de graduación para colegios, institutos y universidades.</p><a href="#cotizar" data-ev="Graduación / licenciatura">Cotizar →</a></div>
+      <div class="ev"><svg viewBox="0 0 24 24"><path d="M3 12h18M5 12a7 7 0 0 1 14 0"/><path d="M12 5V3M4 16h16"/></svg>
+        <span class="n">06</span><h3>Banquetería</h3><p>Cóctel, almuerzos y cenas con servicio de garzones, vajilla y montaje para tu evento.</p><a href="#cotizar" data-ev="Solo banquetería">Cotizar →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EVENTOS KIDS ================= -->
+<section id="eventos-k" data-mode="kids" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sh center rv">
+      <div class="eyebrow">Fiestas para peques</div>
+      <h2>¿Qué vamos a <em>celebrar?</em></h2>
+      <p>Elige tu fiesta y nosotros ponemos el lugar, los juegos y la comida.</p>
+    </div>
+    <div class="kevents">
+      <div class="kev rv" style="--k:#ff3d7f;--kbg:#ffe3ef"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#ff3d7f" stroke-width="1.8" stroke-linecap="round"><path d="M4 21h16v-8H4z"/><path d="M4 16c2 1.5 4 1.5 6 0s4-1.5 6 0 3 1.5 4 0"/><path d="M8 13v-3M12 13v-3M16 13v-3"/><path d="M8 7.5c0-1 .8-1.5 0-3-.8 1.5 0 2 0 3zM12 7.5c0-1 .8-1.5 0-3-.8 1.5 0 2 0 3zM16 7.5c0-1 .8-1.5 0-3-.8 1.5 0 2 0 3z"/></svg></div>
+        <h3>Cumpleaños infantil</h3><p>La fiesta completa: inflables, juegos, animación y comida para los invitados.</p><a class="chip" href="#cotizar" data-ev="Cumpleaños infantil">Cotizar →</a></div>
+      <div class="kev rv" style="--k:#1fa3e0;--kbg:#ddf2ff"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1fa3e0" stroke-width="1.8" stroke-linecap="round"><path d="M12 21v-9M9 6l3-3 3 3"/><path d="M8 12h8l-1 9H9z"/></svg></div>
+        <h3>Primer añito</h3><p>Un primer cumpleaños inolvidable, con decoración a tu gusto y espacio cómodo para toda la familia.</p><a class="chip" href="#cotizar" data-ev="Primer añito">Cotizar →</a></div>
+      <div class="kev rv" style="--k:#e69500;--kbg:#fff1cc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e69500" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></div>
+        <h3>Fiesta temática</h3><p>Superhéroes, princesas, autos, dinosaurios… tú eliges el tema y lo hacemos realidad.</p><a class="chip" href="#cotizar" data-ev="Fiesta temática">Cotizar →</a></div>
+      <div class="kev rv" style="--k:#4c9a2a;--kbg:#e4f6d9"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#4c9a2a" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="9" r="4"/><path d="M5 21c1-4 4-6 7-6s6 2 7 6"/></svg></div>
+        <h3>Baby shower y bautizos</h3><p>Celebraciones familiares en un espacio seguro, con zona de juegos para los más grandes.</p><a class="chip" href="#cotizar" data-ev="Baby shower / bautizo">Cotizar →</a></div>
+      <div class="kev rv" style="--k:#7b4fd6;--kbg:#ece4ff"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#7b4fd6" stroke-width="1.8" stroke-linecap="round"><path d="M3 10l9-6 9 6v10H3z"/><path d="M9 20v-6h6v6"/></svg></div>
+        <h3>Jardines y colegios</h3><p>Fiestas de fin de año, paseos de curso y celebraciones para grupos.</p><a class="chip" href="#cotizar" data-ev="Fiesta de curso / jardín / colegio">Cotizar →</a></div>
+      <div class="kev rv" style="--k:#e0244f;--kbg:#ffe0e6"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e0244f" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h16l-2 11H6z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></div>
+        <h3>Fiesta a tu medida</h3><p>¿Tienes otra idea? Cuéntanos qué te imaginas y armamos el pack para tu evento.</p><a class="chip" href="#cotizar" data-ev="Otro evento infantil">Cotizar →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EL LUGAR (PRO) ================= -->
+<section id="lugar" data-mode="pro" style="background:var(--bg2)">
+  <div class="wrap split">
+    <div class="imgs rv">
+      <img class="a" src="img/ceremonia.jpg" alt="Ceremonia al aire libre bajo los árboles">
+      <img class="b" src="img/mesa.jpg" alt="Mesa vestida en negro y dorado">
+    </div>
+    <div class="rv">
+      <div class="eyebrow">Centro de eventos Alto Los Maitenes</div>
+      <h2 style="font-size:clamp(36px,4.6vw,56px)">Un lugar pensado <em style="color:var(--acc)">para celebrar</em></h2>
+      <p style="color:var(--muted);margin-top:16px;font-weight:300;font-size:17px">Salón amplio con pista de baile e iluminación, jardines con árboles nativos, piscina y puente de madera para fotos únicas. Todo en Coronel, a minutos de Concepción.</p>
+      <ul class="feat">
+        <li><i>i</i><div><b>Salón de eventos</b><span>Mesas redondas, sillas Chiavari doradas, escenario y luces de fiesta.</span></div></li>
+        <li><i>ii</i><div><b>Jardín para ceremonias</b><span>Altar, pasillo y guirnaldas de luces bajo los árboles.</span></div></li>
+        <li><i>iii</i><div><b>Montaje y decoración</b><span>Mantelería, vajilla, centros de mesa y arreglos florales.</span></div></li>
+        <li><i>iv</i><div><b>Plataforma 360°</b><span>Videos 360 para que tus invitados se lleven un recuerdo.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ENTRETENCIÓN (KIDS) ================= -->
+<section id="entretencion" data-mode="kids" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sh center rv">
+      <div class="eyebrow">Todo en un solo lugar</div>
+      <h2>¡Diversión <em>asegurada!</em></h2>
+      <p>Los niños juegan, los grandes descansan y nadie tiene que limpiar después.</p>
+    </div>
+    <div class="krow rv">
+      <div class="kx"><span class="big">🏰</span><b>Juegos inflables</b><span>Castillos y toboganes</span></div>
+      <div class="kx"><span class="big">🏀</span><b>Máquinas de juego</b><span>Básquetbol y más</span></div>
+      <div class="kx"><span class="big">🍕</span><b>Party food</b><span>Hot dogs, papas, pizzas y waffles</span></div>
+      <div class="kx"><span class="big">🎁</span><b>Sorpresas</b><span>Bolsitas y decoración temática</span></div>
+    </div>
+    <div class="promo rv">
+      <div class="pct">5%</div>
+      <div><h3>¡Nueva alianza con MT Party Food!</h3><p>Si celebras tu cumpleaños o evento en Jorquera Kids, obtienes un 5% de descuento en cualquiera de sus packs de comida.</p></div>
+      <img src="img/kids-alianza.jpg" alt="Afiche alianza MT Party Food y Jorquera Kids">
+    </div>
+  </div>
+</section>
+
+<!-- ================= CÓMO FUNCIONA ================= -->
+<section>
+  <div class="wrap">
+    <div class="sh rv" data-mode="pro"><div class="eyebrow">Cómo trabajamos</div><h2>De la idea <em>al gran día</em></h2></div>
+    <div class="sh center rv" data-mode="kids"><div class="eyebrow">Así de fácil</div><h2>Reservar es <em>pan comido</em></h2></div>
+    <div class="steps rv">
+      <div class="step"><b>Cuéntanos tu evento</b><span>Llena el formulario con fecha, lugar e invitados.</span></div>
+      <div class="step"><b>Te contactamos</b><span>Te escribimos por WhatsApp con opciones y valores.</span></div>
+      <div class="step"><b>Diseñamos juntos</b><span>Definimos menú, decoración y cada detalle.</span></div>
+      <div class="step"><b>¡A celebrar!</b><span>El día del evento nos encargamos de todo.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALERÍA ================= -->
+<section id="galeria" data-mode="pro" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh rv"><div class="eyebrow">Galería</div><h2>Momentos <em>Jorquera</em></h2></div>
+    <div class="gal rv">
+      <figure class="t2 w2"><img src="img/salon.jpg" alt="Salón montado para evento" loading="lazy"><figcaption>Salón de eventos</figcaption></figure>
+      <figure class="t2"><img src="img/maitenes.jpg" alt="Bienvenida a matrimonio en Alto Los Maitenes" loading="lazy"><figcaption>Matrimonios</figcaption></figure>
+      <figure class="t2"><img src="img/mesa.jpg" alt="Montaje de mesa negro y dorado" loading="lazy"><figcaption>Montaje de mesas</figcaption></figure>
+      <figure class="w2"><img src="img/ceremonia.jpg" alt="Ceremonia al aire libre" loading="lazy" style="object-position:center 78%"><figcaption>Ceremonias al aire libre</figcaption></figure>
+      <figure class="w2"><img src="img/maitenes.jpg" alt="Jardín y piscina Alto Los Maitenes" loading="lazy" style="object-position:right 62%"><figcaption>Jardines y piscina</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section id="galeria-k" data-mode="kids" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh center rv"><div class="eyebrow">Galería</div><h2>Así se vive <em>Jorquera Kids</em></h2></div>
+    <div class="kgal rv">
+      <img src="img/kids-castillo.jpg" alt="Niños en el inflable" loading="lazy">
+      <img src="img/logo-kids.png" alt="Logo Jorquera Kids" loading="lazy" style="background:#fff">
+      <img src="img/kids-alianza.jpg" alt="Party food" loading="lazy">
+    </div>
+    <p style="text-align:center;margin-top:30px"><a class="btn ghost" href="https://www.instagram.com/jorquerakids" target="_blank" rel="noopener">Ver más en Instagram</a></p>
+  </div>
+</section>
+
+<!-- ================= FORMULARIO ================= -->
+<section id="cotizar" class="formsec">
+  <div class="wrap formgrid">
+    <div class="aside rv">
+      <div class="eyebrow">Cotiza tu evento</div>
+      <h2 style="font-size:clamp(36px,4.4vw,54px)" data-mode="pro">Hablemos de <em style="color:var(--acc)">tu celebración</em></h2>
+      <h2 style="font-size:clamp(36px,4.4vw,54px);font-weight:700;color:#4c2f91" data-mode="kids">¡Reserva la <span style="color:#ff3d7f">fiesta!</span></h2>
+      <p>Completa los datos y tu solicitud nos llega directo por WhatsApp. Te respondemos con disponibilidad y una cotización a tu medida.</p>
+      <div class="contact">
+        <a href="https://wa.me/56999421029" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+56 9 9942 1029</a>
+        <div><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Av. Las Torres, parcela 41, Coronel</div>
+        <a data-mode="pro" href="https://www.instagram.com/banqueteriajorquera" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>@banqueteriajorquera</a>
+        <a data-mode="kids" href="https://www.instagram.com/jorquerakids" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>@jorquerakids</a>
+      </div>
+    </div>
+
+    <form id="f" novalidate class="rv">
+      <div id="fbody">
+        <div class="fhead"><h3 id="ftitle">Solicitud de cotización</h3><span class="badge" id="fbadge">Banquetería</span></div>
+        <div class="fg">
+          <div class="legend">Tus datos</div>
+          <div><label for="nombre">Nombre y apellido <span class="req">*</span></label><input id="nombre" autocomplete="name" required></div>
+          <div><label for="tel">WhatsApp / teléfono <span class="req">*</span></label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+56 9 ..." required></div>
+          <div class="full"><label for="email">Correo (opcional)</label><input id="email" type="email" autocomplete="email"></div>
+
+          <div class="legend">El evento</div>
+          <div class="full"><label for="tipo">Tipo de evento <span class="req">*</span></label>
+            <select id="tipo" required></select></div>
+          <div class="full hide" id="otroWrap"><label for="otro">¿Qué evento es?</label><input id="otro" placeholder="Cuéntanos qué celebras"></div>
+
+          <div class="kidsonly hide" style="display:contents">
+            <div class="kidsonly"><label for="festejado">Nombre del festejado/a</label><input id="festejado"></div>
+            <div class="kidsonly"><label for="edad">Edad que cumple</label><input id="edad" type="number" min="0" max="18" inputmode="numeric"></div>
+            <div class="kidsonly full"><label for="tema">Temática (opcional)</label><input id="tema" placeholder="Ej: Spiderman, princesas, dinosaurios…"></div>
+          </div>
+
+          <div><label for="fecha">Fecha del evento <span class="req">*</span></label><input id="fecha" type="date" required></div>
+          <div><label for="hora">Hora de inicio</label><input id="hora" type="time"></div>
+          <div class="full"><label><input type="checkbox" id="flex" style="width:auto;display:inline-block;margin-right:8px;-webkit-appearance:checkbox;appearance:auto">Mi fecha es flexible</label></div>
+
+          <div class="full"><label for="inv">Cantidad de invitados <span class="req">*</span></label><input id="inv" type="number" min="1" inputmode="numeric" placeholder="Aprox." required></div>
+          <div class="full kidsonly hide"><label for="ninos">¿Cuántos son niños?</label><input id="ninos" type="number" min="0" inputmode="numeric" placeholder="Aprox."></div>
+
+          <div class="legend">¿Dónde?</div>
+          <div class="full seg">
+            <label class="opt" style="margin:0"><input type="radio" name="lugar" value="local" checked><span id="lugarLocal">En Alto Los Maitenes</span></label>
+            <label class="opt" style="margin:0"><input type="radio" name="lugar" value="otro"><span>En otro lugar</span></label>
+          </div>
+          <div class="full hide" id="dirWrap"><label for="dir">Lugar pensado / dirección y comuna <span class="req">*</span></label><input id="dir" placeholder="Ej: Casa en San Pedro de la Paz, salón X…"></div>
+
+          <div class="legend">¿Qué necesitas?</div>
+          <div class="full opts" id="servicios"></div>
+
+          <div class="full"><label for="pres">Presupuesto aproximado (opcional)</label>
+            <select id="pres"><option value="">Prefiero no decir</option><option>Menos de $500.000</option><option>$500.000 – $1.500.000</option><option>$1.500.000 – $3.000.000</option><option>$3.000.000 – $6.000.000</option><option>Más de $6.000.000</option></select></div>
+          <div class="full"><label for="msg">Cuéntanos más</label><textarea id="msg" placeholder="Estilo, colores, menú que te gustaría, dudas…"></textarea></div>
+        </div>
+        <div class="err" id="err" role="alert"></div>
+        <button class="btn" type="submit"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg>Enviar solicitud por WhatsApp</button>
+        <p class="fnote">Al enviar se abrirá WhatsApp con tu solicitud lista. Solo tienes que tocar "enviar".</p>
+      </div>
+      <div class="ok" id="ok">
+        <svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="var(--acc)" stroke-width="1.5" style="margin:0 auto"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3 3 7-7"/></svg>
+        <h3>¡Solicitud lista!</h3>
+        <p>Se abrió WhatsApp con tu mensaje. Si no se abrió, <a id="walink" href="#" target="_blank" rel="noopener" style="color:var(--acc)">toca aquí</a>.</p>
+        <p style="margin-top:18px"><a href="#" onclick="resetForm();return false" style="color:var(--acc)">Hacer otra solicitud</a></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ================= UBICACIÓN ================= -->
+<section id="ubicacion">
+  <div class="wrap">
+    <div class="mapbox rv">
+      <div class="info">
+        <div class="eyebrow">Ubicación</div>
+        <h3>Alto Los Maitenes</h3>
+        <p>Avenida Las Torres, parcela 41<br>Coronel, Región del Biobío</p>
+        <p style="margin-top:14px" data-mode="pro">Banquetería Jorquera y Jorquera Kids comparten centro de eventos. También llevamos la banquetería a tu lugar.</p>
+        <p style="margin-top:14px" data-mode="kids">Jorquera Kids está en el mismo centro de eventos de Banquetería Jorquera. ¡Fácil de llegar y con estacionamiento!</p>
+        <div class="btns">
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Avenida+Las+Torres+parcela+41+Coronel+Chile" target="_blank" rel="noopener">Cómo llegar</a>
+          <a class="btn ghost" href="https://wa.me/56999421029" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+      <iframe title="Mapa Alto Los Maitenes" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Avenida%20Las%20Torres%20parcela%2041%2C%20Coronel%2C%20Chile&z=14&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <img data-mode="pro" src="img/logo-jorquera.png" alt="Jorquera Banquetería - Eventos">
+      <img data-mode="kids" src="img/logo-kids.png" alt="Jorquera Kids" style="height:70px;border-radius:50%">
+      <div>Banquetería y eventos · Coronel, VIII Región<br>+56 9 9942 1029</div>
+      <div class="soc">
+        <a href="https://www.instagram.com/banqueteriajorquera" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.instagram.com/jorquerakids" target="_blank" rel="noopener">Jorquera Kids</a>
+        <a href="https://wa.me/56999421029" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div class="credit">© <span id="y"></span> Banquetería Jorquera · Sitio creado por <a href="https://crosscorp.company" target="_blank" rel="noopener">Cross Corp</a></div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/56999421029" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg></a>
+
+<div class="lb" id="lb" onclick="this.classList.remove('show')"><img id="lbimg" alt=""></div>
+
+<script>
+const WA='56999421029';
+const DATA={
+  pro:{
+    tipos:['Matrimonio','Fiesta / cumpleaños adulto','Aniversario','Quinceañero','Ceremonia civil / simbólica','Evento corporativo / fin de año','Graduación / licenciatura','Solo banquetería','Otro'],
+    serv:['Banquetería / cena','Cóctel','Salón y montaje','Ceremonia en jardín','Decoración y flores','Música / DJ e iluminación','Plataforma 360°','Barra de tragos','Torta / mesa dulce'],
+    badge:'Banquetería', title:'Solicitud de cotización'
+  },
+  kids:{
+    tipos:['Cumpleaños infantil','Primer añito','Fiesta temática','Baby shower / bautizo','Fiesta de curso / jardín / colegio','Otro evento infantil'],
+    serv:['Juegos inflables','Máquinas de juego','Party food (hot dogs, papas, pizzas, waffles)','Torta y mesa dulce','Decoración temática','Bolsitas sorpresa','Animación','Comida para adultos'],
+    badge:'Jorquera Kids 🎈', title:'¡Reserva tu fiesta!'
+  }
+};
+let mode='pro';
+const $=id=>document.getElementById(id);
+
+function fillForm(){
+  const d=DATA[mode];
+  const keep=$('tipo').value;
+  $('tipo').innerHTML='<option value="">Selecciona…</option>'+d.tipos.map(t=>`<option>${t}</option>`).join('');
+  if(d.tipos.includes(keep)) $('tipo').value=keep;
+  $('servicios').innerHTML=d.serv.map(s=>`<label class="opt"><input type="checkbox" name="serv" value="${s}"><span>${s}</span></label>`).join('');
+  $('fbadge').textContent=d.badge; $('ftitle').textContent=d.title;
+  $('lugarLocal').textContent=mode==='kids'?'En Jorquera Kids':'En Alto Los Maitenes';
+  document.querySelectorAll('.kidsonly').forEach(e=>e.classList.toggle('hide',mode!=='kids'));
+  toggleOtro();
+}
+function movePill(){
+  const b=$(mode==='kids'?'bKids':'bPro'), p=document.querySelector('.switch .pill');
+  p.style.left=b.offsetLeft+'px'; p.style.width=b.offsetWidth+'px';
+}
+function setMode(m,initial){
+  if(m===mode && !initial) return;
+  const main=$('main');
+  const apply=()=>{
+    mode=m;
+    document.body.classList.toggle('kids',m==='kids');
+    $('bPro').classList.toggle('on',m==='pro'); $('bKids').classList.toggle('on',m==='kids');
+    $('bPro').setAttribute('aria-selected',m==='pro'); $('bKids').setAttribute('aria-selected',m==='kids');
+    document.querySelector('meta[name=theme-color]').content=m==='kids'?'#fffaf0':'#0e0d0c';
+    document.title=m==='kids'?'Jorquera Kids · Centro de eventos infantil · Coronel':'Banquetería Jorquera · Eventos y Jorquera Kids · Coronel';
+    history.replaceState(null,'',m==='kids'?'#kids':location.pathname);
+    fillForm(); movePill(); observe();
+    main.classList.remove('fade');
+  };
+  if(initial){apply();return}
+  main.classList.add('fade');
+  setTimeout(()=>{apply();window.scrollTo({top:0,behavior:'instant'})},260);
+}
+
+// Anchor links: jump to the visible section of the current mode
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]'); if(!a) return;
+  const id=a.getAttribute('href').slice(1); if(!id) return;
+  const t=(mode==='kids'&&document.getElementById(id+'-k'))||document.getElementById(id);
+  if(t){e.preventDefault(); t.scrollIntoView({behavior:'smooth'});}
+});
+// Event-card shortcuts preselect the type
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-ev]'); if(!a) return;
+  setTimeout(()=>{$('tipo').value=a.dataset.ev; toggleOtro();},50);
+});
+function toggleOtro(){ $('otroWrap').classList.toggle('hide',!/^Otro/.test($('tipo').value)); }
+$('tipo').addEventListener('change',toggleOtro);
+document.querySelectorAll('input[name=lugar]').forEach(r=>r.addEventListener('change',()=>{
+  $('dirWrap').classList.toggle('hide',document.querySelector('input[name=lugar]:checked').value!=='otro');
+}));
+const today=new Date(); today.setMinutes(today.getMinutes()-today.getTimezoneOffset());
+$('fecha').min=today.toISOString().slice(0,10);
+
+function fmtDate(v){ if(!v) return ''; const [y,m,d]=v.split('-'); const dias=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  const dt=new Date(+y,m-1,+d); return `${dias[dt.getDay()]} ${d}/${m}/${y}`; }
+
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>$(id).value.trim();
+  const lugar=document.querySelector('input[name=lugar]:checked').value;
+  const miss=[];
+  if(!v('nombre')) miss.push('nombre');
+  if(v('tel').replace(/\D/g,'').length<8) miss.push('teléfono');
+  if(!v('tipo')) miss.push('tipo de evento');
+  if(!v('fecha')) miss.push('fecha');
+  if(!v('inv')) miss.push('invitados');
+  if(lugar==='otro' && !v('dir')) miss.push('lugar del evento');
+  document.querySelectorAll('#f input,#f select').forEach(i=>i.style.borderColor='');
+  if(miss.length){
+    $('err').textContent='Falta completar: '+miss.join(', ')+'.';
+    const map={nombre:'nombre','teléfono':'tel','tipo de evento':'tipo',fecha:'fecha',invitados:'inv','lugar del evento':'dir'};
+    miss.forEach(m=>{$(map[m]).style.borderColor='#ff5a6e'}); $(map[miss[0]]).focus(); return;
+  }
+  $('err').textContent='';
+  const serv=[...document.querySelectorAll('input[name=serv]:checked')].map(i=>i.value);
+  const kids=mode==='kids';
+  let t=kids?'🎈 *Solicitud Jorquera Kids* (desde la web)\n\n':'✨ *Solicitud de cotización · Banquetería Jorquera* (desde la web)\n\n';
+  t+=`👤 *Nombre:* ${v('nombre')}\n📱 *Teléfono:* ${v('tel')}\n`;
+  if(v('email')) t+=`✉️ *Correo:* ${v('email')}\n`;
+  t+=`\n🎉 *Evento:* ${v('tipo')}${v('otro')&&/^Otro/.test(v('tipo'))?' – '+v('otro'):''}\n`;
+  if(kids){ if(v('festejado')) t+=`🧒 *Festejado/a:* ${v('festejado')}${v('edad')?' ('+v('edad')+' años)':''}\n`; else if(v('edad')) t+=`🧒 *Edad:* ${v('edad')} años\n`;
+    if(v('tema')) t+=`🦸 *Temática:* ${v('tema')}\n`; }
+  t+=`📅 *Fecha:* ${fmtDate(v('fecha'))}${$('flex').checked?' (fecha flexible)':''}\n`;
+  if(v('hora')) t+=`🕒 *Hora de inicio:* ${v('hora')}\n`;
+  t+=`👥 *Invitados:* ${v('inv')}${kids&&v('ninos')?' ('+v('ninos')+' niños)':''}\n`;
+  t+=`📍 *Lugar:* ${lugar==='local'?(kids?'Jorquera Kids, Alto Los Maitenes':'Centro de eventos Alto Los Maitenes'):v('dir')}\n`;
+  if(serv.length) t+=`\n🧾 *Necesito:*\n${serv.map(s=>'• '+s).join('\n')}\n`;
+  if(v('pres')) t+=`\n💰 *Presupuesto aprox.:* ${v('pres')}\n`;
+  if(v('msg')) t+=`\n📝 *Comentarios:* ${v('msg')}\n`;
+  const url='https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+  $('walink').href=url;
+  window.open(url,'_blank');
+  $('fbody').style.display='none'; $('ok').classList.add('show');
+});
+function resetForm(){ $('f').reset(); $('fbody').style.display=''; $('ok').classList.remove('show'); $('dirWrap').classList.add('hide'); toggleOtro(); }
+
+// Lightbox
+document.querySelectorAll('.gal figure').forEach(f=>f.addEventListener('click',()=>{$('lbimg').src=f.querySelector('img').src;$('lb').classList.add('show')}));
+
+// Reveal
+let io;
+function observe(){
+  if(!('IntersectionObserver' in window)){document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));return}
+  io=io||new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+  document.querySelectorAll('.rv:not(.in)').forEach(e=>io.observe(e));
+}
+$('y').textContent=new Date().getFullYear();
+window.addEventListener('resize',movePill);
+setMode(location.hash==='#kids'?'kids':'pro',true);
+document.fonts&&document.fonts.ready.then(movePill);
+</script>
+</body>
+</html>
