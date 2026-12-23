@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel del taller</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+.top{background:var(--tinta);color:#fff}.top div{max-width:1360px;margin:auto;padding:16px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.top b{font:700 20px 'Space Grotesk',sans-serif}.top a{color:#fff}
+main{max-width:1360px;margin:auto;padding:24px 28px 60px;display:grid;grid-template-columns:360px minmax(0,1fr);gap:22px;align-items:start}
+.lista,.det{background:#fff;border:1px solid var(--linea);border-radius:16px;overflow:hidden}
+.lista h1{font-size:21px;padding:18px 20px}
+.it{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--linea);background:#fff;padding:14px 20px}.it:hover{background:#FAF8F4}.it[aria-current=true]{background:var(--menta)}
+.it span{display:flex;justify-content:space-between;gap:10px;align-items:center;font-weight:600}.it p{font-size:14px;color:var(--suave);margin-top:3px}
+.est{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:#E8E3DA;white-space:nowrap;font-style:normal}.est.Nueva{background:var(--verde);color:#fff}.est.Agendada{background:#F6E7C8;color:#6B4A0E}
+.det{padding:28px}.cab{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.cab h2{font-size:30px}.cab p{color:var(--suave);margin-top:4px}
+.cab select{min-height:44px;border:1px solid #B9B1A3;border-radius:10px;padding:0 12px;background:#fff}
+.cuerpo{display:grid;grid-template-columns:minmax(0,1.1fr) 1fr;gap:28px;margin-top:22px}
+.cuerpo canvas{width:100%;aspect-ratio:4/3;border-radius:12px;background:linear-gradient(#D5DED7 var(--h,72%),#D9CCB8 var(--h,72%));display:block}
+dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;align-content:start}dt{font-size:14px;color:var(--suave)}dd{margin:0;font-weight:600;overflow-wrap:anywhere}.an{grid-column:1/-1}
+.acc{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px;padding-top:26px;border-top:1px solid var(--linea)}.acc h3{font-size:18px;margin-bottom:12px}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.acc .btn{width:100%;min-height:46px}.pie{margin-top:24px;display:flex;gap:10px;flex-wrap:wrap}.nota{font-size:14px;color:var(--suave);margin-top:10px}
+.hoja{display:none}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);padding:16px 14px 50px}.cuerpo,.acc{grid-template-columns:minmax(0,1fr)}.det{padding:20px}.lista{max-height:330px;overflow:auto}}
+@media print{body{background:#fff}.muestra,.top,main{display:none}.hoja{display:block;color:#000}.hoja h1{font-size:30px}.hoja .r{display:flex;justify-content:space-between;border-bottom:1px solid #ccc;padding:9px 0}.hoja img{width:62%;display:block;margin:16px auto}.hoja .tot{font:700 24px 'Space Grotesk',sans-serif;margin-top:20px}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="muestra">Panel de muestra hecho por <a href="https://crosscorp.company">Cross Corp</a>. Los clientes de la lista son inventados, salvo lo que envíes tú desde este navegador.</div>
+<header class="top"><div><b id="marca"></b><a href="../" id="volver">Ver la página</a></div></header>
+<main><section class="lista"><h1>Solicitudes</h1><div id="lista"></div></section><section class="det" id="det" aria-live="polite"></section></main>
+<div class="hoja" id="hoja"></div>
+<script src="../motor.js"></script>
+<script>
+const $=i=>document.getElementById(i);
+$('marca').textContent=LOCAL.nombre+', panel del taller';$('volver').href='../'+location.search;
+const N=(t,an,al,pr,div,mad,aca,fre,tir)=>normalizar({tipo:t,an,al,pr,div,mad,aca,fre,tir});
+const EJ=[
+ {id:1,ej:1,nom:'Camila R.',com:'Concepción',nec:'Ir al taller',dias:['Mar','Jue'],horas:['Tarde'],det:'Es para un dormitorio, necesito barra para colgar y dos cajones abajo.',estado:'Nueva',hace:'Ejemplo',d:N('closet',180,210,60,4,'rauli','nat','nat','negro')},
+ {id:2,ej:1,nom:'Diego M.',com:'Talcahuano',nec:'Valor aproximado',dias:['Sáb'],horas:['Mañana'],det:'',estado:'Nueva',hace:'Ejemplo',d:N('rack',180,50,40,3,'mela','negro','negro','bronce')},
+ {id:3,ej:1,nom:'Paula V.',com:'San Pedro de la Paz',nec:'Visita a terreno',dias:['Lun','Mié'],horas:['Después de las 18:00'],det:'Comedor chico, quizás convenga más angosta.',estado:'Agendada',hace:'Ejemplo',d:N('mesa',160,75,90,0,'roble','nat','nat','negro')},
+ {id:4,ej:1,nom:'Tomás A.',com:'Chiguayante',nec:'Cotización formal',dias:['Vie'],horas:['Tarde'],det:'',estado:'Cotizada',hace:'Ejemplo',d:N('estante',90,190,32,4,'pino','blanco','nat','negro')}];
+let mias=leerSolicitudes().filter(s=>s&&s.d&&s.nom).map(s=>({...s,dias:[].concat(s.dias||[]),horas:[].concat(s.horas||[]),d:normalizar(s.d)}));
+const todas=()=>[...mias,...EJ];let act=todas()[0];
+const hace=s=>{if(s.ej)return s.hace;const m=Math.round((Date.now()-s.id)/6e4);return m<1?'Recién':m<60?`Hace ${m} min`:m<1440?`Hace ${Math.round(m/60)} h`:new Date(s.id).toLocaleDateString('es-CL')};
+const est=['Nueva','Cotizada','Agendada','Cerrada'];
+function lista(){$('lista').innerHTML='';todas().forEach(s=>{const b=document.createElement('button');b.type='button';b.className='it';b.setAttribute('aria-current',s===act);
+ b.innerHTML=`<span>${limpiar(s.nom)}<i class="est ${est.includes(s.estado)?s.estado:''}">${limpiar(s.estado)}</i></span><p>${TIPOS[s.d.tipo].n} ${s.d.an} × ${s.d.al} × ${s.d.pr}, ${busca(MADERAS,s.d.mad).n.toLowerCase()}</p><p>${limpiar(s.nec)}. ${hace(s)}</p>`;b.onclick=()=>{act=s;lista();detalle()};$('lista').append(b)})}
+function cambiar(e){act.estado=e;if(!act.ej)guardarSolicitudes(mias);lista();const c=$('estado');if(c)c.value=e}
+function wsp(t){let n=String(act.tel||'').replace(/\D/g,'');if(n.length===9)n='56'+n;else if(n.length===8)n='569'+n;window.open('https://wa.me/'+n+'?text='+encodeURIComponent(t),'_blank','noopener')}
+function detalle(){
+ const s=act,v=valor(s.d),cu=[s.dias.join(', '),s.horas.join(', ')].filter(Boolean).join(', ');
+ $('det').innerHTML=`<div class="cab"><div><h2>${limpiar(s.nom)}</h2><p>${[s.com,s.tel,s.mail].filter(Boolean).map(limpiar).join(', ')||'Sin más datos'}</p></div><label><span class="rot">Estado</span><select id="estado">${est.map(e=>`<option ${e===s.estado?'selected':''}>${e}</option>`).join('')}</select></label></div>
+ <div class="cuerpo"><canvas id="c" width="880" height="660" role="img" aria-label="Diseño del cliente"></canvas><dl>${ficha(s.d).map(f=>`<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}<div class="an"><dt>Necesita</dt><dd>${limpiar(s.nec)}</dd></div>${cu?`<div class="an"><dt>Puede</dt><dd>${limpiar(cu)}</dd></div>`:''}${s.det?`<div class="an"><dt>Nota del cliente</dt><dd style="font-weight:400">${limpiar(s.det)}</dd></div>`:''}</dl></div>
+ <div class="acc"><div><h3>Enviar un valor</h3><div class="par"><div><label class="rot" for="v1">Desde</label><input class="campo" id="v1" inputmode="numeric" value="${pesos(v[0])}"></div><div><label class="rot" for="v2">Hasta</label><input class="campo" id="v2" inputmode="numeric" value="${pesos(v[1])}"></div></div><button class="btn" type="button" id="bv">Enviar por WhatsApp</button></div>
+ <div><h3>Agendar</h3><div class="par"><div><label class="rot" for="f">Fecha</label><input class="campo" type="date" id="f"></div><div><label class="rot" for="h">Hora</label><input class="campo" type="time" id="h"></div></div><button class="btn claro" type="button" id="ba">Proponer por WhatsApp</button><p class="error" id="ea" hidden>Elige la fecha y la hora.</p></div></div>
+ <div class="pie"><button class="btn claro" type="button" id="bp">Imprimir o guardar cotización en PDF</button>${s.ej?'':'<button class="btn claro" type="button" id="bx">Borrar solicitud</button>'}</div>${s.ej?'<p class="nota">Es un cliente de ejemplo: WhatsApp se abre sin número y tú eliges a quién mandarlo.</p>':''}`;
+ foto($('c'),s.d,{giro:.5,my:.7});
+ const mu=`${TIPOS[s.d.tipo].n.toLowerCase()} de ${s.d.an} × ${s.d.al} × ${s.d.pr} cm`;
+ $('estado').onchange=e=>cambiar(e.target.value);
+ $('bv').onclick=()=>{wsp(`Hola ${s.nom}! Te escribimos de ${LOCAL.nombre}. Revisamos tu ${mu} en ${busca(MADERAS,s.d.mad).n.toLowerCase()} y el valor aproximado va de ${$('v1').value} a ${$('v2').value}. ¿Te parece si vemos los detalles?`);cambiar('Cotizada')};
+ $('ba').onclick=()=>{const f=$('f').value,h=$('h').value;$('ea').hidden=!!(f&&h);if(!f||!h)return;const t=new Date(f+'T12:00').toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long'});wsp(`Hola ${s.nom}! Te escribimos de ${LOCAL.nombre} por tu ${mu}. ¿Te acomoda el ${t} a las ${h}?`);cambiar('Agendada')};
+ $('bp').onclick=()=>{$('hoja').innerHTML=`<h1>${limpiar(LOCAL.nombre)}</h1><p>Cotización para ${limpiar(s.nom)}, ${new Date().toLocaleDateString('es-CL')}</p><img src="${$('c').toDataURL('image/png')}" alt="">${ficha(s.d).map(f=>`<div class="r"><span>${f[0]}</span><b>${f[1]}</b></div>`).join('')}<p class="tot">${limpiar($('v1').value)} – ${limpiar($('v2').value)}</p><p>Valor referencial, sujeto a la confirmación de medidas.</p>`;const i=$('hoja').querySelector('img');(i.decode?i.decode():Promise.resolve()).catch(()=>{}).then(()=>print())};
+ if($('bx'))$('bx').onclick=()=>{if($('bx').dataset.si){mias=mias.filter(x=>x!==s);guardarSolicitudes(mias);act=todas()[0];lista();detalle()}else{$('bx').dataset.si=1;$('bx').textContent='¿Seguro? Toca de nuevo para borrar'}};
+}
+lista();detalle();
+</script>
+</body>
+</html>

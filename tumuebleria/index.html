@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tu Mueblería: diseña tu mueble a medida</title>
+<meta name="description" content="Elige medidas, madera y color, mira tu mueble en 3D y pide la cotización al taller.">
+<meta name="theme-color" content="#1F4337">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232D5B4C'/%3E%3Cpath d='M6 11h20v4H6zM8 15h3v10H8zM21 15h3v10h-3z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.caja{max-width:1280px;margin:auto;padding:0 32px}
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--linea)}
+.top .caja{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:68px}
+.marca{font:700 22px 'Space Grotesk',sans-serif;letter-spacing:-.02em;color:var(--tinta);text-decoration:none;overflow-wrap:anywhere}
+.top nav{display:flex;gap:28px;font-weight:500}.top nav a{color:var(--suave);text-decoration:none;padding:10px 0;white-space:nowrap}.top nav a:hover{color:var(--tinta)}
+.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 48px;padding:36px 0 24px}
+.intro h1{font-size:clamp(34px,4.6vw,60px);max-width:15em}
+.intro p{max-width:350px;color:var(--suave)}
+/* armador */
+.armador{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:24px;align-items:start}
+.sala{position:sticky;top:86px;border-radius:20px;overflow:hidden;background:var(--pared,#D5DED7);height:min(640px,calc(100vh - 106px));min-height:440px;transition:background .3s}
+.sala:before{content:"";position:absolute;inset:var(--h,69%) 0 0;background:linear-gradient(#0000001f,#0000 14px),#D9CCB8}
+.sala canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}.sala canvas:active{cursor:grabbing}
+.sala svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.sala svg line{stroke:var(--verde2);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.cota{position:absolute;transform:translate(-50%,-50%);background:var(--verde2);color:#fff;font-size:13px;font-weight:600;padding:3px 9px;border-radius:6px;pointer-events:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mandos{position:absolute;left:16px;right:16px;bottom:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;pointer-events:none}
+.mandos>*{pointer-events:auto}.mandos div{display:flex;gap:8px;flex-wrap:wrap}
+.mandos .chip{border-color:#fff}.mandos .chip[aria-pressed=true]{border-color:var(--verde)}
+.paredes{position:absolute;top:16px;right:16px;display:flex;align-items:center;gap:2px;background:#fff;border-radius:999px;padding:3px 6px 3px 14px;font-size:13px;color:var(--suave)}
+.paredes button{width:36px;height:36px;border:0;background:none;padding:6px;border-radius:50%}.paredes i{display:block;width:24px;height:24px;border-radius:50%;border:1px solid #0003}
+.paredes [aria-pressed=true] i{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--verde)}
+.pista{position:absolute;top:22px;left:20px;font-size:14px;color:#2b3a33;pointer-events:none;transition:opacity .4s}
+.sin3d{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:40px}
+.opc{background:#fff;border:1px solid var(--linea);border-radius:20px;padding:26px;display:grid;gap:26px}
+.opc h2{font:600 16px Inter,sans-serif;letter-spacing:0;margin-bottom:10px}
+.tipos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tipos .chip{padding:8px 6px}
+.fila{display:flex;flex-wrap:wrap;gap:8px}
+.med{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px}.med+.med{margin-top:8px}
+.med label{color:var(--suave);font-size:15px}
+.med span{display:flex;align-items:center;gap:6px;font-weight:600}
+.med input[type=number]{width:74px;min-height:40px;border:1px solid var(--linea);border-radius:8px;text-align:right;padding:4px 8px;font-weight:600;appearance:textfield;-moz-appearance:textfield}
+.med input::-webkit-inner-spin-button{appearance:none}
+.med input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--verde);height:32px;margin:0}
+.cuenta{display:flex;align-items:center;justify-content:space-between}.cuenta h2{margin:0}
+.cuenta div{display:flex;align-items:center}.cuenta output{min-width:44px;text-align:center;font-weight:600;font-size:18px}
+.cuenta button{width:46px;height:46px;border:1px solid var(--linea);background:#fff;border-radius:10px;font-size:20px}.cuenta button:disabled{opacity:.35}
+.valor{border-top:1px solid var(--linea);padding-top:22px}
+.valor strong{display:block;font:700 29px 'Space Grotesk',sans-serif;letter-spacing:-.02em;margin:2px 0 6px;font-variant-numeric:tabular-nums}
+.valor p{font-size:14px;color:var(--suave)}.valor .btn{width:100%;margin-top:16px}
+.compartir{background:none;border:0;color:var(--verde);font-weight:600;width:100%;min-height:44px;margin-top:6px;text-decoration:underline;text-underline-offset:3px}
+/* secciones */
+section.s{padding:104px 0 0}
+.s h2.t{font-size:clamp(30px,3.6vw,46px)}.s .baj{color:var(--suave);max-width:560px;margin-top:12px}
+.ideas{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 24px;margin-top:36px}
+.idea{align-self:start;border:0;background:none;padding:0;text-align:left}
+.idea canvas{display:block;width:100%;aspect-ratio:4/3;border-radius:14px;background:linear-gradient(var(--c) var(--h,72%),#D9CCB8 var(--h,72%))}
+.idea b{display:block;font:600 19px 'Space Grotesk',sans-serif;margin-top:14px}.idea span{color:var(--suave);font-size:15px}
+.idea:hover b{text-decoration:underline;text-underline-offset:4px}
+.mads{margin-top:32px;border-top:1px solid var(--linea)}
+.mad{display:grid;grid-template-columns:300px 190px 1fr auto;gap:32px;align-items:center;border-bottom:1px solid var(--linea);padding:18px 0}
+.mad canvas{width:100%;height:92px;border-radius:8px;display:block}.mad h3{font-size:26px}.mad p{color:var(--suave);max-width:520px}
+.pasos{counter-reset:p;list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.pasos li{counter-increment:p;border-top:3px solid var(--verde);padding-top:16px}
+.pasos li:before{content:counter(p);font:700 34px 'Space Grotesk',sans-serif;color:var(--verde)}
+.pasos b{display:block;font:600 19px 'Space Grotesk',sans-serif;margin:4px 0 6px}.pasos p{color:var(--suave);font-size:15px}
+/* solicitud */
+#solicitud{margin-top:104px;background:var(--verde2);color:#fff;padding:80px 0}
+.pedir{display:grid;grid-template-columns:400px minmax(0,1fr);gap:56px;align-items:start}
+.res{position:sticky;top:100px}.res h2{font-size:clamp(30px,3.4vw,44px)}
+.res canvas{width:100%;aspect-ratio:4/3;border-radius:14px;background:linear-gradient(#D5DED7 var(--h,72%),#D9CCB8 var(--h,72%));margin:26px 0 18px;display:block}
+.datos{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}.datos dt{font-size:14px;color:#B9CCC3}.datos dd{margin:0;font-weight:600}
+.res a{color:#fff;display:inline-block;margin-top:18px;font-weight:600}
+form{background:#fff;color:var(--tinta);border-radius:20px;padding:34px;display:grid;gap:30px}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend{font:600 21px 'Space Grotesk',sans-serif;margin-bottom:14px;padding:0}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.nec{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nec button{text-align:left;padding:14px 16px;border-radius:12px;border:1px solid #B9B1A3;background:#fff}.nec b{display:block}.nec span{font-size:14px;color:var(--suave)}
+.nec [aria-pressed=true]{background:var(--menta);border-color:var(--verde);box-shadow:inset 0 0 0 1px var(--verde)}
+.ayu{font-size:14px;color:var(--suave);margin-top:8px}.error{color:#A32A17;font-size:14px;margin-top:6px}
+.campo[aria-invalid=true]{border-color:#A32A17}
+.ok{display:flex;gap:12px;align-items:flex-start;font-size:15px}.ok input{width:22px;height:22px;accent-color:var(--verde);margin:0;flex:none}
+.listo{background:#fff;color:var(--tinta);border-radius:20px;padding:44px}.listo h3{font-size:34px}.listo p{margin-top:12px;max-width:520px}.listo .fila{margin-top:26px}
+.preg{display:grid;grid-template-columns:400px 1fr;gap:56px}
+details{border-bottom:1px solid var(--linea)}summary{font:600 19px 'Space Grotesk',sans-serif;padding:20px 40px 20px 0;cursor:pointer;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";position:absolute;right:6px;top:15px;font-size:26px;font-weight:500;color:var(--verde)}details[open] summary:after{content:"−"}
+details p{padding:0 40px 22px 0;color:var(--suave);max-width:640px}
+footer{margin-top:104px;border-top:1px solid var(--linea);background:#fff;padding:40px 0}
+footer .caja{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--suave)}footer .marca{display:block;margin-bottom:6px}
+.barra{display:none}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:12px 20px;border-radius:10px;z-index:50;max-width:calc(100vw - 32px)}
+@media(max-width:1020px){
+ .top nav{gap:20px}.armador{grid-template-columns:minmax(0,1fr) 360px}.pedir,.preg{grid-template-columns:1fr;gap:32px}.res{position:static}
+ .mad{grid-template-columns:200px 140px 1fr}.mad .chip{grid-column:3;justify-self:start}.pasos{grid-template-columns:1fr 1fr}.ideas{grid-template-columns:1fr 1fr}
+}
+@media(max-width:800px){
+ .caja{padding:0 18px}.top{position:static}.top nav a:not(.fijo){display:none}html{scroll-padding-top:16px}
+ .intro{display:block;padding:26px 0 18px}.intro p{margin-top:12px}
+ .armador{display:block}.sala{top:0;height:44vh;height:44svh;min-height:300px;margin:0 -18px;border-radius:0;z-index:10}
+ .mandos{left:10px;right:10px;bottom:10px}.mandos .chip{padding:6px 11px;font-size:14px}.paredes{top:8px;right:8px;padding-left:6px}.paredes span{display:none}.pista{top:14px;left:14px;font-size:13px}.cota{font-size:12px;padding:2px 7px}
+ .opc{margin:0 -18px;border-radius:0;border-width:0 0 1px;padding:24px 18px}
+ section.s{padding-top:76px}#solicitud{margin-top:76px;padding:56px 0 64px}
+ .mad{grid-template-columns:110px 1fr;gap:6px 16px;align-items:start}.mad canvas{height:120px;grid-row:1/4}.mad h3{font-size:22px}.mad .chip{grid-column:2}
+ form{margin:0 -18px;border-radius:0;padding:28px 18px}.listo{padding:28px 22px}
+ footer{margin-top:76px;padding-bottom:110px}
+ .barra{position:fixed;z-index:30;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--linea);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600;font-size:14px;line-height:1.3;font-variant-numeric:tabular-nums}
+ .barra small{display:block;font-weight:400;color:var(--suave);font-size:12px}.barra .btn{min-height:46px;padding:0 20px;font-size:15px}.barra.fuera{display:none}
+}
+@media(max-width:520px){.dos,.nec,.pasos{grid-template-columns:1fr}.ideas{gap:24px 14px}.idea b{font-size:16px}.idea span{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="muestra">Página de muestra hecha por <a href="https://crosscorp.company">Cross Corp</a>. Los precios son de ejemplo.</div>
+<header class="top"><div class="caja"><a class="marca" href="#" data-local="nombre"></a>
+<nav aria-label="Principal"><a href="#ideas">Ideas</a><a href="#maderas">Maderas</a><a href="#pasos">Cómo trabajamos</a><a href="panel/" class="fijo" id="verPanel">Panel del taller</a></nav></div></header>
+<main>
+<div class="caja">
+ <div class="intro"><h1>Arma tu mueble a medida y míralo antes de pedirlo</h1><p>Elige el tipo, las medidas, la madera y el color. El taller recibe tu diseño listo para cotizar.</p></div>
+ <div class="armador" id="armador">
+  <div class="sala" id="sala">
+   <canvas id="vista" tabindex="0" role="img" aria-label="Vista 3D de tu mueble. Usa las flechas para girarlo."></canvas>
+   <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line id="l0"/><line id="l1"/><line id="l2"/></svg>
+   <div class="cota" id="c0"></div><div class="cota" id="c1"></div><div class="cota" id="c2"></div>
+   <div class="pista" id="pista">Arrastra para girarlo</div>
+   <div class="paredes" role="group" aria-label="Color de tu pared"><span>Tu pared</span></div>
+   <div class="mandos"><div><button type="button" class="chip" id="abrir" aria-pressed="false">Abrir puertas</button><button type="button" class="chip" id="persona" aria-pressed="false">Ver con una persona</button></div></div>
+  </div>
+  <div class="opc">
+   <div><h2>¿Qué mueble necesitas?</h2><div class="tipos" id="tipos"></div></div>
+   <div><h2>Medidas</h2><div id="medidas"></div></div>
+   <div class="cuenta" id="cuenta"><h2 id="divT"></h2><div><button type="button" id="menos" aria-label="Quitar uno">−</button><output id="divN"></output><button type="button" id="mas" aria-label="Agregar uno">+</button></div></div>
+   <div><h2>Madera</h2><div class="fila" id="mad"></div></div>
+   <div><h2>Color del mueble</h2><div class="fila" id="aca"></div></div>
+   <div data-frente><h2 id="freT"></h2><div class="fila" id="fre"></div></div>
+   <div data-frente><h2>Tiradores</h2><div class="fila" id="tir"></div></div>
+   <div class="valor"><p>Valor referencial</p><strong id="valor"></strong><p>Es una estimación según la madera y el tamaño. El taller confirma el precio final.</p>
+    <a class="btn" href="#solicitud">Pedir cotización</a><button type="button" class="compartir" id="compartir">Copiar link de mi diseño</button></div>
+  </div>
+ </div>
+</div>
+<section class="s" id="ideas"><div class="caja"><h2 class="t">Parte desde una idea</h2><p class="baj">Elige una y ajústala a tu espacio. Cambia lo que quieras: medidas, madera o color.</p><div class="ideas" id="listaIdeas"></div></div></section>
+<section class="s" id="maderas"><div class="caja"><h2 class="t">Cinco maderas, cinco usos</h2><div class="mads" id="listaMad"></div></div></section>
+<section class="s" id="pasos"><div class="caja"><h2 class="t">De la pantalla a tu casa</h2><ol class="pasos">
+ <li><b>Diseñas tu mueble</b><p>Eliges medidas, madera y color, y ves cómo queda.</p></li>
+ <li><b>Mandas la solicitud</b><p>Nos llega tu diseño con tus datos y tus horarios.</p></li>
+ <li><b>Afinamos juntos</b><p>Medimos en tu casa o te recibimos en el taller, y te damos el precio final.</p></li>
+ <li><b>Lo fabricamos</b><p>Armamos tu mueble y coordinamos la entrega contigo.</p></li></ol></div></section>
+<section id="solicitud"><div class="caja pedir">
+ <aside class="res"><h2>Manda tu diseño al taller</h2><canvas id="mini" width="800" height="600" role="img" aria-label="Tu diseño"></canvas><dl class="datos" id="datos"></dl><a href="#armador">Cambiar el diseño</a></aside>
+ <form id="form" novalidate>
+  <fieldset><legend>Tus datos</legend><div class="dos">
+   <div><label class="rot" for="nom">Nombre</label><input class="campo" id="nom" autocomplete="name"><p class="error" id="e-nom" hidden>Escribe tu nombre.</p></div>
+   <div><label class="rot" for="tel">Teléfono o WhatsApp</label><input class="campo" id="tel" type="tel" autocomplete="tel" placeholder="+56 9 1234 5678"><p class="error" id="e-tel" hidden>Escribe un teléfono de al menos 8 números.</p></div>
+   <div><label class="rot" for="com">Comuna</label><input class="campo" id="com" autocomplete="address-level2"></div>
+   <div><label class="rot" for="mail">Correo (opcional)</label><input class="campo" id="mail" type="email" autocomplete="email"></div></div></fieldset>
+  <fieldset><legend>¿Qué necesitas?</legend><div class="nec" id="nec"></div></fieldset>
+  <fieldset><legend>¿Cuándo puedes?</legend><p class="rot">Días</p><div class="fila" id="dias"></div><p class="rot" style="margin-top:16px">Horario</p><div class="fila" id="horas"></div></fieldset>
+  <div><label class="rot" for="det">Cuéntanos más (opcional)</label><textarea class="campo" id="det" rows="3" placeholder="Ej: es para un dormitorio y necesito dos cajones abajo."></textarea><p class="ayu">Si tienes fotos del espacio, puedes mandarlas después en el mismo chat de WhatsApp.</p></div>
+  <div><label class="ok"><input type="checkbox" id="acepto"><span>Acepto que <span data-local="nombre"></span> use mis datos solo para responder esta solicitud.</span></label><p class="error" id="e-acepto" hidden>Marca esta casilla para poder enviarla.</p></div>
+  <button class="btn" type="submit">Enviar solicitud</button>
+ </form>
+ <div class="listo" id="listo" tabindex="-1" hidden><h3>Tu solicitud está lista</h3><p id="listoTxt"></p><div class="fila"><a class="btn" id="wsp" target="_blank" rel="noopener">Abrir en WhatsApp</a><a class="btn claro" id="aPanel" href="panel/">Verla en el panel del taller</a><button class="btn claro" type="button" id="otra">Hacer otra</button></div></div>
+</div></section>
+<section class="s"><div class="caja preg"><h2 class="t">Antes de pedir</h2><div>
+ <details open><summary>¿El precio de la página es el final?</summary><p>No, es una estimación para que tengas una idea. El valor final lo damos al revisar tu diseño, porque depende de los herrajes, las terminaciones y la instalación.</p></details>
+ <details><summary>No sé bien las medidas, ¿puedo pedir igual?</summary><p>Sí. Pon medidas aproximadas y elige "Visita a terreno": tomamos las medidas exactas antes de fabricar.</p></details>
+ <details><summary>¿Y si quiero algo que no está en las opciones?</summary><p>Elige lo más parecido y cuéntanos el resto en la solicitud, por ejemplo cajones interiores, luces o repisas en esquina.</p></details>
+ <details><summary>¿El mueble queda idéntico al dibujo?</summary><p>El dibujo muestra las proporciones, la distribución y el color aproximado. Cada madera tiene su propia veta, así que el tono puede variar.</p></details></div></div></section>
+</main>
+<footer><div class="caja"><div><span class="marca" data-local="nombre"></span><span data-local="direccion"></span><br><span data-local="horario"></span></div><div>Página hecha por <a href="https://crosscorp.company">Cross Corp</a></div></div></footer>
+<div class="barra" id="barra"><div><small>Valor referencial</small><span id="valor2"></span></div><a class="btn" href="#solicitud">Cotizar</a></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="motor.js"></script>
+<script>
+const $=i=>document.getElementById(i),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.querySelectorAll('[data-local]').forEach(e=>e.textContent=LOCAL[e.dataset.local]);
+document.title=LOCAL.nombre+': diseña tu mueble a medida';
+if(location.search)['verPanel','aPanel'].forEach(i=>$(i).href='panel/'+location.search);
+const ini=TIPOS.closet.def;
+let d=deCodigo(location.hash.replace('#d=',''))||normalizar({tipo:'closet',an:ini[0],al:ini[1],pr:ini[2],div:ini[3],mad:'rauli',aca:'nat',fre:'nat',tir:'negro'});
+const o={giro:.52,alza:.2,abierto:0,persona:false,mx:.74,my:.68};
+let meta=0;
+
+/* vista 3D */
+const cv=$('vista'),visor=crearVisor(cv);
+if(!visor){$('sala').querySelectorAll('.cota,.pista,.mandos,svg').forEach(e=>e.style.display='none');$('sala').insertAdjacentHTML('beforeend','<p class="sin3d">Tu navegador no puede mostrar la vista 3D. Igual puedes elegir las opciones y enviar tu solicitud.</p>')}
+let pend=false;
+function pintar(){if(!pend&&visor){pend=true;requestAnimationFrame(()=>{pend=false;cuadro()})}}
+function cuadro(){
+ const dp=Math.min(devicePixelRatio||1,2),w=Math.round(cv.clientWidth*dp),h=Math.round(cv.clientHeight*dp);if(!w||!h)return;
+ if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+ const chico=cv.clientHeight<420;o.my=chico?.6:.68;
+ const pr=visor.dibujar(d,o);if(!pr)return;
+ $('sala').style.setProperty('--h',pr(0,0,-d.pr/2-22)[1].toFixed(1)+'%');
+ const X=d.an/2,Z=d.pr/2,g=o.giro>=0?1:-1,s=Math.max(d.an,d.al)*.045+2;
+ [[[-X,0,Z+s],[X,0,Z+s],d.an],[[-g*(X+s),0,Z],[-g*(X+s),d.al,Z],d.al],[[g*(X+s),0,-Z],[g*(X+s),0,Z],d.pr]].forEach(([a,b,t],i)=>{
+  const p=pr(...a),q=pr(...b),l=$('l'+i),c=$('c'+i);l.setAttribute('x1',p[0]);l.setAttribute('y1',p[1]);l.setAttribute('x2',q[0]);l.setAttribute('y2',q[1]);
+  c.style.left=(p[0]+q[0])/2+'%';c.style.top=(p[1]+q[1])/2+'%';c.textContent=t+' cm';
+  const ver=o.abierto<.02&&!(o.persona&&g>0&&i===2)&&!(o.persona&&g<0&&i===1);l.style.opacity=c.style.opacity=ver?1:0});
+}
+function animar(){const f=meta-o.abierto;if(Math.abs(f)<.004||quieto){o.abierto=meta;pintar();return}o.abierto+=f*.13;cuadro();requestAnimationFrame(animar)}
+let ar=null;
+cv.addEventListener('pointerdown',e=>{ar=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!ar)return;girar((ar[0]-e.clientX)*.009,(e.clientY-ar[1])*.006);ar=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(k=>cv.addEventListener(k,()=>ar=null));
+function girar(a,b){o.giro=Math.max(-1.25,Math.min(1.25,o.giro+a));o.alza=Math.max(.03,Math.min(.85,o.alza+b));$('pista').style.opacity=0;pintar()}
+cv.addEventListener('keydown',e=>{const k={ArrowLeft:[.12,0],ArrowRight:[-.12,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]}[e.key];if(k){e.preventDefault();girar(...k)}});
+new ResizeObserver(pintar).observe(cv);
+$('abrir').onclick=()=>{meta=meta?0:1;$('abrir').setAttribute('aria-pressed',!!meta);rotAbrir();animar()};
+$('persona').onclick=()=>{o.persona=!o.persona;$('persona').setAttribute('aria-pressed',o.persona);pintar()};
+function rotAbrir(){const f=TIPOS[d.tipo].frente;$('abrir').hidden=!f;$('abrir').textContent=(meta?'Cerrar ':'Abrir ')+f}
+const PAREDES=[['Verde claro','#D5DED7'],['Blanco','#F1EFEA'],['Terracota','#D9A58B'],['Azul petróleo','#5F7F8A']];
+PAREDES.forEach(([n,c],i)=>{const b=document.createElement('button');b.type='button';b.title=n;b.setAttribute('aria-label','Pared '+n.toLowerCase());b.setAttribute('aria-pressed',!i);b.innerHTML=`<i style="background:${c}"></i>`;
+ b.onclick=()=>{$('sala').style.setProperty('--pared',c);document.querySelectorAll('.paredes button').forEach(x=>x.setAttribute('aria-pressed',x===b))};document.querySelector('.paredes').append(b)});
+
+/* opciones */
+function chips(id,lista,campo){lista.forEach(x=>{const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.v=x.id;b.innerHTML=(x.c!==undefined?`<i></i>`:'')+x.n;
+ if(x.c===null&&id==='tir')b.querySelector('i').remove();
+ b.onclick=()=>{if(campo==='tipo')cambiarTipo(x.id);else{if(campo==='aca'&&d.fre===d.aca)d.fre=x.id;d[campo]=x.id}ver()};$(id).append(b)})}
+chips('tipos',Object.entries(TIPOS).map(([id,t])=>({id,n:t.n})),'tipo');
+chips('mad',MADERAS,'mad');chips('aca',ACABADOS,'aca');chips('fre',ACABADOS,'fre');chips('tir',TIRADORES,'tir');
+function cambiarTipo(t){if(t===d.tipo)return;const f=TIPOS[t].def;d=normalizar({...d,tipo:t,an:f[0],al:f[1],pr:f[2],div:f[3]});meta=0;o.abierto=0;$('abrir').setAttribute('aria-pressed',false)}
+[['an','Ancho',0],['al','Alto',1],['pr','Profundidad',2]].forEach(([k,n,i])=>{
+ $('medidas').insertAdjacentHTML('beforeend',`<div class="med"><label for="n-${k}">${n}</label><span><input type="number" inputmode="numeric" id="n-${k}"> cm</span><input type="range" id="r-${k}" aria-label="${n} en centímetros"></div>`);
+ $('r-'+k).oninput=e=>{d[k]=+e.target.value;ver()};
+ $('n-'+k).onchange=e=>{const[a,b]=TIPOS[d.tipo].lim[i],v=Math.round(+e.target.value)||d[k];d[k]=Math.max(a,Math.min(b,v));e.target.value=d[k];if(v!==d[k])avisar(`Para ${TIPOS[d.tipo].n.toLowerCase()}, ${n.toLowerCase()} va de ${a} a ${b} cm.`);ver()}});
+$('menos').onclick=()=>{d.div--;ver()};$('mas').onclick=()=>{d.div++;ver()};
+let tm;
+function ver(){
+ const t=TIPOS[d.tipo];
+ for(const[id,k]of[['tipos','tipo'],['mad','mad'],['aca','aca'],['fre','fre'],['tir','tir']])$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===d[k]));
+ const nat=busca(MADERAS,d.mad).c;[['mad',MADERAS],['aca',ACABADOS],['fre',ACABADOS],['tir',TIRADORES]].forEach(([id,l])=>$(id).querySelectorAll('button').forEach(b=>{const i=b.querySelector('i');if(i)i.style.background=busca(l,b.dataset.v).c||nat}));
+ ['an','al','pr'].forEach((k,i)=>{const r=$('r-'+k),n=$('n-'+k);r.min=n.min=t.lim[i][0];r.max=n.max=t.lim[i][1];r.value=d[k];if(document.activeElement!==n)n.value=d[k]});
+ $('cuenta').hidden=!t.div;if(t.div){$('divT').textContent=t.div[0];$('divN').textContent=d.div;$('menos').disabled=d.div<=t.div[3];$('mas').disabled=d.div>=t.div[4]}
+ document.querySelectorAll('[data-frente]').forEach(e=>e.hidden=!t.frente);if(t.frente)$('freT').textContent='Color de '+(t.frente==='puertas'?'las puertas':'los cajones');
+ $('valor').textContent=$('valor2').textContent=textoValor(d);rotAbrir();pintar();
+ $('datos').innerHTML=[...ficha(d),['Valor referencial',textoValor(d)]].map(f=>`<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('');
+ clearTimeout(tm);tm=setTimeout(()=>foto($('mini'),d),120);
+}
+
+/* ideas y maderas */
+const TONOS=['#D5DED7','#E4DED2','#C9D3D6','#DDD0C0','#EFECE6','#D5DED7'];
+IDEAS.forEach((x,i)=>{const e=normalizar(x.d),b=document.createElement('button');b.type='button';b.className='idea';b.innerHTML=`<canvas width="720" height="540" style="--c:${TONOS[i]}" aria-hidden="true"></canvas><b>${x.t}</b><span>${busca(MADERAS,e.mad).n}, ${e.an} × ${e.al} × ${e.pr} cm</span>`;
+ b.onclick=()=>{d={...e};meta=0;o.abierto=0;$('abrir').setAttribute('aria-pressed',false);ver();$('armador').scrollIntoView();avisar('Listo, ahora ajústalo a tu gusto.')};$('listaIdeas').append(b);b._d=e});
+MADERAS.forEach(m=>{const f=document.createElement('div');f.className='mad';f.innerHTML=`<canvas width="900" height="276" aria-hidden="true"></canvas><h3>${m.n}</h3><p>${m.d}</p><button type="button" class="chip">Usar ${m.n.toLowerCase()}</button>`;
+ f.querySelector('button').onclick=()=>{d.mad=m.id;d.aca=d.fre='nat';ver();$('armador').scrollIntoView()};$('listaMad').append(f);f._m=m.id});
+const io=new IntersectionObserver(l=>l.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const c=e.target.querySelector('canvas');
+ if(e.target._d)foto(c,e.target._d,{giro:.48,my:.66});
+ else foto(c,normalizar({tipo:'mesa',mad:e.target._m,aca:'nat'}),{piezas:[0,1,2,3].map(i=>({c:[0,45-i*30,0],s:[400,29.7,2],m:'madera'})),giro:0,alza:.03,zoom:3.6})}),{rootMargin:'300px'});
+document.querySelectorAll('.idea,.mad').forEach(e=>io.observe(e));
+
+/* solicitud */
+const NEC=[['Valor aproximado','Un rango rápido por WhatsApp'],['Cotización formal','El detalle por escrito'],['Visita a terreno','Que vayan a medir el espacio'],['Ir al taller','Ver las maderas y afinar en persona']];
+let nec=0;const dias=new Set(),horas=new Set();
+NEC.forEach(([t,s],i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<b>${t}</b><span>${s}</span>`;b.setAttribute('aria-pressed',!i);b.onclick=()=>{nec=i;[...$('nec').children].forEach((x,j)=>x.setAttribute('aria-pressed',i===j))};$('nec').append(b)});
+function varios(id,l,set){l.forEach(t=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t;b.setAttribute('aria-pressed',false);b.onclick=()=>{set.has(t)?set.delete(t):set.add(t);b.setAttribute('aria-pressed',set.has(t))};$(id).append(b)})}
+const DIAS=['Lun','Mar','Mié','Jue','Vie','Sáb'],HORAS=['Mañana','Tarde','Después de las 18:00'];varios('dias',DIAS,dias);varios('horas',HORAS,horas);
+$('form').addEventListener('submit',e=>{e.preventDefault();
+ const v=i=>$(i).value.trim(),malos=[];
+ [['nom',v('nom')],['tel',v('tel').replace(/\D/g,'').length>=8],['acepto',$('acepto').checked]].forEach(([i,ok])=>{$('e-'+i).hidden=!!ok;$(i).setAttribute('aria-invalid',!ok);if(!ok)malos.push(i)});
+ if(malos.length){$(malos[0]).focus();return}
+ const s={id:Date.now(),d:{...d},nom:v('nom'),tel:v('tel'),com:v('com'),mail:v('mail'),nec:NEC[nec][0],dias:DIAS.filter(x=>dias.has(x)),horas:HORAS.filter(x=>horas.has(x)),det:v('det'),estado:'Nueva'};
+ const guardada=guardarSolicitudes([s,...leerSolicitudes()]);
+ const cuando=[s.dias.join(', '),s.horas.join(', ').toLowerCase()].filter(Boolean).join(' / ');
+ const link=location.origin+location.pathname+location.search+'#d='+aCodigo(d);
+ const m=[`Hola ${LOCAL.nombre}! Quiero cotizar este mueble:`,'',...ficha(d).map(f=>`• ${f[0]}: ${f[1]}`),`• Valor referencial: ${textoValor(d)}`,'',`Necesito: ${s.nec}`,cuando&&`Puedo: ${cuando}`,s.det&&`Detalle: ${s.det}`,'',`Nombre: ${s.nom}`,`Teléfono: ${s.tel}`,s.com&&`Comuna: ${s.com}`,s.mail&&`Correo: ${s.mail}`,'',`Ver el diseño en 3D: ${link}`].filter(x=>x!==''||true).filter(x=>x!==false&&x!==undefined).join('\n').replace(/\n{3,}/g,'\n\n');
+ $('wsp').href='https://wa.me/'+LOCAL.whatsapp+'?text='+encodeURIComponent(m);
+ $('listoTxt').textContent=LOCAL.whatsapp?`Falta un paso, ${s.nom}: ábrela en WhatsApp y aprieta enviar para que le llegue al taller.`:`Esta es una página de muestra, así que no se le envió a ningún taller. En la versión real se abre el WhatsApp de la mueblería con todo escrito.${guardada?' La solicitud quedó guardada solo en este navegador.':''}`;
+ $('aPanel').hidden=!guardada;$('form').hidden=true;$('listo').hidden=false;$('listo').focus({preventScroll:true});$('listo').scrollIntoView({block:'center'});
+});
+$('otra').onclick=()=>{$('listo').hidden=true;$('form').hidden=false;$('armador').scrollIntoView()};
+let tt;function avisar(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3500)}
+$('compartir').onclick=async()=>{const u=location.origin+location.pathname+location.search+'#d='+aCodigo(d);try{await navigator.clipboard.writeText(u);avisar('Link copiado. Quien lo abra verá tu mismo diseño.')}catch(e){prompt('Copia este link:',u)}};
+addEventListener('hashchange',()=>{const n=deCodigo(location.hash.replace('#d=',''));if(n){d=n;ver()}});
+new IntersectionObserver(l=>$('barra').classList.toggle('fuera',l[0].isIntersecting)).observe($('solicitud'));
+ver();
+</script>
+</body>
+</html>
