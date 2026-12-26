@@ -40,6 +40,7 @@ aside{background:var(--papel);display:flex;flex-direction:column;overflow:hidden
 .m{border:1px solid var(--linea);background:#F6F8F5;border-radius:12px;padding:6px 6px 8px;text-align:center;font-weight:600;font-size:14px;line-height:1.2;position:relative}
 .m:hover{border-color:var(--rail)}.m canvas{width:100%;aspect-ratio:5/4;display:block}.m small{display:block;font-weight:400;font-size:13px;color:var(--suave);margin-top:2px}
 .m i{position:absolute;right:6px;top:6px;min-width:24px;height:24px;line-height:24px;border-radius:12px;background:var(--rail);color:#fff;font-style:normal;font-size:13px}
+#cat .dis{grid-template-columns:repeat(2,minmax(0,1fr))}.dis .m canvas{aspect-ratio:8/5}
 details{margin-top:18px;border-top:1px solid var(--linea);padding-top:12px}summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer}
 details label{display:block;font-size:15px;margin:8px 0}details output{float:right;font-weight:700}input[type=range]{width:100%;min-height:36px;accent-color:var(--rail)}
 details p{font-size:14px;color:var(--suave);margin:6px 0}
@@ -50,6 +51,7 @@ aside{border:0;height:252px}
 #estado{padding:8px 14px;font-size:14px}.acc{padding:8px 14px}
 #cat{display:flex;gap:18px;overflow:auto hidden;padding:0 14px 10px}#cat section{flex:none}#cat h2{margin:0 0 6px;font-size:14px;position:sticky;left:0;width:max-content}
 .g{display:flex}.m{width:98px;flex:none;font-size:13px;padding:2px 4px 6px}.m canvas{aspect-ratio:3/2}
+#cat .dis .m{width:142px}
 details{flex:none;width:270px;margin:0;border:0;padding:0;max-height:140px;overflow-y:auto}summary{min-height:28px;font-size:14px}
 }
 @media(max-width:380px){h1{font-size:16px}.seg button{padding:0 9px}}
@@ -64,5 +66,5 @@ details{flex:none;width:270px;margin:0;border:0;padding:0;max-height:140px;overf
 <aside><div id="estado" aria-live="polite"></div>
 <div class="acc"><button class="b p" id="auto">Acomodar</button><button class="b" id="undo">Deshacer</button><button class="b" id="link">Copiar link</button></div>
 <div id="cat"></div></aside>
-<script src="motor.js?v=2"></script><script src="muebles.js?v=2"></script><script src="app.js?v=2"></script>
+<script src="motor.js?v=3"></script><script src="muebles.js?v=3"></script><script src="app.js?v=3"></script>
 </body></html>

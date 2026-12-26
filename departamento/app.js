@@ -32,14 +32,14 @@ function paso(L){const c=.05,nx=Math.round(S.W/c),ny=Math.round(S.Y/c);
 /* ---------- ACOMODO AUTOMÁTICO ---------- */
 const enMuro=(id,m,t)=>{const f=M[id];return m.y===0?{id,x:t,y:f.d/2,r:1}:{id,x:m.x?m.x-f.d/2:f.d/2,y:t,r:m.r}};
 const hueco=()=>({id:'frigobar',x:.84,y:S.L+.6-.36,r:3});
-const ORDEN=['cama2','cama1','velador','lavadora','sofa','comedor','refri','tv55','tv43','ropero','escritorio','comoda','rack','mesa','librero','repisa','planta','lampara','alfombra','frigobar'];
-const esCama=p=>p.id=='cama2'||p.id=='cama1';
+const ORDEN=['cama2','camaj','cama1','velador','lavadora','sofa','sofach','comedor','refri','tv55','tv43','ropero','escritorio','escang','comoda','rack','mesa','librero','repisa','planta','lampara','alfombra','frigobar'];
+const esCama=p=>p.id.startsWith('cama');
 function candidatos(id,L){const f=M[id];if(f.hueco)return[hueco()];const c=[];
  if(id=='velador')for(const b of L.filter(esCama)){const w=M[b.id].w/2+f.w/2+.02,n=DIR[b.r],t=[n[1],-n[0]],k=-M[b.id].d/2+f.d/2;for(const s of[-1,1])c.push({id,r:b.r,x:b.x+n[0]*k+t[0]*s*w,y:b.y+n[1]*k+t[1]*s*w,ex:200})}
  if(f.libre){for(let x=.4;x<S.W-.3;x+=.12)for(let y=.4;y<S.L-.4;y+=.12)for(const r of[0,1])c.push({id,x,y,r})}
  else for(const m of S.muros)for(let t=m.a+f.w/2;t<=m.b-f.w/2+.001;t+=.05)c.push(enMuro(id,m,t));
  return c}
-function nota(p,L,lista){const f=M[p.id],b=huella(p);let s=p.ex||0;const n=DIR[p.r],cam=L.find(esCama),sof=L.find(o=>o.id=='sofa');
+function nota(p,L,lista){const f=M[p.id],b=huella(p);let s=p.ex||0;const n=DIR[p.r],cam=L.find(esCama),sof=L.find(o=>o.id.startsWith('sofa'));
  for(const z of S.zonas)if(!f.pared&&!f.plano&&area(b,z.r)>.001)s-=300;
  const fz=frente(p),fa=(fz[2]-fz[0])*(fz[3]-fz[1]);if(f.fr)for(const o of[...L.filter(o=>!M[o.id].pared&&!M[o.id].plano).map(o=>huella(o)),[-9,-9,0,99],[S.W,-9,99,99],S.clo])s-=70*area(fz,o)/fa;
  if(!f.pared&&!f.plano)for(const o of L)if(M[o.id].fr&&!M[o.id].hueco){const g=frente(o);s-=60*area(b,g)/((g[2]-g[0])*(g[3]-g[1]))}
@@ -49,9 +49,9 @@ function nota(p,L,lista){const f=M[p.id],b=huella(p);let s=p.ex||0;const n=DIR[p
  else if(p.id=='lavadora')s-=30*Math.hypot(p.x-.4,p.y-S.L);
  else if(p.id=='velador'){if(cam&&!p.ex)s-=90}
  else if(p.id=='refri')s-=14*Math.hypot(p.x-.6,p.y-S.L);
- else if(p.id=='escritorio')s-=9*Math.min(Math.hypot(p.x,p.y-1.4),Math.hypot(p.x-S.W,p.y));
+ else if(p.id.startsWith('esc'))s-=9*Math.min(Math.hypot(p.x,p.y-1.4),Math.hypot(p.x-S.W,p.y));
  else if(p.id=='comedor')s-=5*Math.hypot(p.x-.6,p.y-S.L)*.4;
- else if(p.id=='sofa')s-=4*p.y;
+ else if(p.id.startsWith('sofa'))s-=4*p.y;
  else if(p.id=='repisa'){const o=L.find(o=>o.id=='escritorio')||cam;if(o)s-=15*Math.hypot(p.x-o.x,p.y-o.y);if(cam&&o==cam&&p.r==cam.r)s+=20}
  else if(p.id=='alfombra'){const o=sof||cam;if(o)s-=20*Math.hypot(p.x-o.x-DIR[o.r][0]*.8,p.y-o.y-DIR[o.r][1]*.8)}
  else if(p.id=='rack'){const o=L.find(o=>o.id.startsWith('tv'));if(o)s-=30*Math.hypot(p.x-o.x,p.y-o.y)}
@@ -66,6 +66,11 @@ function acomodar(ids){const l=[...ids].sort((a,b)=>ORDEN.indexOf(a)-ORDEN.index
  for(const[s0,p0]of pr){const L=[p0];let s=s0,f=0;for(const id of l.slice(1)){const r=poner(id,L,l);if(r){L.push(r[1]);s+=r[0]}else f++}
   s+=paso(L)*150-f*1000;if(!mejor||s>mejor.s)mejor={s,L,f}}
  if(!mejor)return{L:[],f:l.length};mejor.L.forEach(p=>delete p.ex);return mejor}
+/* ---------- DISEÑOS LISTOS ---------- */
+const DIS={
+ todo:{n:'Completo',t:'Con sofá y comedor',f(){const W=S.W,tv=(S.v1[1]+S.v2[0])/2,l=S.L-1;return[['camaj',W-1.025,.8,2],['velador',W-.18,1.78,2],['sofach',W-.39,2.62,2],['escang',.2,1.5,0],['comedor',.25,tv+.2,0],['tv43',.035,tv,0],['lavadora',.3,l+.02,0],['frigobar',hueco().x,hueco().y,3],['repisa',W-.11,2.62,2],['repisa',W-.11,.8,2],['alfombra',W-1.4,2.62,0]]}},
+ paso:{n:'Con más paso',t:'Sin sofá',f(){return acomodar(['cama2','velador','velador','tv43','escritorio','lavadora','mesa']).L.map(p=>[p.id,p.x,p.y,p.r])}}};
+const piezas=k=>DIS[k].f().map(([id,x,y,r])=>({id,x,y,r}));
 /* ---------- ESCENA ---------- */
 const g3=crearMotor(cv);let est={},muros=[],cache={};
 if(!g3){$('pista').textContent='Tu navegador no puede mostrar 3D. Prueba con Chrome o Safari actualizado.'}
@@ -149,7 +154,7 @@ function refrescar(){guardar();$('undo').disabled=!hist.length;
  const z=S.zonas.filter(z=>P.some(p=>!M[p.id].plano&&!M[p.id].pared&&!M[p.id].hueco&&area(huella(p),z.r)>.004)).map(z=>z.n);if(z.length)t.push(`<span class="mal">Hay un mueble tapando ${z.join(' y ')}.</span>`);
  $('estado').innerHTML=t.join(' ');
  $('sel').hidden=!sel;if(sel){const f=M[sel.id];$('sn').textContent=f.n;$('sm').textContent=`${cm(f.w)} × ${cm(f.d)} cm, alto ${cm(f.al)}`;$('girar').hidden=!!(f.pared||f.hueco)}
- document.querySelectorAll('.m').forEach(b=>{const n=P.filter(p=>p.id==b.dataset.id).length,i=b.querySelector('i');i.hidden=!n;i.textContent=n});pistas();pintar()}
+ document.querySelectorAll('.m[data-id]').forEach(b=>{const n=P.filter(p=>p.id==b.dataset.id).length,i=b.querySelector('i');i.hidden=!n;i.textContent=n});pistas();pintar()}
 function pistas(){$('pista').textContent=vista=='in'?'Arrastra para mirar. Toca el piso para caminar.':sel?(M[sel.id].hueco?'Va fijo bajo el mesón.':'Arrastra el mueble para moverlo.'):vista=='top'?'Toca un mueble para moverlo.':'Arrastra para girar. Toca un mueble para moverlo.'}
 function agregar(id){const f=M[id];if(f.hueco&&P.some(p=>p.id==id))return avisar('El frigobar ya está puesto.');if(P.length>=24)return avisar('Ya hay demasiados muebles para este espacio.');
  const ids=P.map(p=>p.id),r=poner(id,P,[...ids,id]);let n;
@@ -190,9 +195,10 @@ function caminar([x,y]){const r=.22,ob=[[0,S.L,1.2,S.Y],S.b1,S.b2,S.clo,...P.fil
 addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;if(e.key=='Escape'&&sel){sel=null;refrescar()}if((e.key=='Delete'||e.key=='Backspace')&&sel)$('quitar').click();if(e.key=='r'&&sel&&!$('girar').hidden)$('girar').click()});
 /* catálogo con miniaturas hechas por el mismo motor */
 function catalogo(){const G={};for(const i in M)(G[M[i].g]=G[M[i].g]||[]).push(i);
- $('cat').innerHTML=Object.entries(G).map(([g,l])=>`<section><h2>${g}</h2><div class="g">${l.map(i=>`<button class="m" data-id="${i}"><canvas width="200" height="160"></canvas><i hidden></i>${M[i].n}<small>${cm(M[i].w)} × ${cm(M[i].d)} cm</small></button>`).join('')}</div></section>`).join('')+
+ $('cat').innerHTML=`<section><h2>Diseños listos</h2><div class="g dis">${Object.entries(DIS).map(([k,d])=>`<button class="m" data-k="${k}"><canvas width="240" height="150"></canvas>${d.n}<small>${d.t}</small></button>`).join('')}</div></section>`+Object.entries(G).map(([g,l])=>`<section><h2>${g}</h2><div class="g">${l.map(i=>`<button class="m" data-id="${i}"><canvas width="200" height="160"></canvas><i hidden></i>${M[i].n}<small>${cm(M[i].w)} × ${cm(M[i].d)} cm</small></button>`).join('')}</div></section>`).join('')+
  `<details><summary>Corregir medidas</summary><p>Las estimé de las fotos. Cámbialas cuando midas.</p><label for="mw">Ancho <output id="ow"></output></label><input type="range" id="mw" min="260" max="380" step="5"><label for="ml">Del balcón a la cocina <output id="ol"></output></label><input type="range" id="ml" min="440" max="580" step="5"></details>`;
- document.querySelectorAll('.m').forEach(b=>{const id=b.dataset.id,f=M[id];b.onclick=()=>agregar(id);if(!g3)return;cv.width=200;cv.height=160;const fy=.4,fr=uni([-.55,-.42,-.72]),R=Math.hypot(f.w,f.d,f.al)/2+({escritorio:.12,mesa:.12,velador:.17}[id]||.02),p=fr.map((v,i)=>-v*R/Math.sin(fy/2)*.93+(i==1?f.al/2:0)),m=mirar(p,fr);
+ document.querySelectorAll('.dis .m').forEach(b=>b.onclick=()=>{const n=piezas(b.dataset.k);if(n.some(p=>choca(p,n)))return avisar('Con esas medidas este diseño no cabe.');marcar();P=n;sel=null;refrescar();$('cat').scrollTo({left:0,top:0})});
+ document.querySelectorAll('.m[data-id]').forEach(b=>{const id=b.dataset.id,f=M[id];b.onclick=()=>agregar(id);if(!g3)return;cv.width=200;cv.height=160;const fy=.4,fr=uni([-.55,-.42,-.72]),R=Math.hypot(f.w,f.d,f.al)/2+({escritorio:.12,mesa:.12,velador:.17}[id]||.02),p=fr.map((v,i)=>-v*R/Math.sin(fy/2)*.93+(i==1?f.al/2:0)),m=mirar(p,fr);
   if(id=='velador')p[1]+=.16;g3.dibujar({cam:{p,M:mul(persp(fy,1.25,.05,40),mirar(p,fr).m)},lista:[{g:mallaDe(id,3)}]});b.querySelector('canvas').getContext('2d').drawImage(cv,0,0)});
  const v=()=>{$('mw').value=cm(D.W);$('ml').value=cm(D.L);$('ow').textContent=D.W.toFixed(2).replace('.',',')+' m';$('ol').textContent=D.L.toFixed(2).replace('.',',')+' m'};v();
  for(const i of['mw','ml']){$(i).oninput=()=>{D={W:$('mw').value/100,L:$('ml').value/100};construir();sel=null;v();pintar()};
@@ -201,8 +207,9 @@ function catalogo(){const G={};for(const i in M)(G[M[i].g]=G[M[i].g]||[]).push(i
 S=sala();let ok=location.hash.length>4&&leer(decodeURIComponent(location.hash.slice(1)));
 if(!ok)try{const t=localStorage.getItem('depa1');ok=t&&leer(t)}catch(e){}
 construir();catalogo();
-if(!ok)P=acomodar(['cama2','velador','velador','tv43','escritorio','lavadora','mesa']).L;
-/* a quien ya tenía un orden guardado se le suma el comedor una sola vez */
-else if(!location.hash)try{if(!localStorage.getItem('depa-comedor')&&!P.some(p=>p.id=='comedor'||p.id=='mesa')){agregar('mesa');sel=null}}catch(e){}
-try{localStorage.setItem('depa-comedor','1')}catch(e){}
-refrescar();new ResizeObserver(pintar).observe($('sala'));
+if(!ok)P=piezas('todo');
+/* a quien ya tenía un orden guardado se le muestra el diseño completo una sola vez; Deshacer lo recupera */
+else if(!location.hash)try{if(!localStorage.getItem('depa-todo')){marcar();P=piezas('todo')}}catch(e){}
+try{localStorage.setItem('depa-todo','1')}catch(e){}
+function miniDis(){if(!g3)return;const a=[P,vista,az];document.querySelectorAll('.dis .m').forEach(b=>{P=piezas(b.dataset.k);vista='orb';cuadro();const x=b.querySelector('canvas'),k=Math.min(x.width/cv.width,x.height/cv.height)*1.18;x.getContext('2d').drawImage(cv,(x.width-cv.width*k)/2,(x.height-cv.height*k)/2,cv.width*k,cv.height*k)});[P,vista,az]=a}
+miniDis();refrescar();new ResizeObserver(pintar).observe($('sala'));
