@@ -32,7 +32,7 @@ function paso(L){const c=.05,nx=Math.round(S.W/c),ny=Math.round(S.Y/c);
 /* ---------- ACOMODO AUTOMÁTICO ---------- */
 const enMuro=(id,m,t)=>{const f=M[id];return m.y===0?{id,x:t,y:f.d/2,r:1}:{id,x:m.x?m.x-f.d/2:f.d/2,y:t,r:m.r}};
 const hueco=()=>({id:'frigobar',x:.84,y:S.L+.6-.36,r:3});
-const ORDEN=['cama2','cama1','velador','lavadora','sofa','refri','tv55','tv43','ropero','escritorio','comoda','rack','mesa','librero','repisa','planta','lampara','alfombra','frigobar'];
+const ORDEN=['cama2','cama1','velador','lavadora','sofa','comedor','refri','tv55','tv43','ropero','escritorio','comoda','rack','mesa','librero','repisa','planta','lampara','alfombra','frigobar'];
 const esCama=p=>p.id=='cama2'||p.id=='cama1';
 function candidatos(id,L){const f=M[id];if(f.hueco)return[hueco()];const c=[];
  if(id=='velador')for(const b of L.filter(esCama)){const w=M[b.id].w/2+f.w/2+.02,n=DIR[b.r],t=[n[1],-n[0]],k=-M[b.id].d/2+f.d/2;for(const s of[-1,1])c.push({id,r:b.r,x:b.x+n[0]*k+t[0]*s*w,y:b.y+n[1]*k+t[1]*s*w,ex:200})}
@@ -50,6 +50,7 @@ function nota(p,L,lista){const f=M[p.id],b=huella(p);let s=p.ex||0;const n=DIR[p
  else if(p.id=='velador'){if(cam&&!p.ex)s-=90}
  else if(p.id=='refri')s-=14*Math.hypot(p.x-.6,p.y-S.L);
  else if(p.id=='escritorio')s-=9*Math.min(Math.hypot(p.x,p.y-1.4),Math.hypot(p.x-S.W,p.y));
+ else if(p.id=='comedor')s-=5*Math.hypot(p.x-.6,p.y-S.L)*.4;
  else if(p.id=='sofa')s-=4*p.y;
  else if(p.id=='repisa'){const o=L.find(o=>o.id=='escritorio')||cam;if(o)s-=15*Math.hypot(p.x-o.x,p.y-o.y);if(cam&&o==cam&&p.r==cam.r)s+=20}
  else if(p.id=='alfombra'){const o=sof||cam;if(o)s-=20*Math.hypot(p.x-o.x-DIR[o.r][0]*.8,p.y-o.y-DIR[o.r][1]*.8)}
@@ -200,5 +201,8 @@ function catalogo(){const G={};for(const i in M)(G[M[i].g]=G[M[i].g]||[]).push(i
 S=sala();let ok=location.hash.length>4&&leer(decodeURIComponent(location.hash.slice(1)));
 if(!ok)try{const t=localStorage.getItem('depa1');ok=t&&leer(t)}catch(e){}
 construir();catalogo();
-if(!ok)P=acomodar(['cama2','velador','velador','tv43','escritorio','lavadora']).L;
+if(!ok)P=acomodar(['cama2','velador','velador','tv43','escritorio','lavadora','mesa']).L;
+/* a quien ya tenía un orden guardado se le suma el comedor una sola vez */
+else if(!location.hash)try{if(!localStorage.getItem('depa-comedor')&&!P.some(p=>p.id=='comedor'||p.id=='mesa')){agregar('mesa');sel=null}}catch(e){}
+try{localStorage.setItem('depa-comedor','1')}catch(e){}
 refrescar();new ResizeObserver(pintar).observe($('sala'));
