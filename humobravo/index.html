@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Humo Bravo | Hamburguesas a la plancha</title>
+<meta name="description" content="Plantilla de demostración para hamburguesería.">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#140d0a;--card:#231712;--txt:#fff3e2;--mut:#c4ab97;--fire:#ff5a1f;--mus:#ffc23d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--txt);font-family:'DM Sans',system-ui,sans-serif;overflow-x:hidden;line-height:1.5}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.02em;text-transform:uppercase;line-height:1.05}
+a{color:inherit;text-decoration:none}
+.demo{background:var(--mus);color:#241503;text-align:center;font-size:.8rem;font-weight:700;padding:6px 16px}
+nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;background:#140d0ae8;backdrop-filter:blur(10px)}
+.logo{font:1.4rem Anton,sans-serif;text-transform:uppercase}.logo b{color:var(--fire);font-weight:400}
+.links{display:flex;gap:18px;font-size:.92rem}
+.btn{display:inline-block;background:var(--fire);color:#180800;border:0;border-radius:40px;padding:12px 22px;font:700 .95rem 'DM Sans',sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px #ff5a1f66}
+.btn.alt{background:transparent;color:var(--txt);border:2px solid #ffffff40}
+section{max-width:1100px;margin:auto;padding:70px 20px}
+.hero{min-height:88vh;display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center;padding-top:30px}
+.hero h1{font-size:clamp(3.2rem,7vw,5.6rem)}
+.hero h1 span{display:block;color:var(--fire);animation:flick 2.6s infinite}
+.hero p{color:var(--mut);max-width:430px;margin:18px 0 26px;font-size:1.1rem}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.stage{position:relative;height:430px;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:float 4s 1.6s ease-in-out infinite}
+.stage::before{content:"";position:absolute;width:340px;height:340px;max-width:100%;border-radius:50%;background:radial-gradient(#ff5a1f55,transparent 70%)}
+.l{position:relative;width:min(280px,75vw);opacity:0;animation:drop .7s cubic-bezier(.2,1.4,.4,1) forwards;animation-delay:var(--d)}
+.top{height:95px;border-radius:150px 150px 22px 22px;background:radial-gradient(circle at 30% 30%,#ffc56b,#c97420 75%);z-index:6}
+.top::after{content:"";position:absolute;inset:18px 40px 40px;background:radial-gradient(ellipse 5px 3px,#fff1cc 90%,transparent) 0 0/34px 22px}
+.tom{height:22px;background:#e23b2a;border-radius:20px;margin-top:4px;z-index:5}
+.che{height:18px;background:var(--mus);z-index:4;clip-path:polygon(0 0,100% 0,100% 40%,82% 45%,76% 100%,68% 45%,34% 40%,27% 95%,20% 40%,0 40%)}
+.meat{height:42px;margin-top:-6px;border-radius:24px;background:repeating-linear-gradient(100deg,#4a2313 0 16px,#5e2e18 16px 30px);z-index:3}
+.let{height:22px;margin-top:2px;background:#6fbb3c;border-radius:4px 4px 50% 50%/4px 4px 100% 100%;width:min(305px,81vw);z-index:2}
+.bot{height:52px;border-radius:14px 14px 50px 50px;background:linear-gradient(#e59a3f,#b9671b)}
+.smoke{position:absolute;top:30px;width:14px;height:60px;border-radius:20px;background:#fff;filter:blur(12px);opacity:0;animation:smoke 3s infinite}
+.band{background:var(--fire);color:#180800;overflow:hidden;white-space:nowrap;transform:rotate(-2deg) scale(1.03);padding:12px 0;font:1.5rem Anton,sans-serif;text-transform:uppercase}
+.band div{display:inline-block;animation:run 18s linear infinite}
+h2{font-size:clamp(2.2rem,6vw,3.6rem);margin-bottom:22px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.tabs button{background:var(--card);color:var(--txt);border:1px solid #ffffff20;border-radius:30px;padding:9px 18px;font:500 .9rem 'DM Sans',sans-serif;cursor:pointer}
+.tabs button.on{background:var(--mus);color:#241503}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--card);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px;border:1px solid #ffffff12;transition:transform .25s,border-color .25s;animation:in .5s both}
+.card:hover{transform:translateY(-6px) rotate(-.6deg);border-color:var(--fire)}
+.ico{font-size:3.4rem;transition:transform .3s}.card:hover .ico{transform:scale(1.2) rotate(8deg)}
+.card h3{font-size:1.5rem}.card p{color:var(--mut);font-size:.92rem;flex:1}
+.row{display:flex;justify-content:space-between;align-items:center}
+.price{font:1.5rem Anton,sans-serif;color:var(--mus)}
+.add{width:42px;height:42px;padding:0;font-size:1.4rem}
+.steps,.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.box{background:var(--card);border-radius:22px;padding:24px;color:var(--mut)}
+.box b{display:block;color:var(--txt);font:1.5rem Anton,sans-serif;text-transform:uppercase;font-weight:400;margin-bottom:8px}
+.rev{opacity:0;transform:translateY(40px);transition:.7s}.rev.see{opacity:1;transform:none}
+footer{text-align:center;padding:40px 20px 110px;color:var(--mut);border-top:1px solid #ffffff14}
+#fab{position:fixed;right:16px;bottom:16px;z-index:30;box-shadow:0 8px 30px #000a}
+#fab.pop{animation:pop .4s}
+dialog{margin:auto;width:min(420px,92vw);max-height:85vh;background:var(--card);color:var(--txt);border:1px solid #ffffff25;border-radius:22px;padding:22px}
+dialog::backdrop{background:#000b}
+.item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #ffffff15}
+.item button{width:30px;height:30px;border-radius:50%;border:0;cursor:pointer;background:#ffffff1c;color:var(--txt)}
+.total{font:1.8rem Anton,sans-serif;margin:16px 0;color:var(--mus)}
+@keyframes drop{from{opacity:0;transform:translateY(-220px) rotate(-8deg)}to{opacity:1;transform:none}}
+@keyframes float{50%{transform:translateY(-16px) rotate(1.5deg)}}
+@keyframes smoke{30%{opacity:.25}100%{opacity:0;transform:translate(20px,-70px)}}
+@keyframes run{to{transform:translateX(-50%)}}
+@keyframes flick{50%{text-shadow:0 0 30px #ff5a1f}}
+@keyframes in{from{opacity:0;transform:translateY(24px)}}
+@keyframes pop{50%{transform:scale(1.2)}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.acts{justify-content:center}.links{display:none}.stage{height:380px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="demo">Plantilla de demostración: marca, precios y datos son ficticios</div>
+<nav>
+  <a class="logo" href="#inicio">Humo <b>Bravo</b></a>
+  <div class="links"><a href="#carta">Carta</a><a href="#pedir">Cómo pedir</a><a href="#local">Local</a></div>
+  <a class="btn" href="#carta">Pedir</a>
+</nav>
+
+<section class="hero" id="inicio">
+  <div>
+    <h1>Fuego, queso <span>y cero miedo</span></h1>
+    <p>Smash burgers hechas al momento, pan brioche y salsas de la casa. Arma tu pedido y envíalo por WhatsApp.</p>
+    <div class="acts"><a class="btn" href="#carta">Ver la carta</a><a class="btn alt" href="#local">Dónde estamos</a></div>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <i class="smoke" style="left:35%"></i><i class="smoke" style="left:52%;animation-delay:1s"></i><i class="smoke" style="left:65%;animation-delay:2s"></i>
+    <div class="l top" style="--d:1.25s"></div>
+    <div class="l tom" style="--d:1.05s"></div>
+    <div class="l che" style="--d:.85s"></div>
+    <div class="l meat" style="--d:.6s"></div>
+    <div class="l let" style="--d:.35s"></div>
+    <div class="l bot" style="--d:.1s"></div>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true"><div id="band"></div></div>
+
+<section id="carta">
+  <h2>La carta</h2>
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="pedir">
+  <h2 class="rev">Pide en 3 pasos</h2>
+  <div class="steps">
+    <div class="box rev"><b>1. Elige</b>Suma lo que quieras desde la carta.</div>
+    <div class="box rev"><b>2. Envía</b>Revisa tu pedido y mándalo por WhatsApp.</div>
+    <div class="box rev"><b>3. Disfruta</b>Retira en el local o espera el delivery.</div>
+  </div>
+</section>
+
+<section id="local">
+  <h2 class="rev">Ven al local</h2>
+  <div class="info">
+    <div class="box rev"><b>Dirección</b>Calle Ejemplo 123, Concepción</div>
+    <div class="box rev"><b>Horario</b>Martes a domingo<br>13:00 a 23:00</div>
+    <div class="box rev"><b>Contacto</b>+56 9 0000 0000<br>@humobravo (ficticio)</div>
+  </div>
+</section>
+
+<footer>Humo Bravo · Plantilla creada por Cross Corp</footer>
+
+<button class="btn" id="fab">🛒 Mi pedido (<span id="n">0</span>)</button>
+<dialog id="cart">
+  <h3>Tu pedido</h3>
+  <div id="items"></div>
+  <div class="total" id="total"></div>
+  <div class="acts"><button class="btn" id="send">Enviar por WhatsApp</button><button class="btn alt" id="close">Cerrar</button></div>
+</dialog>
+
+<script>
+// EDITA AQUÍ: número (ej. 56912345678) y carta
+const WHATSAPP = "";
+const MENU = [
+ ["Burgers","🍔","La Bravía","Doble smash, cheddar, cebolla crispy y salsa de la casa.",7990],
+ ["Burgers","🥓","Humo Tocino","Doble carne, tocino ahumado, cheddar y BBQ.",8990],
+ ["Burgers","🌶️","La Picante","Smash, queso pepper jack, jalapeños y mayo chipotle.",8490],
+ ["Burgers","🌱","La Verde","Medallón vegetal, palta, tomate y lechuga.",7990],
+ ["Acompañamientos","🍟","Papas Bravas","Papas fritas con cheddar y tocino.",4990],
+ ["Acompañamientos","🧅","Aros de cebolla","Ocho aros crujientes con salsa.",3990],
+ ["Bebidas","🥤","Bebida lata","Elige tu sabor.",1500],
+ ["Bebidas","🍓","Milkshake","Frutilla, chocolate o vainilla.",3990]
+];
+const $=id=>document.getElementById(id), fmt=v=>"$"+v.toLocaleString("es-CL"), cart={};
+$("band").textContent="Smash burgers 🔥 Queso derretido 🧀 Papas crujientes 🍟 ".repeat(8);
+
+function draw(cat){
+  $("grid").innerHTML=MENU.map((m,i)=>cat!=="Todo"&&m[0]!==cat?"":
+   `<article class="card" style="animation-delay:${i*60}ms"><div class="ico">${m[1]}</div><h3>${m[2]}</h3><p>${m[3]}</p>
+    <div class="row"><span class="price">${fmt(m[4])}</span><button class="btn add" data-i="${i}" aria-label="Agregar ${m[2]}">+</button></div></article>`).join("");
+}
+["Todo",...new Set(MENU.map(m=>m[0]))].forEach((c,k)=>{
+  const b=document.createElement("button");b.textContent=c;if(!k)b.className="on";
+  b.onclick=()=>{[...$("tabs").children].forEach(x=>x.className="");b.className="on";draw(c)};
+  $("tabs").append(b);
+});
+draw("Todo");
+
+const total=()=>Object.entries(cart).reduce((s,[i,q])=>s+MENU[i][4]*q,0);
+function update(){
+  const e=Object.entries(cart);
+  $("n").textContent=e.reduce((s,[,q])=>s+q,0);
+  $("items").innerHTML=e.length?e.map(([i,q])=>`<div class="item"><span>${q} × ${MENU[i][2]}</span><span><button data-m="${i}" aria-label="Quitar">−</button> <button data-i="${i}" aria-label="Sumar">+</button></span></div>`).join(""):"<p>Todavía no agregas nada.</p>";
+  $("total").textContent="Total: "+fmt(total());
+  $("send").disabled=!e.length;
+}
+document.addEventListener("click",ev=>{
+  const b=ev.target.closest("[data-i],[data-m]");if(!b)return;
+  const {i,m}=b.dataset;
+  if(i!==undefined){cart[i]=(cart[i]||0)+1;$("fab").classList.remove("pop");void $("fab").offsetWidth;$("fab").classList.add("pop")}
+  else if(--cart[m]<1)delete cart[m];
+  update();
+});
+$("fab").onclick=()=>$("cart").showModal();
+$("close").onclick=()=>$("cart").close();
+$("send").onclick=()=>{
+  if(!WHATSAPP){alert("Demo: agrega el número de WhatsApp en el código.");return}
+  const t="Hola, quiero pedir:\n"+Object.entries(cart).map(([i,q])=>`${q} x ${MENU[i][2]}`).join("\n")+"\nTotal: "+fmt(total());
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`,"_blank");
+};
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("see")),{threshold:.15});
+document.querySelectorAll(".rev").forEach(el=>io.observe(el));
+update();
+</script>
+</body>
+</html>
