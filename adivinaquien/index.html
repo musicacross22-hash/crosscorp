@@ -63,6 +63,15 @@
     body.home main{padding-top:18vh}
   }
   @media(prefers-reduced-motion:reduce){button.play{animation:none}}
+  .mode{background:#43317e;color:#fff;box-shadow:0 5px 0 #271a52;text-align:left;border:3px solid transparent}
+  .mode small{display:block;font-weight:700;margin-top:4px}
+  .mode.on{border-color:var(--yellow)}
+  .chat{border:2px solid var(--pink)}
+  .msgs{max-height:220px;overflow:auto;margin:10px 0}
+  .msg{background:#0d072488;border-radius:14px;padding:8px 12px;margin:6px 0;overflow-wrap:anywhere}
+  .msg.q{background:var(--yellow);color:var(--ink);font-weight:900}
+  .row{display:flex;gap:8px}
+  .row button{margin:6px 0}
 </style>
 </head>
 <body>
@@ -85,6 +94,7 @@ const load = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { 
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
 const me = load("aq-me") || { id: Math.random().toString(36).slice(2) + Date.now().toString(36), name: "" };
+let chatDraft = "", newMode = "live";
 let isHost = false, code = "", peer, hostConn, view = null, draft = "", status = "";
 let game = null;               // solo lo tiene el anfitrión
 const conns = new Map();       // id jugador -> conexión
@@ -126,6 +136,40 @@ function burst() {
   }
 }
 
+/* ---------- Turnos y chat ---------- */
+const inRound = p => p.target && !p.guessed;
+function chatView() {
+  const t = game.players.find(p => p.id === game.turn);
+  return {
+    turn: t?.pub || null,
+    turnName: t?.name || "",
+    ready: game.players.filter(p => p.target).every(p => p.char),
+    chat: (game.chat || []).map(m => {
+      const a = game.players.find(p => p.id === m.id);
+      return { name: a?.name || "", text: m.text, q: m.q };
+    })
+  };
+}
+function nextTurn() {
+  const list = game.players;
+  const from = list.findIndex(p => p.id === game.turn);
+  game.turn = null;
+  game.chat = [];
+  for (let i = 1; i <= list.length; i++) {
+    const p = list[(from + i) % list.length];
+    if (inRound(p)) { game.turn = p.id; break; }
+  }
+}
+function chatAction(p, msg) {
+  if (game.mode !== "chat" || !game.started || !p.target || !chatView().ready) return;
+  const asker = p.id === game.turn;
+  if (msg.type === "endturn") { if (asker) nextTurn(); return; }
+  const text = String(msg.text || "").trim().slice(0, 120);
+  if (!text || (!asker && !game.chat.length)) return;   // primero pregunta quien tiene el turno
+  game.chat.push({ id: p.id, text, q: asker });
+  if (game.chat.length > 40) game.chat.splice(1, 1);
+}
+
 /* ---------- Anfitrión ---------- */
 function viewFor(id) {
   const mine = game.players.find(p => p.id === id);
@@ -134,6 +178,8 @@ function viewFor(id) {
   const playing = !!mine?.target;   // quien entra a mitad de ronda no ve personajes
   return {
     you: mine?.pub,
+    mode: game.mode || "live",
+    ...chatView(),
     started: game.started,
     target: target ? { name: target.name, done: !!target.char } : null,
     players: game.players.map(p => ({
@@ -165,6 +211,7 @@ function action(id, msg) {
     const text = String(msg.text || "").trim().slice(0, 40);
     if (t && !t.char && text) t.char = text;
   }
+  if (msg.type === "say" || msg.type === "endturn") chatAction(p, msg);
   broadcast();
 }
 
@@ -175,6 +222,7 @@ function reveal(pub) {
   if (p.guessed) return;
   p.place = Math.max(0, ...game.players.map(x => x.place || 0)) + 1;
   p.guessed = true;
+  if (game.turn === p.id) nextTurn();
   broadcast();
 }
 
@@ -188,17 +236,20 @@ function newRound() {
     p.place = 0;
   });
   game.started = true;
-  draft = "";
+  game.turn = order[Math.floor(Math.random() * order.length)].id;
+  game.chat = [];
+  draft = chatDraft = "";
   broadcast();
 }
 
-function host(roomCode) {
+function host(roomCode, mode) {
   isHost = true;
   code = roomCode;
   game = load("aq-game-" + code) || { started: false, players: [] };
   let mine = game.players.find(p => p.id === me.id);
   if (!mine) game.players.push(mine = { id: me.id, char: "", guessed: false });
   mine.name = me.name;
+  if (mode) game.mode = mode;
   status = "Creando sala…";
   render();
 
@@ -262,7 +313,7 @@ const send = msg => isHost ? action(me.id, msg) : hostConn?.open && hostConn.sen
 
 /* ---------- Pantallas ---------- */
 function render() {
-  const typing = document.activeElement?.id === "char";
+  const typing = document.activeElement?.id;
   if (!view) return code ? renderWaiting() : renderHome();
   celebrate();
   document.body.classList.remove("home");
@@ -275,6 +326,24 @@ function render() {
     html += `<div class="card">Ponle un personaje a <b>${esc(view.target.name)}</b>
       <input id="char" maxlength="40" placeholder="Ej: Shrek" value="${esc(draft)}">
       <button id="sendChar">Enviar</button></div>`;
+  }
+
+  if (view.mode === "live") {
+    html += `<div class="card">🎙️ <b>Modo en persona o con voz</b><br><small>Recomendamos usar Discord o jugar con quienes estén contigo.</small></div>`;
+  } else if (view.started && view.turn) {
+    const myTurn = view.turn === view.you;
+    const playing = view.players.some(p => p.id === view.you && !p.guessed) || !!view.target;
+    const canWrite = view.ready && playing && (myTurn || view.chat.length);
+    const hint = !view.ready ? "Esperando que todos tengan personaje…"
+      : myTurn ? "Escribe tu pregunta" : view.chat.length ? "Responde" : `Esperando la pregunta de ${view.turnName}…`;
+    html += `<div class="card chat"><b>💬 ${myTurn ? "¡Es tu turno, pregunta!" : "Turno de " + esc(view.turnName)}</b>
+      <div class="msgs">${view.chat.map(m => `<div class="msg${m.q ? " q" : ""}"><small>${esc(m.name)}</small><br>${esc(m.text)}</div>`).join("")}</div>
+      <small>${esc(hint)}</small>
+      ${canWrite ? `${myTurn ? "" : `<div class="row"><button data-say="Sí">Sí</button><button data-say="No">No</button></div>`}
+        <input id="msg" maxlength="120" placeholder="${myTurn ? "¿Soy…?" : "Tu respuesta"}" value="${esc(chatDraft)}">
+        <button id="sendMsg">Enviar</button>` : ""}
+      ${myTurn && view.ready ? `<button class="sec" id="endTurn">Terminar turno</button>` : ""}
+      ${isHost && !myTurn ? `<button class="sec" id="skip">Saltar turno</button>` : ""}</div>`;
   }
 
   const card = p => {
@@ -308,9 +377,24 @@ function render() {
   const input = $("#char");
   if (input) {
     input.oninput = () => draft = input.value;
-    if (typing) input.focus();
+    if (typing === "char") input.focus();
     $("#sendChar").onclick = () => { if (!draft.trim()) return; const text = draft; draft = ""; send({ type: "char", text }); };
   }
+  const msg = $("#msg");
+  if (msg) {
+    const sendMsg = () => { if (!chatDraft.trim()) return; const text = chatDraft; chatDraft = ""; msg.value = ""; send({ type: "say", text }); };
+    msg.oninput = () => chatDraft = msg.value;
+    msg.onkeydown = e => { if (e.key === "Enter") sendMsg(); };
+    if (typing === "msg") { msg.focus(); msg.setSelectionRange(msg.value.length, msg.value.length); }
+    $("#sendMsg").onclick = sendMsg;
+  }
+  app.querySelectorAll("[data-say]").forEach(b => b.onclick = () => send({ type: "say", text: b.dataset.say }));
+  const end = $("#endTurn");
+  if (end) end.onclick = () => send({ type: "endturn" });
+  const skip = $("#skip");
+  if (skip) skip.onclick = () => { if (confirm("¿Saltar este turno?")) { nextTurn(); broadcast(); } };
+  const list = app.querySelector?.(".msgs");
+  if (list) list.scrollTop = list.scrollHeight;
   app.querySelectorAll("[data-emote]").forEach(b => b.onclick = () => send({ type: "emote", e: b.dataset.emote }));
   app.querySelectorAll(".reveal").forEach(b => b.onclick = () =>
     confirm("¿Revelar este personaje a su dueño?") && reveal(b.dataset.id));
@@ -344,16 +428,22 @@ function renderForm() {
   document.body.classList.remove("home");
   const sala = new URLSearchParams(location.search).get("sala") || "";
   app.innerHTML = `<div class="card"><input id="name" maxlength="20" placeholder="Tu nombre" value="${esc(me.name)}">
-    <button id="create">🎉 Crear sala</button></div>
+    <button class="mode" data-mode="live">🎙️ En persona o con voz<small>Sin chat. Usen Discord o junten a la gente que esté contigo.</small></button>
+    <button class="mode" data-mode="chat">💬 A distancia con chat<small>Por turnos, preguntas y respuestas escritas.</small></button>
+    <button id="create">🎉 Crear sala privada</button></div>
     <div class="card"><input id="code" maxlength="4" placeholder="Código de sala" value="${esc(sala)}">
     <button class="sec" id="join">Entrar a una sala</button></div>`;
+  const modes = app.querySelectorAll(".mode");
+  const pick = () => modes.forEach(b => b.classList.toggle("on", b.dataset.mode === newMode));
+  modes.forEach(b => b.onclick = () => { newMode = b.dataset.mode; pick(); });
+  pick();
   const ready = () => {
     me.name = $("#name").value.trim();
     if (!me.name) { alert("Escribe tu nombre"); return false; }
     save("aq-me", me);
     return true;
   };
-  $("#create").onclick = () => ready() && host(Math.random().toString(36).slice(2, 6).toUpperCase());
+  $("#create").onclick = () => ready() && host(Math.random().toString(36).slice(2, 6).toUpperCase(), newMode);
   $("#join").onclick = () => {
     const c = $("#code").value.trim().toUpperCase();
     if (c.length === 4 && ready()) join(c);
