@@ -70,6 +70,7 @@ dialog::backdrop{background:#000b}
 @keyframes in{from{opacity:0;transform:translateY(24px)}}
 @keyframes pop{50%{transform:scale(1.2)}}
 @media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.acts{justify-content:center}.links{display:none}.slide{height:380px}}
+@media print{.rev{opacity:1;transform:none}#fab{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -134,11 +135,11 @@ dialog::backdrop{background:#000b}
 // EDITA AQUÍ: número (ej. 56912345678) y carta
 const WHATSAPP = "";
 const MENU = [
- ["Burgers","🍔","La Bravía","Smash, cheddar, pepinillos y salsa brava.",7990],
+ ["Burgers","🍔","La Bravía","Smash, cheddar, tocino y salsa brava.",7990],
  ["Burgers","🥓","La Doble","Doble carne, doble cheddar y salsa BBQ.",8990],
  ["Burgers","🧅","La Crispy","Carne, cheddar y cebolla crispy.",8490],
  ["Burgers","🥬","La Clásica","Carne, queso, verduras frescas y salsa de la casa.",6990],
- ["Burgers","🌱","La Verde","La Verde","Medallón vegetal, palta, tomate y lechuga.",7990],
+ ["Burgers","🌱","La Verde","Medallón vegetal, palta, tomate y lechuga.",7990],
  ["Acompañamientos","🍟","Papas Bravas","Papas fritas con cheddar y tocino.",4990],
  ["Acompañamientos","🧅","Aros de cebolla","Ocho aros crujientes con salsa.",3990],
  ["Bebidas","🥤","Bebida lata","Elige tu sabor.",1500],
