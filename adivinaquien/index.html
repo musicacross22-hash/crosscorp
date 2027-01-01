@@ -253,7 +253,7 @@ pad.value = load("aq-notes") || "";
 pad.oninput = () => save("aq-notes", pad.value);
 $("#clear").onclick = () => { if (confirm("¿Borrar tus notas?")) { pad.value = ""; save("aq-notes", ""); } };
 
-["🍆","🤡","💩","👻","🍑","🤪","🍆","💩","🤡","🍑"].forEach((emoji, i) => {
+Array(10).fill("🍌").forEach((emoji, i) => {
   const f = document.createElement("span");
   f.className = "float";
   f.textContent = emoji;
