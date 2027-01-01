@@ -53,6 +53,16 @@
     .podium{position:fixed;left:20px;top:90px;width:250px;max-height:80vh;overflow:auto}
   }
   @media(prefers-reduced-motion:reduce){.float{display:none}.logo,.emote{animation:none}}
+  button.play{font:700 34px Fredoka,system-ui,sans-serif;letter-spacing:5px;padding:26px;border-radius:24px;box-shadow:0 7px 0 #b97a00,0 0 45px #ffd43b88;animation:glow 2s ease-in-out infinite}
+  .rules{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:18px;margin:22px 0;backdrop-filter:blur(8px);box-shadow:0 10px 30px #0005}
+  .rules h2{font:700 22px Fredoka,sans-serif;color:var(--yellow);margin:0 0 10px;text-align:center}
+  body.home #notes{display:none}
+  @keyframes glow{50%{filter:brightness(1.1);box-shadow:0 7px 0 #b97a00,0 0 70px #ff5fa2aa}}
+  @media(min-width:1000px){
+    body.home .rules{position:fixed;left:40px;top:40%;width:260px;margin:0}
+    body.home main{padding-top:18vh}
+  }
+  @media(prefers-reduced-motion:reduce){button.play{animation:none}}
 </style>
 </head>
 <body>
@@ -255,6 +265,7 @@ function render() {
   const typing = document.activeElement?.id === "char";
   if (!view) return code ? renderWaiting() : renderHome();
   celebrate();
+  document.body.classList.remove("home");
 
   let html = `<div class="card room"><small>Código de sala</small><div class="code">${esc(code)}</div>
     <button class="sec" id="share">Copiar link</button></div>`;
@@ -314,17 +325,28 @@ function leave() {
 }
 
 function renderWaiting() {
+  document.body.classList.remove("home");
   app.innerHTML = `<p>${esc(status)}</p><button class="sec" id="leave">Salir</button>`;
   $("#leave").onclick = leave;
 }
 
 function renderHome() {
+  document.body.classList.add("home");
+  app.innerHTML = `<button class="play" id="play">JUGAR</button>
+    <aside class="rules"><h2>📜 Reglas</h2><ol class="steps">
+      <li>Solo preguntas que se respondan con sí o no.</li>
+      <li>No hay más reglas.</li>
+    </ol></aside>`;
+  $("#play").onclick = renderForm;
+}
+
+function renderForm() {
+  document.body.classList.remove("home");
   const sala = new URLSearchParams(location.search).get("sala") || "";
   app.innerHTML = `<div class="card"><input id="name" maxlength="20" placeholder="Tu nombre" value="${esc(me.name)}">
     <button id="create">🎉 Crear sala</button></div>
     <div class="card"><input id="code" maxlength="4" placeholder="Código de sala" value="${esc(sala)}">
-    <button class="sec" id="join">Entrar a una sala</button></div>
-    <div class="card"><ol class="steps"><li>Junta a tus amigos en una sala</li><li>Ponle un personaje a quien te toque</li><li>Pregunta hasta adivinar el tuyo</li></ol></div>`;
+    <button class="sec" id="join">Entrar a una sala</button></div>`;
   const ready = () => {
     me.name = $("#name").value.trim();
     if (!me.name) { alert("Escribe tu nombre"); return false; }
