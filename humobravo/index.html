@@ -27,17 +27,17 @@ section{max-width:1100px;margin:auto;padding:70px 20px}
 .hero h1 span{display:block;color:var(--fire);animation:flick 2.6s infinite}
 .hero p{color:var(--mut);max-width:430px;margin:18px 0 26px;font-size:1.1rem}
 .acts{display:flex;gap:12px;flex-wrap:wrap}
-.stage{position:relative;height:430px;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:float 4s 1.6s ease-in-out infinite}
-.stage::before{content:"";position:absolute;width:340px;height:340px;max-width:100%;border-radius:50%;background:radial-gradient(#ff5a1f55,transparent 70%)}
-.l{position:relative;width:min(280px,75vw);opacity:0;animation:drop .7s cubic-bezier(.2,1.4,.4,1) forwards;animation-delay:var(--d)}
-.top{height:95px;border-radius:150px 150px 22px 22px;background:radial-gradient(circle at 30% 30%,#ffc56b,#c97420 75%);z-index:6}
-.top::after{content:"";position:absolute;inset:18px 40px 40px;background:radial-gradient(ellipse 5px 3px,#fff1cc 90%,transparent) 0 0/34px 22px}
-.tom{height:22px;background:#e23b2a;border-radius:20px;margin-top:4px;z-index:5}
-.che{height:18px;background:var(--mus);z-index:4;clip-path:polygon(0 0,100% 0,100% 40%,82% 45%,76% 100%,68% 45%,34% 40%,27% 95%,20% 40%,0 40%)}
-.meat{height:42px;margin-top:-6px;border-radius:24px;background:repeating-linear-gradient(100deg,#4a2313 0 16px,#5e2e18 16px 30px);z-index:3}
-.let{height:22px;margin-top:2px;background:#6fbb3c;border-radius:4px 4px 50% 50%/4px 4px 100% 100%;width:min(305px,81vw);z-index:2}
-.bot{height:52px;border-radius:14px 14px 50px 50px;background:linear-gradient(#e59a3f,#b9671b)}
-.smoke{position:absolute;top:30px;width:14px;height:60px;border-radius:20px;background:#fff;filter:blur(12px);opacity:0;animation:smoke 3s infinite}
+.car{min-width:0;text-align:center}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:26px}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;position:relative;height:440px;background:var(--card);overflow:hidden}
+.slide img{width:100%;height:100%;object-fit:cover;animation:zoom 9s ease-in-out infinite alternate}
+.cap{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;align-items:end;gap:10px;padding:60px 18px 18px;background:linear-gradient(transparent,#000d);text-align:left}
+.cap h3{font-size:1.8rem}
+.ctrl{display:flex;justify-content:center;align-items:center;gap:16px;margin:12px 0 4px}
+.ctrl button{width:40px;height:40px;border-radius:50%;border:1px solid #ffffff30;background:var(--card);color:var(--txt);font-size:1.4rem;cursor:pointer}
+#dots{display:flex;gap:8px}#dots i{width:9px;height:9px;border-radius:9px;background:#ffffff35;transition:.3s}#dots i.on{width:26px;background:var(--fire)}
+.car small{color:var(--mut)}
 .band{background:var(--fire);color:#180800;overflow:hidden;white-space:nowrap;transform:rotate(-2deg) scale(1.03);padding:12px 0;font:1.5rem Anton,sans-serif;text-transform:uppercase}
 .band div{display:inline-block;animation:run 18s linear infinite}
 h2{font-size:clamp(2.2rem,6vw,3.6rem);margin-bottom:22px}
@@ -64,14 +64,12 @@ dialog::backdrop{background:#000b}
 .item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #ffffff15}
 .item button{width:30px;height:30px;border-radius:50%;border:0;cursor:pointer;background:#ffffff1c;color:var(--txt)}
 .total{font:1.8rem Anton,sans-serif;margin:16px 0;color:var(--mus)}
-@keyframes drop{from{opacity:0;transform:translateY(-220px) rotate(-8deg)}to{opacity:1;transform:none}}
-@keyframes float{50%{transform:translateY(-16px) rotate(1.5deg)}}
-@keyframes smoke{30%{opacity:.25}100%{opacity:0;transform:translate(20px,-70px)}}
+@keyframes zoom{to{transform:scale(1.08)}}
 @keyframes run{to{transform:translateX(-50%)}}
 @keyframes flick{50%{text-shadow:0 0 30px #ff5a1f}}
 @keyframes in{from{opacity:0;transform:translateY(24px)}}
 @keyframes pop{50%{transform:scale(1.2)}}
-@media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.acts{justify-content:center}.links{display:none}.stage{height:380px}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.acts{justify-content:center}.links{display:none}.slide{height:380px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -89,14 +87,10 @@ dialog::backdrop{background:#000b}
     <p>Smash burgers hechas al momento, pan brioche y salsas de la casa. Arma tu pedido y envíalo por WhatsApp.</p>
     <div class="acts"><a class="btn" href="#carta">Ver la carta</a><a class="btn alt" href="#local">Dónde estamos</a></div>
   </div>
-  <div class="stage" aria-hidden="true">
-    <i class="smoke" style="left:35%"></i><i class="smoke" style="left:52%;animation-delay:1s"></i><i class="smoke" style="left:65%;animation-delay:2s"></i>
-    <div class="l top" style="--d:1.25s"></div>
-    <div class="l tom" style="--d:1.05s"></div>
-    <div class="l che" style="--d:.85s"></div>
-    <div class="l meat" style="--d:.6s"></div>
-    <div class="l let" style="--d:.35s"></div>
-    <div class="l bot" style="--d:.1s"></div>
+  <div class="car">
+    <div class="track" id="track" aria-label="Nuestras hamburguesas" tabindex="0"></div>
+    <div class="ctrl"><button id="prev" aria-label="Anterior">‹</button><span id="dots"></span><button id="next" aria-label="Siguiente">›</button></div>
+    <small>Desliza para ver más · Fotos referenciales de Unsplash</small>
   </div>
 </section>
 
@@ -140,10 +134,11 @@ dialog::backdrop{background:#000b}
 // EDITA AQUÍ: número (ej. 56912345678) y carta
 const WHATSAPP = "";
 const MENU = [
- ["Burgers","🍔","La Bravía","Doble smash, cheddar, cebolla crispy y salsa de la casa.",7990],
- ["Burgers","🥓","Humo Tocino","Doble carne, tocino ahumado, cheddar y BBQ.",8990],
- ["Burgers","🌶️","La Picante","Smash, queso pepper jack, jalapeños y mayo chipotle.",8490],
- ["Burgers","🌱","La Verde","Medallón vegetal, palta, tomate y lechuga.",7990],
+ ["Burgers","🍔","La Bravía","Smash, cheddar, pepinillos y salsa brava.",7990],
+ ["Burgers","🥓","La Doble","Doble carne, doble cheddar y salsa BBQ.",8990],
+ ["Burgers","🧅","La Crispy","Carne, cheddar y cebolla crispy.",8490],
+ ["Burgers","🥬","La Clásica","Carne, queso, verduras frescas y salsa de la casa.",6990],
+ ["Burgers","🌱","La Verde","La Verde","Medallón vegetal, palta, tomate y lechuga.",7990],
  ["Acompañamientos","🍟","Papas Bravas","Papas fritas con cheddar y tocino.",4990],
  ["Acompañamientos","🧅","Aros de cebolla","Ocho aros crujientes con salsa.",3990],
  ["Bebidas","🥤","Bebida lata","Elige tu sabor.",1500],
@@ -163,6 +158,16 @@ function draw(cat){
   $("tabs").append(b);
 });
 draw("Todo");
+
+const FOTOS=["1553979459-d2229ba7433b","1542574271-7f3b92e6c821","1688246780164-00c01647e78c","1670237734838-821685a738b2"];
+const track=$("track");
+track.innerHTML=FOTOS.map((f,i)=>`<figure class="slide"><img src="https://images.unsplash.com/photo-${f}?fm=jpg&q=75&w=900&auto=format&fit=crop" alt="Hamburguesa ${MENU[i][2]}">
+ <figcaption class="cap"><div><h3>${MENU[i][2]}</h3><span class="price">${fmt(MENU[i][4])}</span></div><button class="btn" data-i="${i}">Agregar</button></figcaption></figure>`).join("");
+$("dots").innerHTML=FOTOS.map(()=>"<i></i>").join("");
+const pos=()=>Math.round(track.scrollLeft/track.clientWidth);
+const dots=()=>[...$("dots").children].forEach((d,i)=>d.className=i===pos()?"on":"");
+const go=k=>track.scrollTo({left:(k+FOTOS.length)%FOTOS.length*track.clientWidth,behavior:"smooth"});
+track.addEventListener("scroll",dots);$("prev").onclick=()=>go(pos()-1);$("next").onclick=()=>go(pos()+1);dots();
 
 const total=()=>Object.entries(cart).reduce((s,[i,q])=>s+MENU[i][4]*q,0);
 function update(){
