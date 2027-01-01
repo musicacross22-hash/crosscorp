@@ -23,6 +23,9 @@
   .float{position:fixed;bottom:-60px;font-size:36px;opacity:.5;pointer-events:none;animation:up linear infinite}
   @keyframes up{to{transform:translateY(-115vh) rotate(360deg)}}
   @media(prefers-reduced-motion:reduce){.float{display:none}}
+  .emote{float:right;font-size:40px;line-height:1}
+  .emotes{display:flex;gap:6px;margin-top:8px}
+  .emotes button{background:#3a2f66;font-size:24px;padding:8px;margin:0}
 </style>
 </head>
 <body>
@@ -48,6 +51,17 @@ const me = load("aq-me") || { id: Math.random().toString(36).slice(2) + Date.now
 let isHost = false, code = "", peer, hostConn, view = null, draft = "", status = "";
 let game = null;               // solo lo tiene el anfitrión
 const conns = new Map();       // id jugador -> conexión
+
+/* ---------- Emotes ---------- */
+const EMOTES = ["😂", "😭", "😢", "😐"];
+const active = {}, timers = {};
+const paint = () => document.querySelectorAll(".emote").forEach(el => el.textContent = active[el.dataset.id] || "");
+function showEmote(pub, e) {
+  active[pub] = e;
+  paint();
+  clearTimeout(timers[pub]);
+  timers[pub] = setTimeout(() => { delete active[pub]; paint(); }, 3000);
+}
 
 /* ---------- Anfitrión ---------- */
 function viewFor(id) {
@@ -78,6 +92,11 @@ function broadcast() {
 function action(id, msg) {
   const p = game.players.find(x => x.id === id);
   if (!p) return;
+  if (msg.type === "emote") {
+    if (!EMOTES.includes(msg.e)) return;
+    conns.forEach(c => c.open && c.send({ type: "emote", from: p.pub, e: msg.e }));
+    return showEmote(p.pub, msg.e);
+  }
   if (msg.type === "char" && game.started) {
     const t = game.players.find(x => x.id === p.target);
     const text = String(msg.text || "").trim().slice(0, 40);
@@ -164,7 +183,10 @@ function join(roomCode) {
       save("aq-session", { code, isHost: false });
       hostConn.send({ type: "join", id: me.id, name: me.name });
     });
-    hostConn.on("data", v => { view = v; status = ""; render(); });
+    hostConn.on("data", v => {
+      if (v.type === "emote") return showEmote(v.from, v.e);
+      view = v; status = ""; render();
+    });
     hostConn.on("close", retry);
   });
   current.on("error", retry);
@@ -192,9 +214,10 @@ function render() {
     let char = "⏳ esperando personaje";
     if (!view.started) char = "En la sala";
     else if (p.hasChar) char = p.char === null ? "❓❓❓" : p.char;
-    html += `<div class="card"><small>${esc(p.name)}${isMe ? " (tú)" : ""}${p.guessed ? " ✅ adivinó" : ""}</small>
+    html += `<div class="card"><span class="emote" data-id="${esc(p.id)}">${active[p.id] || ""}</span><small>${esc(p.name)}${isMe ? " (tú)" : ""}${p.guessed ? " ✅ adivinó" : ""}</small>
       <div class="char">${esc(char)}</div>
-      ${isHost && p.hasChar && !p.guessed ? `<button class="sec reveal" data-id="${esc(p.id)}">Revelar</button>` : ""}</div>`;
+      ${isHost && p.hasChar && !p.guessed ? `<button class="sec reveal" data-id="${esc(p.id)}">Revelar</button>` : ""}
+      ${isMe ? `<div class="emotes">${EMOTES.map(e => `<button data-emote="${e}">${e}</button>`).join("")}</div>` : ""}</div>`;
   });
 
   if (isHost) html += `<button id="round">${view.started ? "Nueva ronda" : "Empezar juego"}</button>`;
@@ -212,6 +235,7 @@ function render() {
     if (typing) input.focus();
     $("#sendChar").onclick = () => { if (!draft.trim()) return; const text = draft; draft = ""; send({ type: "char", text }); };
   }
+  app.querySelectorAll("[data-emote]").forEach(b => b.onclick = () => send({ type: "emote", e: b.dataset.emote }));
   app.querySelectorAll(".reveal").forEach(b => b.onclick = () =>
     confirm("¿Revelar este personaje a su dueño?") && reveal(b.dataset.id));
   const r = $("#round");
