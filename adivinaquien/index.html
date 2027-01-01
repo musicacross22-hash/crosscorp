@@ -15,6 +15,14 @@
   .char{font-size:24px;font-weight:800;margin-top:4px;overflow-wrap:anywhere}
   .code{font-size:40px;letter-spacing:8px;text-align:center;font-weight:800}
   small{opacity:.7}
+  #notes{max-width:440px;margin:auto;padding:0 16px 24px;box-sizing:border-box}
+  #notes textarea{box-sizing:border-box;width:100%;min-height:180px;padding:12px;border:0;border-radius:12px;background:#fff6b8;color:#222;font:16px system-ui,sans-serif;resize:vertical}
+  @media(min-width:1000px){#notes{position:fixed;right:20px;top:90px;width:250px;padding:0}#notes textarea{min-height:60vh}}
+  main,#notes{position:relative;z-index:1}
+  @media(min-width:1000px){#notes{position:fixed}}
+  .float{position:fixed;bottom:-60px;font-size:36px;opacity:.5;pointer-events:none;animation:up linear infinite}
+  @keyframes up{to{transform:translateY(-115vh) rotate(360deg)}}
+  @media(prefers-reduced-motion:reduce){.float{display:none}}
 </style>
 </head>
 <body>
@@ -22,6 +30,11 @@
   <h1>🕵️ Adivina Quién Soy</h1>
   <div id="app"></div>
 </main>
+<aside id="notes">
+  <div class="card">📝 <b>Mis notas</b> <small>(solo las ves tú)</small></div>
+  <textarea id="pad" placeholder="¿Soy real? No&#10;¿Soy de una película? Sí"></textarea>
+  <button class="sec" id="clear">Borrar notas</button>
+</aside>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
 const PREFIX = "adivinaquien-cc-";
@@ -234,6 +247,22 @@ function renderHome() {
     if (c.length === 4 && ready()) join(c);
   };
 }
+
+const pad = $("#pad");
+pad.value = load("aq-notes") || "";
+pad.oninput = () => save("aq-notes", pad.value);
+$("#clear").onclick = () => { if (confirm("¿Borrar tus notas?")) { pad.value = ""; save("aq-notes", ""); } };
+
+["🍆","🤡","💩","👻","🍑","🤪","🍆","💩","🤡","🍑"].forEach((emoji, i) => {
+  const f = document.createElement("span");
+  f.className = "float";
+  f.textContent = emoji;
+  f.setAttribute("aria-hidden", "true");
+  f.style.left = (i * 10 + 2) + "vw";
+  f.style.animationDuration = (12 + Math.random() * 10) + "s";
+  f.style.animationDelay = -Math.random() * 20 + "s";
+  document.body.prepend(f);
+});
 
 save("aq-me", me);
 const session = load("aq-session");
