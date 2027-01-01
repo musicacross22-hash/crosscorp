@@ -63,6 +63,32 @@ function showEmote(pub, e) {
   timers[pub] = setTimeout(() => { delete active[pub]; paint(); }, 3000);
 }
 
+/* ---------- Celebración ---------- */
+let guessedBefore = null;
+function celebrate() {
+  const now = view.players.filter(p => p.guessed).map(p => p.id);
+  if (guessedBefore && now.some(id => !guessedBefore.includes(id))) burst();
+  guessedBefore = now;
+}
+function burst() {
+  for (let i = 0; i < 90; i++) {
+    const el = document.createElement("span");
+    el.setAttribute("aria-hidden", "true");
+    const banana = i % 4 === 0;
+    el.textContent = banana ? "🍌" : "";
+    el.style.cssText = "position:fixed;left:50%;top:45%;z-index:9;pointer-events:none;" + (banana
+      ? "font-size:34px"
+      : "width:8px;height:14px;background:hsl(" + Math.random() * 360 + ",90%,60%)");
+    document.body.append(el);
+    const x = (Math.random() - 0.5) * innerWidth * 1.2, y = (Math.random() - 0.7) * innerHeight;
+    el.animate([
+      { transform: "translate(0,0) rotate(0)", opacity: 1 },
+      { transform: `translate(${x}px,${y}px) rotate(${Math.random() * 720}deg)`, opacity: 1, offset: 0.4 },
+      { transform: `translate(${x * 1.2}px,${y + innerHeight}px) rotate(${Math.random() * 1440}deg)`, opacity: 0 }
+    ], { duration: 1800 + Math.random() * 1200, easing: "ease-out", fill: "forwards" }).onfinish = () => el.remove();
+  }
+}
+
 /* ---------- Anfitrión ---------- */
 function viewFor(id) {
   const mine = game.players.find(p => p.id === id);
@@ -198,6 +224,7 @@ const send = msg => isHost ? action(me.id, msg) : hostConn?.open && hostConn.sen
 function render() {
   const typing = document.activeElement?.id === "char";
   if (!view) return code ? renderWaiting() : renderHome();
+  celebrate();
 
   let html = `<div class="card"><small>Código de sala</small><div class="code">${esc(code)}</div>
     <button class="sec" id="share">Copiar link</button></div>`;
