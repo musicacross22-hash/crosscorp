@@ -166,6 +166,7 @@ function chatAction(p, msg) {
   if (msg.type === "endturn") { if (asker) nextTurn(); return; }
   const text = String(msg.text || "").trim().slice(0, 120);
   if (!text || (!asker && !game.chat.length)) return;   // primero pregunta quien tiene el turno
+  if (asker && game.chat.some(m => m.q)) return;        // una sola pregunta por turno
   game.chat.push({ id: p.id, text, q: asker });
   if (game.chat.length > 40) game.chat.splice(1, 1);
 }
@@ -333,9 +334,9 @@ function render() {
   } else if (view.started && view.turn) {
     const myTurn = view.turn === view.you;
     const playing = view.players.some(p => p.id === view.you && !p.guessed) || !!view.target;
-    const canWrite = view.ready && playing && (myTurn || view.chat.length);
+    const canWrite = view.ready && playing && (myTurn ? !view.chat.length : view.chat.length);
     const hint = !view.ready ? "Esperando que todos tengan personaje…"
-      : myTurn ? "Escribe tu pregunta" : view.chat.length ? "Responde" : `Esperando la pregunta de ${view.turnName}…`;
+      : myTurn ? (view.chat.length ? "Ya hiciste tu pregunta. Toca Terminar turno." : "Tienes 1 sola pregunta") : view.chat.length ? "Responde" : `Esperando la pregunta de ${view.turnName}…`;
     html += `<div class="card chat"><b>💬 ${myTurn ? "¡Es tu turno, pregunta!" : "Turno de " + esc(view.turnName)}</b>
       <div class="msgs">${view.chat.map(m => `<div class="msg${m.q ? " q" : ""}"><small>${esc(m.name)}</small><br>${esc(m.text)}</div>`).join("")}</div>
       <small>${esc(hint)}</small>
@@ -419,6 +420,7 @@ function renderHome() {
   app.innerHTML = `<button class="play" id="play">JUGAR</button>
     <aside class="rules"><h2>📜 Reglas</h2><ol class="steps">
       <li>Solo preguntas que se respondan con sí o no.</li>
+      <li>Solo 1 pregunta por persona en cada turno.</li>
       <li>No hay más reglas.</li>
     </ol></aside>`;
   $("#play").onclick = renderForm;
