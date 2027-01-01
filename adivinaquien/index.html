@@ -5,63 +5,59 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Adivina Quién Soy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-  :root{--panel:#151518;--line:#2a2a30;--muted:#9a9aa4;--white:#f4f4f5}
-  html{background:#0a0a0b}
-  body{margin:0;min-height:100vh;font-family:Inter,system-ui,sans-serif;color:var(--white)}
-  body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% -10%,#2e2e35,transparent 60%),#0a0a0b}
-  main{max-width:440px;margin:auto;padding:28px 16px}
-  header{text-align:center;margin-bottom:24px}
-  h1{font-size:34px;font-weight:800;letter-spacing:-1.5px;line-height:1.1;margin:0;background:linear-gradient(#fff,#8d8d96);-webkit-background-clip:text;background-clip:text;color:transparent}
-  header p{margin:10px 0 0;color:var(--muted)}
-  input,button{box-sizing:border-box;width:100%;padding:15px;margin:6px 0;border-radius:12px;font:600 16px Inter,system-ui,sans-serif}
-  input{border:1px solid var(--line);background:#0d0d0f;color:var(--white);text-align:center}
-  input:focus{outline:none;border-color:#a1a1aa}
-  button{border:1px solid transparent;cursor:pointer;background:var(--white);color:#0a0a0b;transition:transform .1s,filter .15s}
-  button:hover{filter:brightness(.9)}
-  button:active{transform:scale(.98)}
-  button:focus-visible{outline:2px solid #fff;outline-offset:2px}
-  button.sec{background:#1f1f24;color:var(--white);border-color:#35353d}
-  button.play{font-size:26px;font-weight:800;letter-spacing:4px;padding:26px;border-radius:18px;box-shadow:0 0 40px #ffffff30}
-  .card,.rules{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 12px 32px #0008}
-  .rules h2{margin:0 0 14px;font-size:12px;letter-spacing:3px;color:var(--muted)}
-  .rules ol{list-style:none;margin:0;padding:0;counter-reset:r}
-  .rules li{counter-increment:r;display:flex;gap:14px;padding:12px 0;border-top:1px solid var(--line);line-height:1.5}
-  .rules li::before{content:"0" counter(r);font-weight:800;color:#6b6b75}
-  .room{text-align:center}
-  .code{font:800 42px ui-monospace,monospace;letter-spacing:10px;margin:6px 0}
-  .top{display:flex;align-items:center;gap:10px;font-weight:600}
-  .av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:linear-gradient(145deg,#52525b,#27272a);border:1px solid #63636e}
+  :root{--yellow:#ffd43b;--pink:#ff5fa2;--ink:#1d1140;--glass:rgba(255,255,255,.08);--line:rgba(255,255,255,.14)}
+  html{background:#170d36}
+  body{margin:0;min-height:100vh;font-family:Nunito,system-ui,sans-serif;color:#fff}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 10% 0,#7b2ff7aa,transparent 45%),radial-gradient(circle at 100% 30%,#ff5fa266,transparent 45%),radial-gradient(circle at 30% 100%,#1fb6ff55,transparent 50%)}
+  main{max-width:440px;margin:auto;padding:20px 16px}
+  header{text-align:center;margin-bottom:18px}
+  .logo{font-size:52px;display:inline-block;animation:wiggle 3s ease-in-out infinite}
+  h1{font-family:Fredoka,system-ui,sans-serif;font-size:38px;line-height:1.05;margin:4px 0;color:var(--yellow);text-shadow:0 4px 0 #b4471f,0 8px 24px #0008}
+  header p{margin:10px 0 0;opacity:.8;font-weight:700}
+  input,button{box-sizing:border-box;width:100%;padding:14px;margin:6px 0;border-radius:16px;font:700 16px Nunito,system-ui,sans-serif}
+  input{border:2px solid var(--line);background:#0d0724aa;color:#fff;text-align:center}
+  input:focus{outline:none;border-color:var(--yellow)}
+  button{border:0;cursor:pointer;background:linear-gradient(180deg,#ffe16b,#ffbe1f);color:var(--ink);font-weight:900;box-shadow:0 5px 0 #b97a00;transition:transform .08s,box-shadow .08s}
+  button:active{transform:translateY(4px);box-shadow:0 1px 0 #b97a00}
+  button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  button.sec{background:#43317e;color:#fff;box-shadow:0 5px 0 #271a52}
+  .card{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:16px;margin:14px 0;backdrop-filter:blur(8px);box-shadow:0 10px 30px #0005}
+  .steps{padding-left:0;list-style:none;counter-reset:s;margin:0}
+  .steps li{counter-increment:s;display:flex;gap:10px;align-items:center;margin:8px 0;font-weight:700}
+  .steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--pink);font-weight:900}
+  .room{text-align:center;border:2px dashed var(--yellow)}
+  .code{font:700 46px Fredoka,monospace;letter-spacing:10px;color:var(--yellow)}
+  .top{display:flex;align-items:center;gap:10px;font-weight:900}
+  .av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 20px Fredoka,sans-serif;background:hsl(var(--h),75%,55%);border:3px solid #fff8}
   .who{flex:1;overflow-wrap:anywhere}
-  .card.me{border-color:#d4d4d8}
-  .card.won{background:linear-gradient(145deg,#2c2c32,#151518)}
-  .char{font-size:26px;font-weight:800;text-align:center;margin:14px 0 6px;padding:14px;border-radius:12px;background:#0a0a0b;overflow-wrap:anywhere}
-  small{color:var(--muted)}
-  .emote{font-size:38px;line-height:38px;animation:pop .3s}
+  .card.me{border:2px solid var(--yellow)}
+  .card.won{background:linear-gradient(135deg,#ffd43b33,#ff5fa222)}
+  .char{font:700 30px Fredoka,system-ui,sans-serif;text-align:center;margin:12px 0 4px;padding:12px;border-radius:16px;background:#0d072488;overflow-wrap:anywhere}
+  small{opacity:.75}
+  .emote{font-size:40px;line-height:40px;animation:pop .3s}
   .emotes{display:flex;gap:8px;margin-top:10px}
-  .emotes button{background:#1f1f24;border-color:#35353d;font-size:24px;padding:9px;margin:0}
-  .podium h2{font-size:16px;text-align:center;margin:18px 0 10px}
-  .place{font-weight:800;color:var(--muted)}
+  .emotes button{background:#43317e;box-shadow:0 4px 0 #271a52;font-size:26px;padding:8px;margin:0}
+  .podium h2{font:700 20px Fredoka,sans-serif;text-align:center;margin:18px 0 10px;color:var(--yellow)}
+  .place{font-weight:900;font-size:18px}
   #notes{max-width:440px;margin:auto;padding:0 16px 30px;box-sizing:border-box}
-  #notes textarea{box-sizing:border-box;width:100%;min-height:200px;padding:14px;border:1px solid var(--line);border-radius:16px;color:var(--white);font:400 16px/28px Inter,system-ui,sans-serif;resize:vertical;background:repeating-linear-gradient(#151518 0 27px,#25252b 27px 28px);background-attachment:local}
-  body.home #notes{display:none}
+  #notes textarea{box-sizing:border-box;width:100%;min-height:200px;padding:14px;border:0;border-radius:6px 6px 22px 22px;border-top:12px solid #ffbe1f;color:#33260a;font:700 16px/28px Nunito,system-ui,sans-serif;resize:vertical;background:repeating-linear-gradient(#fff6b8 0 27px,#e8d77a 27px 28px);background-attachment:local}
   main,#notes{position:relative;z-index:1}
-  .float{position:fixed;bottom:-60px;font-size:30px;opacity:.14;filter:grayscale(1);pointer-events:none;animation:up linear infinite}
+  .float{position:fixed;bottom:-60px;font-size:36px;opacity:.35;pointer-events:none;animation:up linear infinite}
   @keyframes up{to{transform:translateY(-115vh) rotate(360deg)}}
+  @keyframes wiggle{50%{transform:rotate(12deg) scale(1.08)}}
   @keyframes pop{from{transform:scale(0)}}
   @media(min-width:1000px){
     #notes{position:fixed;right:20px;top:90px;width:250px;padding:0}#notes textarea{min-height:55vh}
     .podium{position:fixed;left:20px;top:90px;width:250px;max-height:80vh;overflow:auto}
-    body.home .rules{position:fixed;left:40px;top:50%;transform:translateY(-50%);width:260px}
-    body.home main{padding-top:28vh}
   }
-  @media(prefers-reduced-motion:reduce){.float{display:none}.emote{animation:none}}
+  @media(prefers-reduced-motion:reduce){.float{display:none}.logo,.emote{animation:none}}
 </style>
 </head>
 <body>
 <main>
-  <header><h1>Adivina Quién Soy</h1><p>Todos saben quién eres… menos tú</p></header>
+  <header><span class="logo">🍌</span><h1>Adivina Quién Soy</h1><p>Todos saben quién eres… menos tú</p></header>
   <div id="app"></div>
 </main>
 <aside id="notes">
@@ -259,7 +255,6 @@ function render() {
   const typing = document.activeElement?.id === "char";
   if (!view) return code ? renderWaiting() : renderHome();
   celebrate();
-  document.body.classList.remove("home");
 
   let html = `<div class="card room"><small>Código de sala</small><div class="code">${esc(code)}</div>
     <button class="sec" id="share">Copiar link</button></div>`;
@@ -319,28 +314,17 @@ function leave() {
 }
 
 function renderWaiting() {
-  document.body.classList.remove("home");
   app.innerHTML = `<p>${esc(status)}</p><button class="sec" id="leave">Salir</button>`;
   $("#leave").onclick = leave;
 }
 
 function renderHome() {
-  document.body.classList.add("home");
-  app.innerHTML = `<button class="play" id="play">JUGAR</button>
-    <aside class="rules"><h2>REGLAS</h2><ol>
-      <li>Solo preguntas que se respondan con sí o no.</li>
-      <li>No hay más reglas.</li>
-    </ol></aside>`;
-  $("#play").onclick = renderForm;
-}
-
-function renderForm() {
-  document.body.classList.remove("home");
   const sala = new URLSearchParams(location.search).get("sala") || "";
   app.innerHTML = `<div class="card"><input id="name" maxlength="20" placeholder="Tu nombre" value="${esc(me.name)}">
-    <button id="create">Crear sala</button></div>
+    <button id="create">🎉 Crear sala</button></div>
     <div class="card"><input id="code" maxlength="4" placeholder="Código de sala" value="${esc(sala)}">
-    <button class="sec" id="join">Entrar a una sala</button></div>`;
+    <button class="sec" id="join">Entrar a una sala</button></div>
+    <div class="card"><ol class="steps"><li>Junta a tus amigos en una sala</li><li>Ponle un personaje a quien te toque</li><li>Pregunta hasta adivinar el tuyo</li></ol></div>`;
   const ready = () => {
     me.name = $("#name").value.trim();
     if (!me.name) { alert("Escribe tu nombre"); return false; }
