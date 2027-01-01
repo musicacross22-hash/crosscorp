@@ -26,6 +26,8 @@
   .emote{float:right;font-size:40px;line-height:1}
   .emotes{display:flex;gap:6px;margin-top:8px}
   .emotes button{background:#3a2f66;font-size:24px;padding:8px;margin:0}
+  .podium h2{font-size:18px;margin:18px 0 8px}
+  @media(min-width:1000px){.podium{position:fixed;left:20px;top:90px;width:250px;max-height:80vh;overflow:auto}}
 </style>
 </head>
 <body>
@@ -100,7 +102,7 @@ function viewFor(id) {
     started: game.started,
     target: target ? { name: target.name, done: !!target.char } : null,
     players: game.players.map(p => ({
-      id: p.pub, name: p.name, guessed: p.guessed,
+      id: p.pub, name: p.name, guessed: p.guessed, place: p.place,
       // tu propio personaje nunca se envía hasta que adivinas
       char: playing && (p.id !== id || p.guessed) ? p.char : null,
       hasChar: !!p.char
@@ -135,6 +137,8 @@ function action(id, msg) {
 function reveal(pub) {
   const p = game.players.find(x => x.pub === pub);
   if (!isHost || !p?.char) return;
+  if (p.guessed) return;
+  p.place = Math.max(0, ...game.players.map(x => x.place || 0)) + 1;
   p.guessed = true;
   broadcast();
 }
@@ -146,6 +150,7 @@ function newRound() {
     p.target = order[(i + 1) % order.length].id;   // nadie se toca a sí mismo
     p.char = "";
     p.guessed = false;
+    p.place = 0;
   });
   game.started = true;
   draft = "";
@@ -236,16 +241,23 @@ function render() {
       <button id="sendChar">Enviar</button></div>`;
   }
 
-  view.players.forEach(p => {
+  const card = p => {
     const isMe = p.id === view.you;
     let char = "⏳ esperando personaje";
     if (!view.started) char = "En la sala";
     else if (p.hasChar) char = p.char === null ? "❓❓❓" : p.char;
-    html += `<div class="card"><span class="emote" data-id="${esc(p.id)}">${active[p.id] || ""}</span><small>${esc(p.name)}${isMe ? " (tú)" : ""}${p.guessed ? " ✅ adivinó" : ""}</small>
+    return `<div class="card"><span class="emote" data-id="${esc(p.id)}">${active[p.id] || ""}</span><small>${esc(p.name)}${isMe ? " (tú)" : ""}${p.guessed ? " ✅" : ""}</small>
       <div class="char">${esc(char)}</div>
       ${isHost && p.hasChar && !p.guessed ? `<button class="sec reveal" data-id="${esc(p.id)}">Revelar</button>` : ""}
       ${isMe ? `<div class="emotes">${EMOTES.map(e => `<button data-emote="${e}">${e}</button>`).join("")}</div>` : ""}</div>`;
-  });
+  };
+  view.players.filter(p => !p.guessed).forEach(p => html += card(p));
+  const done = view.players.filter(p => p.guessed).sort((a, b) => a.place - b.place);
+  if (done.length) {
+    html += `<section class="podium"><h2>🏆 Aquí los wekitos que adivinaron</h2>`;
+    done.forEach((p, i) => html += `<b>${["🥇", "🥈", "🥉"][i] || ""} ${i + 1}° lugar</b>` + card(p));
+    html += `</section>`;
+  }
 
   if (isHost) html += `<button id="round">${view.started ? "Nueva ronda" : "Empezar juego"}</button>`;
   else if (!view.started) html += `<p>Esperando que el anfitrión empiece…</p>`;
