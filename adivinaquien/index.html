@@ -40,13 +40,16 @@ const conns = new Map();       // id jugador -> conexión
 function viewFor(id) {
   const mine = game.players.find(p => p.id === id);
   const target = game.players.find(p => p.id === mine?.target);
+  game.players.forEach(p => p.pub ||= Math.random().toString(36).slice(2, 10));
+  const playing = !!mine?.target;   // quien entra a mitad de ronda no ve personajes
   return {
+    you: mine?.pub,
     started: game.started,
     target: target ? { name: target.name, done: !!target.char } : null,
     players: game.players.map(p => ({
-      id: p.id, name: p.name, guessed: p.guessed,
+      id: p.pub, name: p.name, guessed: p.guessed,
       // tu propio personaje nunca se envía hasta que adivinas
-      char: p.id !== id || p.guessed ? p.char : null,
+      char: playing && (p.id !== id || p.guessed) ? p.char : null,
       hasChar: !!p.char
     }))
   };
@@ -67,7 +70,14 @@ function action(id, msg) {
     const text = String(msg.text || "").trim().slice(0, 40);
     if (t && !t.char && text) t.char = text;
   }
-  if (msg.type === "guessed" && p.char) p.guessed = true;
+  broadcast();
+}
+
+// Solo se llama desde la pantalla del anfitrión, nunca por la red
+function reveal(pub) {
+  const p = game.players.find(x => x.pub === pub);
+  if (!isHost || !p?.char) return;
+  p.guessed = true;
   broadcast();
 }
 
@@ -108,6 +118,7 @@ function host(roomCode) {
     let pid = null;
     c.on("data", msg => {
       if (msg.type === "join") {
+        if (String(msg.id) === me.id) return c.close();
         pid = String(msg.id);
         const name = String(msg.name || "").trim().slice(0, 20) || "Sin nombre";
         let p = game.players.find(x => x.id === pid);
@@ -164,13 +175,13 @@ function render() {
   }
 
   view.players.forEach(p => {
-    const isMe = p.id === me.id;
+    const isMe = p.id === view.you;
     let char = "⏳ esperando personaje";
     if (!view.started) char = "En la sala";
     else if (p.hasChar) char = p.char === null ? "❓❓❓" : p.char;
     html += `<div class="card"><small>${esc(p.name)}${isMe ? " (tú)" : ""}${p.guessed ? " ✅ adivinó" : ""}</small>
       <div class="char">${esc(char)}</div>
-      ${isMe && p.hasChar && !p.guessed ? `<button id="guessed">¡Adiviné! (destapar)</button>` : ""}</div>`;
+      ${isHost && p.hasChar && !p.guessed ? `<button class="sec reveal" data-id="${esc(p.id)}">Revelar</button>` : ""}</div>`;
   });
 
   if (isHost) html += `<button id="round">${view.started ? "Nueva ronda" : "Empezar juego"}</button>`;
@@ -188,8 +199,8 @@ function render() {
     if (typing) input.focus();
     $("#sendChar").onclick = () => { if (!draft.trim()) return; const text = draft; draft = ""; send({ type: "char", text }); };
   }
-  const g = $("#guessed");
-  if (g) g.onclick = () => confirm("¿Seguro? Se va a mostrar tu personaje") && send({ type: "guessed" });
+  app.querySelectorAll(".reveal").forEach(b => b.onclick = () =>
+    confirm("¿Revelar este personaje a su dueño?") && reveal(b.dataset.id));
   const r = $("#round");
   if (r) r.onclick = () => (!view.started || confirm("¿Empezar otra ronda?")) && newRound();
   $("#leave").onclick = leave;
