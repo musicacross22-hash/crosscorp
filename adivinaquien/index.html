@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adivina Quién Soy</title>
+<style>
+  body{margin:0;font-family:system-ui,sans-serif;background:#1b1436;color:#fff}
+  main{max-width:440px;margin:auto;padding:20px 16px}
+  h1{text-align:center;margin:8px 0 20px}
+  input,button{box-sizing:border-box;width:100%;padding:14px;margin:6px 0;border:0;border-radius:12px;font-size:16px}
+  button{background:#ffcc33;color:#1b1436;font-weight:700}
+  button.sec{background:#3a2f66;color:#fff}
+  .card{background:#2a2150;border-radius:14px;padding:14px;margin:10px 0}
+  .char{font-size:24px;font-weight:800;margin-top:4px;overflow-wrap:anywhere}
+  .code{font-size:40px;letter-spacing:8px;text-align:center;font-weight:800}
+  small{opacity:.7}
+</style>
+</head>
+<body>
+<main>
+  <h1>🕵️ Adivina Quién Soy</h1>
+  <div id="app"></div>
+</main>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+const PREFIX = "adivinaquien-cc-";
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const load = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+const me = load("aq-me") || { id: Math.random().toString(36).slice(2) + Date.now().toString(36), name: "" };
+let isHost = false, code = "", peer, hostConn, view = null, draft = "", status = "";
+let game = null;               // solo lo tiene el anfitrión
+const conns = new Map();       // id jugador -> conexión
+
+/* ---------- Anfitrión ---------- */
+function viewFor(id) {
+  const mine = game.players.find(p => p.id === id);
+  const target = game.players.find(p => p.id === mine?.target);
+  return {
+    started: game.started,
+    target: target ? { name: target.name, done: !!target.char } : null,
+    players: game.players.map(p => ({
+      id: p.id, name: p.name, guessed: p.guessed,
+      // tu propio personaje nunca se envía hasta que adivinas
+      char: p.id !== id || p.guessed ? p.char : null,
+      hasChar: !!p.char
+    }))
+  };
+}
+
+function broadcast() {
+  save("aq-game-" + code, game);
+  conns.forEach((c, id) => c.open && c.send(viewFor(id)));
+  view = viewFor(me.id);
+  render();
+}
+
+function action(id, msg) {
+  const p = game.players.find(x => x.id === id);
+  if (!p) return;
+  if (msg.type === "char" && game.started) {
+    const t = game.players.find(x => x.id === p.target);
+    const text = String(msg.text || "").trim().slice(0, 40);
+    if (t && !t.char && text) t.char = text;
+  }
+  if (msg.type === "guessed" && p.char) p.guessed = true;
+  broadcast();
+}
+
+function newRound() {
+  if (game.players.length < 2) return alert("Se necesitan al menos 2 jugadores");
+  const order = [...game.players].sort(() => Math.random() - 0.5);
+  order.forEach((p, i) => {
+    p.target = order[(i + 1) % order.length].id;   // nadie se toca a sí mismo
+    p.char = "";
+    p.guessed = false;
+  });
+  game.started = true;
+  draft = "";
+  broadcast();
+}
+
+function host(roomCode) {
+  isHost = true;
+  code = roomCode;
+  game = load("aq-game-" + code) || { started: false, players: [] };
+  let mine = game.players.find(p => p.id === me.id);
+  if (!mine) game.players.push(mine = { id: me.id, char: "", guessed: false });
+  mine.name = me.name;
+  status = "Creando sala…";
+  render();
+
+  peer = new Peer(PREFIX + code);
+  peer.on("open", () => { status = ""; save("aq-session", { code, isHost: true }); broadcast(); });
+  peer.on("error", e => {
+    if (e.type === "unavailable-id") {           // pasa al recargar: reintentar
+      status = "Recuperando la sala…"; render();
+      peer.destroy();
+      setTimeout(() => host(code), 3000);
+    } else { status = "Error de conexión: " + e.type; render(); }
+  });
+  peer.on("disconnected", () => !peer.destroyed && peer.reconnect());
+  peer.on("connection", c => {
+    let pid = null;
+    c.on("data", msg => {
+      if (msg.type === "join") {
+        pid = String(msg.id);
+        const name = String(msg.name || "").trim().slice(0, 20) || "Sin nombre";
+        let p = game.players.find(x => x.id === pid);
+        if (!p) game.players.push(p = { id: pid, char: "", guessed: false });
+        p.name = name;
+        conns.set(pid, c);
+        broadcast();
+      } else if (pid) action(pid, msg);
+    });
+  });
+}
+
+/* ---------- Invitado ---------- */
+function join(roomCode) {
+  isHost = false;
+  code = roomCode;
+  status = "Conectando…";
+  render();
+  if (peer) peer.destroy();
+  const current = peer = new Peer();
+  const retry = () => {
+    if (current !== peer) return;
+    status = "Sin conexión con el anfitrión, reintentando…";
+    render();
+    setTimeout(() => current === peer && join(code), 3000);
+  };
+  current.on("open", () => {
+    hostConn = current.connect(PREFIX + code, { reliable: true });
+    hostConn.on("open", () => {
+      save("aq-session", { code, isHost: false });
+      hostConn.send({ type: "join", id: me.id, name: me.name });
+    });
+    hostConn.on("data", v => { view = v; status = ""; render(); });
+    hostConn.on("close", retry);
+  });
+  current.on("error", retry);
+}
+
+const send = msg => isHost ? action(me.id, msg) : hostConn?.open && hostConn.send(msg);
+
+/* ---------- Pantallas ---------- */
+function render() {
+  const typing = document.activeElement?.id === "char";
+  if (!view) return code ? renderWaiting() : renderHome();
+
+  let html = `<div class="card"><small>Código de sala</small><div class="code">${esc(code)}</div>
+    <button class="sec" id="share">Copiar link</button></div>`;
+  if (status) html += `<p>${esc(status)}</p>`;
+
+  if (view.started && view.target && !view.target.done) {
+    html += `<div class="card">Ponle un personaje a <b>${esc(view.target.name)}</b>
+      <input id="char" maxlength="40" placeholder="Ej: Shrek" value="${esc(draft)}">
+      <button id="sendChar">Enviar</button></div>`;
+  }
+
+  view.players.forEach(p => {
+    const isMe = p.id === me.id;
+    let char = "⏳ esperando personaje";
+    if (!view.started) char = "En la sala";
+    else if (p.hasChar) char = p.char === null ? "❓❓❓" : p.char;
+    html += `<div class="card"><small>${esc(p.name)}${isMe ? " (tú)" : ""}${p.guessed ? " ✅ adivinó" : ""}</small>
+      <div class="char">${esc(char)}</div>
+      ${isMe && p.hasChar && !p.guessed ? `<button id="guessed">¡Adiviné! (destapar)</button>` : ""}</div>`;
+  });
+
+  if (isHost) html += `<button id="round">${view.started ? "Nueva ronda" : "Empezar juego"}</button>`;
+  else if (!view.started) html += `<p>Esperando que el anfitrión empiece…</p>`;
+  html += `<button class="sec" id="leave">Salir</button>`;
+  app.innerHTML = html;
+
+  $("#share").onclick = () => {
+    const url = location.origin + location.pathname + "?sala=" + code;
+    navigator.clipboard?.writeText(url).then(() => $("#share").textContent = "¡Copiado!", () => prompt("Copia el link", url));
+  };
+  const input = $("#char");
+  if (input) {
+    input.oninput = () => draft = input.value;
+    if (typing) input.focus();
+    $("#sendChar").onclick = () => { if (!draft.trim()) return; const text = draft; draft = ""; send({ type: "char", text }); };
+  }
+  const g = $("#guessed");
+  if (g) g.onclick = () => confirm("¿Seguro? Se va a mostrar tu personaje") && send({ type: "guessed" });
+  const r = $("#round");
+  if (r) r.onclick = () => (!view.started || confirm("¿Empezar otra ronda?")) && newRound();
+  $("#leave").onclick = leave;
+}
+
+function leave() {
+  save("aq-session", null);
+  location.href = location.pathname;
+}
+
+function renderWaiting() {
+  app.innerHTML = `<p>${esc(status)}</p><button class="sec" id="leave">Salir</button>`;
+  $("#leave").onclick = leave;
+}
+
+function renderHome() {
+  const sala = new URLSearchParams(location.search).get("sala") || "";
+  app.innerHTML = `<input id="name" maxlength="20" placeholder="Tu nombre" value="${esc(me.name)}">
+    <button id="create">Crear sala</button>
+    <input id="code" maxlength="4" placeholder="Código de sala" value="${esc(sala)}">
+    <button class="sec" id="join">Entrar</button>`;
+  const ready = () => {
+    me.name = $("#name").value.trim();
+    if (!me.name) { alert("Escribe tu nombre"); return false; }
+    save("aq-me", me);
+    return true;
+  };
+  $("#create").onclick = () => ready() && host(Math.random().toString(36).slice(2, 6).toUpperCase());
+  $("#join").onclick = () => {
+    const c = $("#code").value.trim().toUpperCase();
+    if (c.length === 4 && ready()) join(c);
+  };
+}
+
+save("aq-me", me);
+const session = load("aq-session");
+const wanted = new URLSearchParams(location.search).get("sala")?.toUpperCase();
+if (session && me.name && (!wanted || wanted === session.code)) (session.isHost ? host : join)(session.code);
+else render();
+</script>
+</body>
+</html>
