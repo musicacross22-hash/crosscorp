@@ -7,10 +7,12 @@ const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } cat
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\(.*?\)/g, "").replace(/[^a-z0-9]/g, "").replace(/s$/, "");
 
-const cfg = Object.assign({ title: "", names: ["", "", ""], impostors: 1, cats: ["Animales", "Comida"], level: 1, clueTime: 0, debateTime: 180, lastChance: true, volume: 0.5 }, load("imp-cfg"));
+const cfg = Object.assign({ random: true, title: "", names: ["", "", ""], impostors: 1, cats: ["Animales", "Objetos", "Personajes", "Personas famosas"], lastChance: true, volume: 0.5 }, load("imp-cfg"));
 const custom = load("imp-custom") || {};       // categoría -> palabras propias
 const used = new Set();                        // palabras ya usadas en esta sesión
-let game = null, tick = null;
+cfg.cats = cfg.cats.filter(c => BANCO[c] || custom[c]);
+if (!cfg.cats.length) cfg.cats = Object.keys(BANCO);
+let game = null;
 
 /* ---------- Sonido (igual para todos los roles, para no delatar a nadie) ---------- */
 let audio;
@@ -27,7 +29,6 @@ function beep(freq = 520, dur = 0.12) {
 
 /* ---------- Utilidades de pantalla ---------- */
 function screen(html) {
-  clearInterval(tick);
   app.innerHTML = `<div class="screen">${html}</div>`;   // reemplaza todo: no queda nada de la anterior
   // evita que un doble toque atraviese dos pantallas
   const btns = [...$$("#app button")].filter(b => !b.disabled);
@@ -36,23 +37,11 @@ function screen(html) {
   window.scrollTo?.(0, 0);
 }
 const on = (sel, fn) => $$(sel).forEach(el => el.onclick = () => { beep(); fn(el); });
-const clock = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
-function timer(seconds) {
-  const el = $("#timer");
-  if (!el) return;
-  const end = Date.now() + seconds * 1000;
-  tick = setInterval(() => {
-    const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
-    el.textContent = left ? clock(left) : "⏰ ¡Tiempo!";
-    if (!left) { clearInterval(tick); beep(880, 0.6); }
-  }, 250);
-}
-
 /* ---------- Palabras ---------- */
 const categories = () => [...new Set([...Object.keys(BANCO), ...Object.keys(custom)])];
-const wordsOf = (cat, level) => [...(BANCO[cat]?.[level].split(",") || []), ...(custom[cat] || [])];
+const wordsOf = cat => [...(BANCO[cat]?.split(",") || []), ...(custom[cat] || [])];
 function pickWord() {
-  const all = cfg.cats.flatMap(cat => wordsOf(cat, cfg.level).map(word => ({ cat, word })));
+  const all = (cfg.random ? categories() : cfg.cats).flatMap(cat => wordsOf(cat).map(word => ({ cat, word })));
   let free = all.filter(w => !used.has(norm(w.word)));
   if (!free.length) { all.forEach(w => used.delete(norm(w.word))); free = all; }
   const w = free[Math.floor(Math.random() * free.length)];
@@ -78,10 +67,7 @@ function setup(error = "") {
       <input id="title" maxlength="30" placeholder="Nombre de la partida (opcional)" value="${esc(cfg.title)}">
       <label>Impostores</label>${seg("impostors", [1, 2, 3].filter(n => n <= maxImpostors()).map(n => [n, n]))}
       <label>Categorías</label>
-      <div class="chips">${categories().map(c => `<button data-cat="${esc(c)}" class="${cfg.cats.includes(c) ? "on" : ""}">${esc(c)}</button>`).join("")}</div>
-      <label>Dificultad</label>${seg("level", [[0, "Fácil"], [1, "Normal"], [2, "Difícil"]])}
-      <label>Tiempo de pistas</label>${seg("clueTime", [[0, "Sin límite"], [60, "1 min"], [120, "2 min"]])}
-      <label>Tiempo de debate</label>${seg("debateTime", [[0, "Sin límite"], [60, "1 min"], [180, "3 min"], [300, "5 min"]])}
+      <div class="chips"><button id="random" class="${cfg.random ? "on" : ""}">🎲 Aleatorio (todas)</button>${categories().map(c => `<button data-cat="${esc(c)}" class="${!cfg.random && cfg.cats.includes(c) ? "on" : ""}">${esc(c)}</button>`).join("")}</div>
       <label>Última oportunidad del impostor</label>${seg("lastChance", [[true, "Sí"], [false, "No"]])}
       <label>🔊 Volumen (0 = sin sonido)</label><input id="vol" type="range" min="0" max="1" step="0.1" value="${cfg.volume}">
     </div>
@@ -104,9 +90,11 @@ function setup(error = "") {
   on("[data-set]", b => { cfg[b.dataset.set] = JSON.parse(b.dataset.v); redraw(); });
   on("[data-cat]", b => {
     const c = b.dataset.cat;
-    cfg.cats = cfg.cats.includes(c) ? cfg.cats.filter(x => x !== c) : [...cfg.cats, c];
+    if (cfg.random) { cfg.random = false; cfg.cats = [c]; }   // salir de aleatorio: queda solo la elegida
+    else cfg.cats = cfg.cats.includes(c) ? cfg.cats.filter(x => x !== c) : [...cfg.cats, c];
     redraw();
   });
+  on("#random", () => { cfg.random = true; redraw(); });
   on("#add", () => {
     const typed = $("#newcat").value.trim();
     const cat = categories().find(c => norm(c) === norm(typed)) || typed;
@@ -128,7 +116,7 @@ function setup(error = "") {
     cfg.cats = cfg.cats.filter(c => categories().includes(c));
     const problem = names.some(n => !n) ? "Falta el nombre de algún jugador"
       : new Set(names.map(n => n.toLowerCase())).size !== names.length ? "Hay nombres repetidos"
-      : !cfg.cats.length ? "Elige al menos una categoría" : "";
+      : !cfg.random && !cfg.cats.length ? "Elige al menos una categoría" : "";
     if (problem) return setup(problem);
     cfg.names = names;
     save("imp-cfg", cfg);
@@ -162,21 +150,15 @@ function clues() {
   const order = alive();
   const first = order[Math.floor(Math.random() * order.length)];
   screen(`${head("Pistas")}
-    ${cfg.clueTime ? `<div class="timer" id="timer">${clock(cfg.clueTime)}</div>` : ""}
     <div class="card"><p>Cada uno dice <b>una palabra o pista</b> sobre la palabra secreta. Ni tan obvia, para que el impostor no la cache.</p>
     <p>Empieza: <b>${esc(first.name)}</b></p><div class="chips">${order.map(p => `<button disabled>${esc(p.name)}</button>`).join("")}</div></div>
     <button id="next">💬 Ir al debate</button>`);
-  timer(cfg.clueTime);
-  if (!cfg.clueTime) clearInterval(tick);
   on("#next", debate);
 }
 function debate() {
   screen(`${head("Debate")}
-    ${cfg.debateTime ? `<div class="timer" id="timer">${clock(cfg.debateTime)}</div>` : ""}
     <div class="card center"><div class="big">🤔 ¿Quién es?</div><p>Conversen y decidan quién creen que es el impostor.</p></div>
     <button id="vote">🗳️ Comenzar votación</button><button class="sec" id="again">Otra ronda de pistas</button>`);
-  timer(cfg.debateTime);
-  if (!cfg.debateTime) clearInterval(tick);
   on("#vote", () => vote(alive(), false));
   on("#again", () => { game.round++; clues(); });
 }
