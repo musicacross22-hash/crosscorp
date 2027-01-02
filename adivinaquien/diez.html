@@ -116,6 +116,8 @@
       <li>En tu turno toca Comenzar: te sale una carta del 1 al 10 que todos ven menos tú.</li>
       <li>Los demás te dan pistas: “por vos, claro, es un 10 pero… odia Pokémon”.</li>
       <li>Di tu número y tócalo. Si aciertas, aparece el botón Revelar número.</li>
+      <li>🍺 Cada vez que fallas, bebes 1 sorbo.</li>
+      <li>🎁 Si aciertas a la primera, regalas 2 sorbos. Desde la segunda, no ganas nada.</li>
     </ol></details>
   <div id="app"></div>
 </main>
@@ -258,6 +260,9 @@ function render() {
     else if (mine) html += `<p style="text-align:center">Escucha las pistas y toca tu número</p><div class="nums">${[1,2,3,4,5,6,7,8,9,10].map(n =>
       `<button data-n="${n}" ${view.wrong.includes(n) ? "disabled" : ""}>${n}</button>`).join("")}</div>`;
     else html += `<div class="acc">Dile: “Es un 10, pero…” ${view.card.r === 10 ? "y algo que no le quite nada" : "y algo que lo deje en " + view.card.r}</div>`;
+    const who = mine ? "" : esc(view.turn.name) + ": ";
+    if (view.solved && !view.wrong.length) html += `<div class="call">🎁 ${who}${mine ? "Regala" : "regala"} 2 sorbos</div>`;
+    else if (!view.solved && view.wrong.length) html += `<div class="call">🍺 ${who}${mine ? "Debes" : "debe"} beber 1 sorbo por fallar</div>`;
     if (view.wrong.length) html += `<p style="text-align:center">❌ Ya dijo: ${view.wrong.join(", ")}</p>`;
   }
   if (view.revealed && (mine || isHost)) html += `<button data-do="next">➡️ Siguiente turno</button>`;
