@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El Impostor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--yellow:#ffd43b;--pink:#ff5fa2;--ink:#1d1140;--glass:rgba(255,255,255,.08);--line:rgba(255,255,255,.14)}
+  html{background:#170d36}
+  body{margin:0;min-height:100vh;font-family:Nunito,system-ui,sans-serif;color:#fff}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 10% 0,#7b2ff7aa,transparent 45%),radial-gradient(circle at 100% 30%,#ff5fa266,transparent 45%),radial-gradient(circle at 30% 100%,#1fb6ff55,transparent 50%)}
+  main{max-width:440px;margin:auto;padding:20px 16px}
+  header{text-align:center;margin-bottom:18px}
+  .logo{font-size:52px;display:inline-block;animation:wiggle 3s ease-in-out infinite}
+  h1{font-family:Fredoka,system-ui,sans-serif;font-size:38px;line-height:1.05;margin:4px 0;color:var(--yellow);text-shadow:0 4px 0 #b4471f,0 8px 24px #0008}
+  header p{margin:10px 0 0;opacity:.8;font-weight:700}
+  input,button{box-sizing:border-box;width:100%;padding:14px;margin:6px 0;border-radius:16px;font:700 16px Nunito,system-ui,sans-serif}
+  input{border:2px solid var(--line);background:#0d0724aa;color:#fff;text-align:center}
+  input:focus{outline:none;border-color:var(--yellow)}
+  button{border:0;cursor:pointer;background:linear-gradient(180deg,#ffe16b,#ffbe1f);color:var(--ink);font-weight:900;box-shadow:0 5px 0 #b97a00;transition:transform .08s,box-shadow .08s}
+  button:active{transform:translateY(4px);box-shadow:0 1px 0 #b97a00}
+  button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  button.sec{background:#43317e;color:#fff;box-shadow:0 5px 0 #271a52}
+  .card{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:16px;margin:14px 0;backdrop-filter:blur(8px);box-shadow:0 10px 30px #0005}
+  .steps{padding-left:0;list-style:none;counter-reset:s;margin:0}
+  .steps li{counter-increment:s;display:flex;gap:10px;align-items:center;margin:8px 0;font-weight:700}
+  .steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--pink);font-weight:900}
+  .room{text-align:center;border:2px dashed var(--yellow)}
+  .code{font:700 46px Fredoka,monospace;letter-spacing:10px;color:var(--yellow)}
+  .top{display:flex;align-items:center;gap:10px;font-weight:900}
+  .av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 20px Fredoka,sans-serif;background:hsl(var(--h),75%,55%);border:3px solid #fff8}
+  .who{flex:1;overflow-wrap:anywhere}
+  .card.me{border:2px solid var(--yellow)}
+  .card.won{background:linear-gradient(135deg,#ffd43b33,#ff5fa222)}
+  .char{font:700 30px Fredoka,system-ui,sans-serif;text-align:center;margin:12px 0 4px;padding:12px;border-radius:16px;background:#0d072488;overflow-wrap:anywhere}
+  small{opacity:.75}
+  .emote{font-size:40px;line-height:40px;animation:pop .3s}
+  .emotes{display:flex;gap:8px;margin-top:10px}
+  .emotes button{background:#43317e;box-shadow:0 4px 0 #271a52;font-size:26px;padding:8px;margin:0}
+  .podium h2{font:700 20px Fredoka,sans-serif;text-align:center;margin:18px 0 10px;color:var(--yellow)}
+  .place{font-weight:900;font-size:18px}
+  #notes{max-width:440px;margin:auto;padding:0 16px 30px;box-sizing:border-box}
+  #notes textarea{box-sizing:border-box;width:100%;min-height:200px;padding:14px;border:0;border-radius:6px 6px 22px 22px;border-top:12px solid #ffbe1f;color:#33260a;font:700 16px/28px Nunito,system-ui,sans-serif;resize:vertical;background:repeating-linear-gradient(#fff6b8 0 27px,#e8d77a 27px 28px);background-attachment:local}
+  main,#notes{position:relative;z-index:1}
+  .float{position:fixed;bottom:-60px;font-size:36px;opacity:.35;pointer-events:none;animation:up linear infinite}
+  @keyframes up{to{transform:translateY(-115vh) rotate(360deg)}}
+  @keyframes wiggle{50%{transform:rotate(12deg) scale(1.08)}}
+  @keyframes pop{from{transform:scale(0)}}
+  @media(min-width:1000px){
+    #notes{position:fixed;right:20px;top:90px;width:250px;padding:0}#notes textarea{min-height:55vh}
+    .podium{position:fixed;left:20px;top:90px;width:250px;max-height:80vh;overflow:auto}
+  }
+  @media(prefers-reduced-motion:reduce){.float{display:none}.logo,.emote{animation:none}}
+  button.play{font:700 34px Fredoka,system-ui,sans-serif;letter-spacing:5px;padding:26px;border-radius:24px;box-shadow:0 7px 0 #b97a00,0 0 45px #ffd43b88;animation:glow 2s ease-in-out infinite}
+  .rules{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:18px;margin:22px 0;backdrop-filter:blur(8px);box-shadow:0 10px 30px #0005}
+  .rules h2{font:700 22px Fredoka,sans-serif;color:var(--yellow);margin:0 0 10px;text-align:center}
+  body.home #notes{display:none}
+  @keyframes glow{50%{filter:brightness(1.1);box-shadow:0 7px 0 #b97a00,0 0 70px #ff5fa2aa}}
+  @media(min-width:1000px){
+    body.home .rules{position:fixed;left:40px;top:40%;width:260px;margin:0}
+    body.home main{padding-top:18vh}
+  }
+  @media(prefers-reduced-motion:reduce){button.play{animation:none}}
+  .mode{background:#43317e;color:#fff;box-shadow:0 5px 0 #271a52;text-align:left;border:3px solid transparent}
+  .mode small{display:block;font-weight:700;margin-top:4px}
+  .mode.on{border-color:var(--yellow)}
+  .chat{border:2px solid var(--pink)}
+  .msgs{max-height:220px;overflow:auto;margin:10px 0}
+  .msg{background:#0d072488;border-radius:14px;padding:8px 12px;margin:6px 0;overflow-wrap:anywhere}
+  .msg.q{background:var(--yellow);color:var(--ink);font-weight:900}
+  .row{display:flex;gap:8px}
+  .row button{margin:6px 0}
+</style>
+<style>.back{display:inline-block;color:#fff;font-weight:900;text-decoration:none;opacity:.8;padding:6px 0}</style>
+<style>
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+  .chips button,.seg button{width:auto;margin:0;padding:10px 12px;font-size:14px;background:#43317e;color:#fff;box-shadow:0 4px 0 #271a52;border:2px solid transparent}
+  .chips button.on,.seg button.on{border-color:var(--yellow);background:#6a4cc4}
+  .seg{display:flex;gap:6px;margin:8px 0}.seg button{flex:1}
+  h2{font:700 22px Fredoka,sans-serif;color:var(--yellow);margin:0 0 8px;text-align:center}
+  label{display:block;font-weight:900;margin-top:12px}
+  select,textarea{box-sizing:border-box;width:100%;padding:12px;margin:6px 0;border-radius:14px;border:2px solid var(--line);background:#0d0724;color:#fff;font:700 16px Nunito,sans-serif}
+  input[type=range]{padding:0}
+  .screen{animation:entrar .35s ease-out}
+  .center{text-align:center}
+  .big{font:700 36px Fredoka,sans-serif;text-align:center;margin:14px 0;overflow-wrap:anywhere}
+  .role{min-height:230px;display:flex;flex-direction:column;justify-content:center;text-align:center;animation:girar .5s}
+  .role .emoji{font-size:74px}
+  .role.imp{background:radial-gradient(circle,#c2123f,#3b0418);border:2px solid #ff4d6d}
+  .role.ok{background:radial-gradient(circle,#5b3bd1,#1d1140);border:2px solid var(--yellow)}
+  .timer{font:700 56px Fredoka,monospace;text-align:center;color:var(--yellow)}
+  button.vote{background:#43317e;color:#fff;box-shadow:0 4px 0 #271a52;border:3px solid transparent}
+  button.vote.on{border-color:var(--yellow);background:#c2123f}
+  button:disabled{opacity:.45;cursor:default}
+  .bar{height:12px;border-radius:8px;background:linear-gradient(90deg,#ffd43b,#ff5fa2);margin:4px 0 12px;min-width:4px}
+  @keyframes entrar{from{opacity:0;transform:translateY(18px)}}
+  @keyframes girar{from{transform:rotateY(90deg)}}
+  @media(prefers-reduced-motion:reduce){.screen,.role{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./" id="back">← Juegos</a>
+  <header><span class="logo">🕶️</span><h1>El Impostor</h1><p>Un solo celular. Alguien no sabe la palabra.</p></header>
+  <details class="card" id="help" hidden><summary><b>📜 Reglas (toca para leer)</b></summary><div id="rules"></div></details>
+  <div id="app"></div>
+</main>
+<script src="impostor-palabras.js"></script>
+<script src="impostor.js"></script>
+<script data-goatcounter-settings='{"path":"/adivinaquien/impostor"}' data-goatcounter="https://adivinaquien.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
