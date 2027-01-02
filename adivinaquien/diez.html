@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Es un 10 pero…</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--yellow:#ffd43b;--pink:#ff5fa2;--ink:#1d1140;--glass:rgba(255,255,255,.08);--line:rgba(255,255,255,.14)}
+  html{background:#170d36}
+  body{margin:0;min-height:100vh;font-family:Nunito,system-ui,sans-serif;color:#fff}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 10% 0,#7b2ff7aa,transparent 45%),radial-gradient(circle at 100% 30%,#ff5fa266,transparent 45%),radial-gradient(circle at 30% 100%,#1fb6ff55,transparent 50%)}
+  main{max-width:440px;margin:auto;padding:20px 16px}
+  header{text-align:center;margin-bottom:18px}
+  .logo{font-size:52px;display:inline-block;animation:wiggle 3s ease-in-out infinite}
+  h1{font-family:Fredoka,system-ui,sans-serif;font-size:38px;line-height:1.05;margin:4px 0;color:var(--yellow);text-shadow:0 4px 0 #b4471f,0 8px 24px #0008}
+  header p{margin:10px 0 0;opacity:.8;font-weight:700}
+  input,button{box-sizing:border-box;width:100%;padding:14px;margin:6px 0;border-radius:16px;font:700 16px Nunito,system-ui,sans-serif}
+  input{border:2px solid var(--line);background:#0d0724aa;color:#fff;text-align:center}
+  input:focus{outline:none;border-color:var(--yellow)}
+  button{border:0;cursor:pointer;background:linear-gradient(180deg,#ffe16b,#ffbe1f);color:var(--ink);font-weight:900;box-shadow:0 5px 0 #b97a00;transition:transform .08s,box-shadow .08s}
+  button:active{transform:translateY(4px);box-shadow:0 1px 0 #b97a00}
+  button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  button.sec{background:#43317e;color:#fff;box-shadow:0 5px 0 #271a52}
+  .card{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:16px;margin:14px 0;backdrop-filter:blur(8px);box-shadow:0 10px 30px #0005}
+  .steps{padding-left:0;list-style:none;counter-reset:s;margin:0}
+  .steps li{counter-increment:s;display:flex;gap:10px;align-items:center;margin:8px 0;font-weight:700}
+  .steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--pink);font-weight:900}
+  .room{text-align:center;border:2px dashed var(--yellow)}
+  .code{font:700 46px Fredoka,monospace;letter-spacing:10px;color:var(--yellow)}
+  .top{display:flex;align-items:center;gap:10px;font-weight:900}
+  .av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 20px Fredoka,sans-serif;background:hsl(var(--h),75%,55%);border:3px solid #fff8}
+  .who{flex:1;overflow-wrap:anywhere}
+  .card.me{border:2px solid var(--yellow)}
+  .card.won{background:linear-gradient(135deg,#ffd43b33,#ff5fa222)}
+  .char{font:700 30px Fredoka,system-ui,sans-serif;text-align:center;margin:12px 0 4px;padding:12px;border-radius:16px;background:#0d072488;overflow-wrap:anywhere}
+  small{opacity:.75}
+  .emote{font-size:40px;line-height:40px;animation:pop .3s}
+  .emotes{display:flex;gap:8px;margin-top:10px}
+  .emotes button{background:#43317e;box-shadow:0 4px 0 #271a52;font-size:26px;padding:8px;margin:0}
+  .podium h2{font:700 20px Fredoka,sans-serif;text-align:center;margin:18px 0 10px;color:var(--yellow)}
+  .place{font-weight:900;font-size:18px}
+  #notes{max-width:440px;margin:auto;padding:0 16px 30px;box-sizing:border-box}
+  #notes textarea{box-sizing:border-box;width:100%;min-height:200px;padding:14px;border:0;border-radius:6px 6px 22px 22px;border-top:12px solid #ffbe1f;color:#33260a;font:700 16px/28px Nunito,system-ui,sans-serif;resize:vertical;background:repeating-linear-gradient(#fff6b8 0 27px,#e8d77a 27px 28px);background-attachment:local}
+  main,#notes{position:relative;z-index:1}
+  .float{position:fixed;bottom:-60px;font-size:36px;opacity:.35;pointer-events:none;animation:up linear infinite}
+  @keyframes up{to{transform:translateY(-115vh) rotate(360deg)}}
+  @keyframes wiggle{50%{transform:rotate(12deg) scale(1.08)}}
+  @keyframes pop{from{transform:scale(0)}}
+  @media(min-width:1000px){
+    #notes{position:fixed;right:20px;top:90px;width:250px;padding:0}#notes textarea{min-height:55vh}
+    .podium{position:fixed;left:20px;top:90px;width:250px;max-height:80vh;overflow:auto}
+  }
+  @media(prefers-reduced-motion:reduce){.float{display:none}.logo,.emote{animation:none}}
+  button.play{font:700 34px Fredoka,system-ui,sans-serif;letter-spacing:5px;padding:26px;border-radius:24px;box-shadow:0 7px 0 #b97a00,0 0 45px #ffd43b88;animation:glow 2s ease-in-out infinite}
+  .rules{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:18px;margin:22px 0;backdrop-filter:blur(8px);box-shadow:0 10px 30px #0005}
+  .rules h2{font:700 22px Fredoka,sans-serif;color:var(--yellow);margin:0 0 10px;text-align:center}
+  body.home #notes{display:none}
+  @keyframes glow{50%{filter:brightness(1.1);box-shadow:0 7px 0 #b97a00,0 0 70px #ff5fa2aa}}
+  @media(min-width:1000px){
+    body.home .rules{position:fixed;left:40px;top:40%;width:260px;margin:0}
+    body.home main{padding-top:18vh}
+  }
+  @media(prefers-reduced-motion:reduce){button.play{animation:none}}
+  .mode{background:#43317e;color:#fff;box-shadow:0 5px 0 #271a52;text-align:left;border:3px solid transparent}
+  .mode small{display:block;font-weight:700;margin-top:4px}
+  .mode.on{border-color:var(--yellow)}
+  .chat{border:2px solid var(--pink)}
+  .msgs{max-height:220px;overflow:auto;margin:10px 0}
+  .msg{background:#0d072488;border-radius:14px;padding:8px 12px;margin:6px 0;overflow-wrap:anywhere}
+  .msg.q{background:var(--yellow);color:var(--ink);font-weight:900}
+  .row{display:flex;gap:8px}
+  .row button{margin:6px 0}
+</style>
+<style>.back{display:inline-block;color:#fff;font-weight:900;text-decoration:none;opacity:.8;padding:6px 0}</style>
+<style>
+  main{max-width:640px}
+  .pyr{overflow-x:auto;text-align:center;padding:4px 0}
+  .fila{display:flex;justify-content:center;gap:4px;margin:5px 0}
+  .c{position:relative;flex:none;aspect-ratio:5/7;container-type:inline-size;border-radius:7px;background:linear-gradient(160deg,#fff 60%,#e9e4f7);color:#1d1140;box-shadow:0 4px 8px #0007,inset 0 0 0 1px #0002;font-family:Fredoka,system-ui,sans-serif}
+  .pyr .c{width:min(56px,calc((100% - (var(--n) - 1) * 4px) / var(--n)))}
+  .c i{position:absolute;top:5cqw;left:8cqw;font-style:normal;font-weight:700;font-size:30cqw;line-height:1;text-align:center}
+  .c i small{display:block;opacity:1;color:inherit;font-size:22cqw}
+  .c b{position:absolute;inset:18cqw 0 0 12cqw;display:grid;place-items:center;font-size:66cqw;line-height:1;font-weight:400}
+  .c.red{color:#d6203f}
+  .c.back-card{background:repeating-linear-gradient(45deg,#ffffff1f 0 3px,transparent 3px 7px),repeating-linear-gradient(-45deg,#ffffff1f 0 3px,transparent 3px 7px),linear-gradient(160deg,#8b3dff,#ff5fa2);box-shadow:0 4px 8px #0007,inset 0 0 0 2px #ffd43b,inset 0 0 0 4px #4b1d8f}
+  .c.back-card::after{content:"★";position:absolute;inset:0;display:grid;place-items:center;color:#ffd43b;font-size:48cqw;text-shadow:0 1px 3px #0008}
+  .c.now{outline:3px solid var(--yellow);animation:voltear .45s}
+  .hand{display:flex;gap:10px;justify-content:center;margin-top:12px}
+  .hand .c{width:68px}
+  .hand .c:nth-child(1){transform:rotate(-6deg) translateY(4px)}
+  .hand .c:nth-child(3){transform:rotate(6deg) translateY(4px)}
+  .hand .c.hit{outline:4px solid var(--yellow);box-shadow:0 0 26px var(--yellow);animation:latir .8s ease-in-out infinite}
+  .levels{display:flex;gap:8px}
+  .levels .mode{text-align:center;font-size:15px;padding:10px 4px;margin:6px 0}
+  @keyframes voltear{from{transform:rotateY(90deg) scale(1.2)}}
+  .call{text-align:center;font:700 26px Fredoka,sans-serif;color:var(--yellow)}
+  .acc{text-align:center;font-weight:900;font-size:20px;margin:6px 0}
+  @keyframes latir{50%{transform:scale(1.12)}}
+</style>
+<style>
+  .bigcard{display:flex;justify-content:center;margin:12px 0}.bigcard .c{width:150px}
+  .nums{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .nums button{padding:12px 0;margin:0;font:700 22px Fredoka,sans-serif}
+  .nums button:disabled{opacity:.3}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./">← Juegos</a>
+  <header><span class="logo">🔟</span><h1>Es un 10 pero…</h1><p>Alcohólicos Aquí</p></header>
+  <details class="card" id="help"><summary><b>📜 ¿Cómo se juega?</b></summary>
+    <ol class="steps">
+      <li>Cada uno entra a la sala desde su celular.</li>
+      <li>En tu turno toca Comenzar: te sale una carta del 1 al 10 que todos ven menos tú.</li>
+      <li>Los demás te dan pistas: “por vos, claro, es un 10 pero… odia Pokémon”.</li>
+      <li>Di tu número y tócalo. Si aciertas, aparece el botón Revelar número.</li>
+    </ol></details>
+  <div id="app"></div>
+</main>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+const PREFIX = "diez-cc-";
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const load = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+const me = load("aq-me") || { id: Math.random().toString(36).slice(2) + Date.now().toString(36), name: "" };
+let isHost = false, code = "", peer, hostConn, view = null, status = "";
+let game = null;               // solo lo tiene el anfitrión
+const conns = new Map();
+
+/* ---------- Anfitrión ---------- */
+const current = () => game.players[game.turn];
+function viewFor(id) {
+  const me_ = game.players.find(p => p.id === id), cur = current(), card = game.card;
+  const mine = cur.id === id;
+  return {
+    you: me_?.pub,
+    turn: { id: cur.pub, name: cur.name },
+    players: game.players.map(p => ({ id: p.pub, name: p.name, hits: p.hits })),
+    started: !!card,
+    // quien tiene el turno no recibe su carta hasta que la revela
+    card: card && (!mine || game.revealed) ? card : null,
+    solved: game.solved, revealed: game.revealed, wrong: game.wrong
+  };
+}
+function broadcast() {
+  save("es10-game-" + code, game);
+  conns.forEach((c, id) => c.open && c.send(viewFor(id)));
+  view = viewFor(me.id);
+  render();
+}
+function clearTurn() { game.card = null; game.solved = game.revealed = false; game.wrong = []; }
+function nextTurn() { game.turn = (game.turn + 1) % game.players.length; clearTurn(); }
+function action(id, msg) {
+  const mine = current().id === id;
+  if (msg.type === "begin" && mine && !game.card) {
+    if (game.players.length < 2) return;
+    game.card = { r: 1 + Math.floor(Math.random() * 10), s: "♠♥♦♣"[Math.floor(Math.random() * 4)] };
+  } else if (msg.type === "guess" && mine && game.card && !game.solved) {
+    const n = Number(msg.n);
+    if (!Number.isInteger(n) || n < 1 || n > 10 || game.wrong.includes(n)) return;
+    if (n === game.card.r) game.solved = true; else game.wrong.push(n);
+  } else if (msg.type === "reveal" && mine && game.solved && !game.revealed) {
+    game.revealed = true;
+    current().hits++;
+  } else if (msg.type === "next" && (mine && game.revealed || id === me.id)) nextTurn();
+  else return;
+  broadcast();
+}
+function addPlayer(id, name) {
+  let p = game.players.find(x => x.id === id);
+  if (!p) game.players.push(p = { id, pub: Math.random().toString(36).slice(2, 10), hits: 0 });
+  p.name = name;
+}
+function host(roomCode) {
+  isHost = true;
+  code = roomCode;
+  game = load("es10-game-" + code) || { players: [], turn: 0, card: null, solved: false, revealed: false, wrong: [] };
+  addPlayer(me.id, me.name);
+  status = "Creando sala…";
+  render();
+  peer = new Peer(PREFIX + code);
+  peer.on("open", () => { status = ""; save("es10-session", { code, isHost: true }); broadcast(); });
+  peer.on("error", e => {
+    if (e.type === "unavailable-id") {
+      status = "Recuperando la sala…"; render();
+      peer.destroy();
+      setTimeout(() => host(code), 3000);
+    } else { status = "Error de conexión: " + e.type; render(); }
+  });
+  peer.on("disconnected", () => !peer.destroyed && peer.reconnect());
+  peer.on("connection", c => {
+    let pid = null;
+    c.on("data", msg => {
+      if (msg.type === "join") {
+        if (String(msg.id) === me.id) return;
+        pid = String(msg.id);
+        addPlayer(pid, String(msg.name || "").trim().slice(0, 20) || "Sin nombre");
+        conns.set(pid, c);
+        broadcast();
+      } else if (pid) action(pid, msg);
+    });
+  });
+}
+
+/* ---------- Invitado ---------- */
+function join(roomCode) {
+  isHost = false;
+  code = roomCode;
+  status = "Conectando…";
+  render();
+  if (peer) peer.destroy();
+  const current = peer = new Peer();
+  const retry = () => {
+    if (current !== peer) return;
+    status = "Sin conexión con el anfitrión, reintentando…";
+    render();
+    setTimeout(() => current === peer && join(code), 3000);
+  };
+  current.on("open", () => {
+    const c = hostConn = current.connect(PREFIX + code, { reliable: true });
+    c.on("open", () => { save("es10-session", { code, isHost: false }); c.send({ type: "join", id: me.id, name: me.name }); });
+    c.on("data", v => { view = v; status = ""; render(); });
+    c.on("close", retry);
+  });
+  current.on("error", retry);
+}
+
+const send = msg => isHost ? action(me.id, msg) : hostConn?.open && hostConn.send(msg);
+
+/* ---------- Pantallas ---------- */
+const face = (c, cls = "") => c
+  ? `<div class="c ${"♥♦".includes(c.s) ? "red" : ""} ${cls}" aria-label="${c.r}${c.s}"><i>${c.r}<small>${c.s}</small></i><b>${c.s}</b></div>`
+  : `<div class="c back-card ${cls}"></div>`;
+
+function render() {
+  if (!view) return code ? renderWaiting() : renderForm();
+  const mine = view.turn.id === view.you;
+  let html = `<div class="card room"><small>Código de sala</small><div class="code">${esc(code)}</div>
+    <button class="sec" id="share">Copiar link</button></div>`;
+  if (status) html += `<p>${esc(status)}</p>`;
+  html += `<div class="card me"><div class="call">${mine ? "¡Es tu turno!" : "Turno de " + esc(view.turn.name)}</div>`;
+  if (!view.started) {
+    html += mine
+      ? (view.players.length < 2 ? `<p style="text-align:center">Esperando a que entre alguien más…</p>` : `<button data-do="begin">▶️ COMENZAR</button>`)
+      : `<p style="text-align:center">Esperando que toque Comenzar…</p>`;
+  } else {
+    html += `<div class="bigcard">${face(view.card, view.card ? "now" : "")}</div>`;
+    if (view.revealed) html += `<div class="acc">🎉 ${esc(view.turn.name)} era un ${view.card.r}</div>`;
+    else if (view.solved) html += mine
+      ? `<div class="acc">✅ ¡Le achuntaste!</div><button data-do="reveal">👀 Revelar número</button>`
+      : `<div class="acc">✅ ${esc(view.turn.name)} acertó</div>`;
+    else if (mine) html += `<p style="text-align:center">Escucha las pistas y toca tu número</p><div class="nums">${[1,2,3,4,5,6,7,8,9,10].map(n =>
+      `<button data-n="${n}" ${view.wrong.includes(n) ? "disabled" : ""}>${n}</button>`).join("")}</div>`;
+    else html += `<div class="acc">Dile: “Es un 10, pero…” ${view.card.r === 10 ? "y algo que no le quite nada" : "y algo que lo deje en " + view.card.r}</div>`;
+    if (view.wrong.length) html += `<p style="text-align:center">❌ Ya dijo: ${view.wrong.join(", ")}</p>`;
+  }
+  if (view.revealed && (mine || isHost)) html += `<button data-do="next">➡️ Siguiente turno</button>`;
+  else if (isHost) html += `<button class="sec" data-do="next" data-ask="1">Saltar turno</button>`;
+  html += `</div><div class="card"><b>Jugadores</b>${view.players.map(p =>
+    `<p>${p.id === view.turn.id ? "👉" : "•"} ${esc(p.name)}${p.id === view.you ? " (tú)" : ""} <small>· ${p.hits} acierto${p.hits === 1 ? "" : "s"}</small></p>`).join("")}</div>
+    <button class="sec" id="leave">Salir</button>`;
+  app.innerHTML = html;
+
+  $("#share").onclick = () => {
+    const url = location.origin + location.pathname + "?sala=" + code;
+    navigator.clipboard?.writeText(url).then(() => $("#share").textContent = "¡Copiado!", () => prompt("Copia el link", url));
+  };
+  app.querySelectorAll("[data-do]").forEach(b => b.onclick = () =>
+    (!b.dataset.ask || confirm("¿Saltar este turno?")) && send({ type: b.dataset.do }));
+  app.querySelectorAll("[data-n]").forEach(b => b.onclick = () => send({ type: "guess", n: +b.dataset.n }));
+  $("#leave").onclick = leave;
+}
+function leave() { save("es10-session", null); location.href = location.pathname; }
+function renderWaiting() {
+  app.innerHTML = `<p>${esc(status)}</p><button class="sec" id="leave">Salir</button>`;
+  $("#leave").onclick = leave;
+}
+function renderForm() {
+  const sala = new URLSearchParams(location.search).get("sala") || "";
+  app.innerHTML = `<div class="card"><input id="name" maxlength="20" placeholder="Tu nombre" value="${esc(me.name)}">
+    <button id="create">🎉 Crear sala</button></div>
+    <div class="card"><input id="code" maxlength="4" placeholder="Código de sala" value="${esc(sala)}">
+    <button class="sec" id="join">Entrar a una sala</button></div>`;
+  const ready = () => {
+    me.name = $("#name").value.trim();
+    if (!me.name) { alert("Escribe tu nombre"); return false; }
+    save("aq-me", me);
+    return true;
+  };
+  $("#create").onclick = () => ready() && host(Math.random().toString(36).slice(2, 6).toUpperCase());
+  $("#join").onclick = () => { const c = $("#code").value.trim().toUpperCase(); if (c.length === 4 && ready()) join(c); };
+}
+
+save("aq-me", me);
+const session = load("es10-session");
+const wanted = new URLSearchParams(location.search).get("sala")?.toUpperCase();
+if (session && me.name && (!wanted || wanted === session.code)) (session.isHost ? host : join)(session.code);
+else render();
+</script>
+<script data-goatcounter-settings='{"path":"/adivinaquien/es-un-10"}' data-goatcounter="https://adivinaquien.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
