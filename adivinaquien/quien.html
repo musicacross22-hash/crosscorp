@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adivina Quién Soy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--yellow:#ffd43b;--pink:#ff5fa2;--ink:#1d1140;--glass:rgba(255,255,255,.08);--line:rgba(255,255,255,.14)}
+  html{background:#170d36}
+  body{margin:0;min-height:100vh;font-family:Nunito,system-ui,sans-serif;color:#fff}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 10% 0,#7b2ff7aa,transparent 45%),radial-gradient(circle at 100% 30%,#ff5fa266,transparent 45%),radial-gradient(circle at 30% 100%,#1fb6ff55,transparent 50%)}
+  main{max-width:440px;margin:auto;padding:20px 16px}
+  header{text-align:center;margin-bottom:18px}
+  .logo{font-size:52px;display:inline-block;animation:wiggle 3s ease-in-out infinite}
+  h1{font-family:Fredoka,system-ui,sans-serif;font-size:38px;line-height:1.05;margin:4px 0;color:var(--yellow);text-shadow:0 4px 0 #b4471f,0 8px 24px #0008}
+  header p{margin:10px 0 0;opacity:.8;font-weight:700}
+  input,button{box-sizing:border-box;width:100%;padding:14px;margin:6px 0;border-radius:16px;font:700 16px Nunito,system-ui,sans-serif}
+  input{border:2px solid var(--line);background:#0d0724aa;color:#fff;text-align:center}
+  input:focus{outline:none;border-color:var(--yellow)}
+  button{border:0;cursor:pointer;background:linear-gradient(180deg,#ffe16b,#ffbe1f);color:var(--ink);font-weight:900;box-shadow:0 5px 0 #b97a00;transition:transform .08s,box-shadow .08s}
+  button:active{transform:translateY(4px);box-shadow:0 1px 0 #b97a00}
+  button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  button.sec{background:#43317e;color:#fff;box-shadow:0 5px 0 #271a52}
+  .card{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:16px;margin:14px 0;backdrop-filter:blur(8px);box-shadow:0 10px 30px #0005}
+  .steps{padding-left:0;list-style:none;counter-reset:s;margin:0}
+  .steps li{counter-increment:s;display:flex;gap:10px;align-items:center;margin:8px 0;font-weight:700}
+  .steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--pink);font-weight:900}
+  .room{text-align:center;border:2px dashed var(--yellow)}
+  .code{font:700 46px Fredoka,monospace;letter-spacing:10px;color:var(--yellow)}
+  .top{display:flex;align-items:center;gap:10px;font-weight:900}
+  .av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 20px Fredoka,sans-serif;background:hsl(var(--h),75%,55%);border:3px solid #fff8}
+  .who{flex:1;overflow-wrap:anywhere}
+  .card.me{border:2px solid var(--yellow)}
+  .card.won{background:linear-gradient(135deg,#ffd43b33,#ff5fa222)}
+  .char{font:700 30px Fredoka,system-ui,sans-serif;text-align:center;margin:12px 0 4px;padding:12px;border-radius:16px;background:#0d072488;overflow-wrap:anywhere}
+  small{opacity:.75}
+  .emote{font-size:40px;line-height:40px;animation:pop .3s}
+  .emotes{display:flex;gap:8px;margin-top:10px}
+  .emotes button{background:#43317e;box-shadow:0 4px 0 #271a52;font-size:26px;padding:8px;margin:0}
+  .podium h2{font:700 20px Fredoka,sans-serif;text-align:center;margin:18px 0 10px;color:var(--yellow)}
+  .place{font-weight:900;font-size:18px}
+  #notes{max-width:440px;margin:auto;padding:0 16px 30px;box-sizing:border-box}
+  #notes textarea{box-sizing:border-box;width:100%;min-height:200px;padding:14px;border:0;border-radius:6px 6px 22px 22px;border-top:12px solid #ffbe1f;color:#33260a;font:700 16px/28px Nunito,system-ui,sans-serif;resize:vertical;background:repeating-linear-gradient(#fff6b8 0 27px,#e8d77a 27px 28px);background-attachment:local}
+  main,#notes{position:relative;z-index:1}
+  .float{position:fixed;bottom:-60px;font-size:36px;opacity:.35;pointer-events:none;animation:up linear infinite}
+  @keyframes up{to{transform:translateY(-115vh) rotate(360deg)}}
+  @keyframes wiggle{50%{transform:rotate(12deg) scale(1.08)}}
+  @keyframes pop{from{transform:scale(0)}}
+  @media(min-width:1000px){
+    #notes{position:fixed;right:20px;top:90px;width:250px;padding:0}#notes textarea{min-height:55vh}
+    .podium{position:fixed;left:20px;top:90px;width:250px;max-height:80vh;overflow:auto}
+  }
+  @media(prefers-reduced-motion:reduce){.float{display:none}.logo,.emote{animation:none}}
+  button.play{font:700 34px Fredoka,system-ui,sans-serif;letter-spacing:5px;padding:26px;border-radius:24px;box-shadow:0 7px 0 #b97a00,0 0 45px #ffd43b88;animation:glow 2s ease-in-out infinite}
+  .rules{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:18px;margin:22px 0;backdrop-filter:blur(8px);box-shadow:0 10px 30px #0005}
+  .rules h2{font:700 22px Fredoka,sans-serif;color:var(--yellow);margin:0 0 10px;text-align:center}
+  body.home #notes{display:none}
+  @keyframes glow{50%{filter:brightness(1.1);box-shadow:0 7px 0 #b97a00,0 0 70px #ff5fa2aa}}
+  @media(min-width:1000px){
+    body.home .rules{position:fixed;left:40px;top:40%;width:260px;margin:0}
+    body.home main{padding-top:18vh}
+  }
+  @media(prefers-reduced-motion:reduce){button.play{animation:none}}
+  .mode{background:#43317e;color:#fff;box-shadow:0 5px 0 #271a52;text-align:left;border:3px solid transparent}
+  .mode small{display:block;font-weight:700;margin-top:4px}
+  .mode.on{border-color:var(--yellow)}
+  .chat{border:2px solid var(--pink)}
+  .msgs{max-height:220px;overflow:auto;margin:10px 0}
+  .msg{background:#0d072488;border-radius:14px;padding:8px 12px;margin:6px 0;overflow-wrap:anywhere}
+  .msg.q{background:var(--yellow);color:var(--ink);font-weight:900}
+  .row{display:flex;gap:8px}
+  .row button{margin:6px 0}
+</style>
+<style>.back{display:inline-block;color:#fff;font-weight:900;text-decoration:none;opacity:.8;padding:6px 0}</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./">← Juegos</a>
+  <header><span class="logo">🍌</span><h1>Adivina Quién Soy</h1><p>Todos saben quién eres… menos tú</p></header>
+  <div id="app"></div>
+</main>
+<aside id="notes">
+  <div class="card">📝 <b>Mis notas</b> <small>(solo las ves tú)</small></div>
+  <textarea id="pad" placeholder="¿Soy real? No&#10;¿Soy de una película? Sí"></textarea>
+  <button class="sec" id="clear">Borrar notas</button>
+</aside>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+const PREFIX = "adivinaquien-cc-";
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const load = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+const me = load("aq-me") || { id: Math.random().toString(36).slice(2) + Date.now().toString(36), name: "" };
+let chatDraft = "", newMode = "live";
+let isHost = false, code = "", peer, hostConn, view = null, draft = "", status = "";
+let game = null;               // solo lo tiene el anfitrión
+const conns = new Map();       // id jugador -> conexión
+
+/* ---------- Emotes ---------- */
+const EMOTES = ["😂", "😭", "😢", "😐"];
+const active = {}, timers = {};
+const paint = () => document.querySelectorAll(".emote").forEach(el => el.textContent = active[el.dataset.id] || "");
+function showEmote(pub, e) {
+  active[pub] = e;
+  paint();
+  clearTimeout(timers[pub]);
+  timers[pub] = setTimeout(() => { delete active[pub]; paint(); }, 3000);
+}
+
+/* ---------- Celebración ---------- */
+let guessedBefore = null;
+function celebrate() {
+  const now = view.players.filter(p => p.guessed).map(p => p.id);
+  if (guessedBefore && now.some(id => !guessedBefore.includes(id))) burst();
+  guessedBefore = now;
+}
+function burst() {
+  for (let i = 0; i < 90; i++) {
+    const el = document.createElement("span");
+    el.setAttribute("aria-hidden", "true");
+    const banana = i % 4 === 0;
+    el.textContent = banana ? "🍌" : "";
+    el.style.cssText = "position:fixed;left:50%;top:45%;z-index:9;pointer-events:none;" + (banana
+      ? "font-size:34px"
+      : "width:8px;height:14px;background:hsl(" + Math.random() * 360 + ",90%,60%)");
+    document.body.append(el);
+    const x = (Math.random() - 0.5) * innerWidth * 1.2, y = (Math.random() - 0.7) * innerHeight;
+    el.animate([
+      { transform: "translate(0,0) rotate(0)", opacity: 1 },
+      { transform: `translate(${x}px,${y}px) rotate(${Math.random() * 720}deg)`, opacity: 1, offset: 0.4 },
+      { transform: `translate(${x * 1.2}px,${y + innerHeight}px) rotate(${Math.random() * 1440}deg)`, opacity: 0 }
+    ], { duration: 1800 + Math.random() * 1200, easing: "ease-out", fill: "forwards" }).onfinish = () => el.remove();
+  }
+}
+
+/* ---------- Turnos y chat ---------- */
+const inRound = p => p.target && !p.guessed;
+function chatView() {
+  const t = game.players.find(p => p.id === game.turn);
+  return {
+    turn: t?.pub || null,
+    turnName: t?.name || "",
+    ready: game.players.filter(p => p.target).every(p => p.char),
+    chat: (game.chat || []).map(m => {
+      const a = game.players.find(p => p.id === m.id);
+      return { name: a?.name || "", text: m.text, q: m.q };
+    })
+  };
+}
+function nextTurn() {
+  const list = game.players;
+  const from = list.findIndex(p => p.id === game.turn);
+  game.turn = null;
+  game.chat = [];
+  for (let i = 1; i <= list.length; i++) {
+    const p = list[(from + i) % list.length];
+    if (inRound(p)) { game.turn = p.id; break; }
+  }
+}
+function chatAction(p, msg) {
+  if (game.mode !== "chat" || !game.started || !p.target || !chatView().ready) return;
+  const asker = p.id === game.turn;
+  if (msg.type === "endturn") { if (asker) nextTurn(); return; }
+  const text = String(msg.text || "").trim().slice(0, 120);
+  if (!text || (!asker && !game.chat.length)) return;   // primero pregunta quien tiene el turno
+  if (asker && game.chat.some(m => m.q)) return;        // una sola pregunta por turno
+  game.chat.push({ id: p.id, text, q: asker });
+  if (game.chat.length > 40) game.chat.splice(1, 1);
+}
+
+/* ---------- Anfitrión ---------- */
+function viewFor(id) {
+  const mine = game.players.find(p => p.id === id);
+  const target = game.players.find(p => p.id === mine?.target);
+  game.players.forEach(p => p.pub ||= Math.random().toString(36).slice(2, 10));
+  const playing = !!mine?.target;   // quien entra a mitad de ronda no ve personajes
+  return {
+    you: mine?.pub,
+    mode: game.mode || "live",
+    ...chatView(),
+    started: game.started,
+    target: target ? { name: target.name, done: !!target.char } : null,
+    players: game.players.map(p => ({
+      id: p.pub, name: p.name, guessed: p.guessed, place: p.place,
+      // tu propio personaje nunca se envía hasta que adivinas
+      char: playing && (p.id !== id || p.guessed) ? p.char : null,
+      hasChar: !!p.char
+    }))
+  };
+}
+
+function broadcast() {
+  save("aq-game-" + code, game);
+  conns.forEach((c, id) => c.open && c.send(viewFor(id)));
+  view = viewFor(me.id);
+  render();
+}
+
+function action(id, msg) {
+  const p = game.players.find(x => x.id === id);
+  if (!p) return;
+  if (msg.type === "emote") {
+    if (!EMOTES.includes(msg.e)) return;
+    conns.forEach(c => c.open && c.send({ type: "emote", from: p.pub, e: msg.e }));
+    return showEmote(p.pub, msg.e);
+  }
+  if (msg.type === "char" && game.started) {
+    const t = game.players.find(x => x.id === p.target);
+    const text = String(msg.text || "").trim().slice(0, 40);
+    if (t && !t.char && text) t.char = text;
+  }
+  if (msg.type === "say" || msg.type === "endturn") chatAction(p, msg);
+  broadcast();
+}
+
+// Solo se llama desde la pantalla del anfitrión, nunca por la red
+function reveal(pub) {
+  const p = game.players.find(x => x.pub === pub);
+  if (!isHost || !p?.char) return;
+  if (p.guessed) return;
+  p.place = Math.max(0, ...game.players.map(x => x.place || 0)) + 1;
+  p.guessed = true;
+  if (game.turn === p.id) nextTurn();
+  broadcast();
+}
+
+function newRound() {
+  if (game.players.length < 2) return alert("Se necesitan al menos 2 jugadores");
+  const order = [...game.players].sort(() => Math.random() - 0.5);
+  order.forEach((p, i) => {
+    p.target = order[(i + 1) % order.length].id;   // nadie se toca a sí mismo
+    p.char = "";
+    p.guessed = false;
+    p.place = 0;
+  });
+  game.started = true;
+  game.turn = order[Math.floor(Math.random() * order.length)].id;
+  game.chat = [];
+  draft = chatDraft = "";
+  broadcast();
+}
+
+function host(roomCode, mode) {
+  isHost = true;
+  code = roomCode;
+  game = load("aq-game-" + code) || { started: false, players: [] };
+  let mine = game.players.find(p => p.id === me.id);
+  if (!mine) game.players.push(mine = { id: me.id, char: "", guessed: false });
+  mine.name = me.name;
+  if (mode) game.mode = mode;
+  status = "Creando sala…";
+  render();
+
+  peer = new Peer(PREFIX + code);
+  peer.on("open", () => { status = ""; save("aq-session", { code, isHost: true }); broadcast(); });
+  peer.on("error", e => {
+    if (e.type === "unavailable-id") {           // pasa al recargar: reintentar
+      status = "Recuperando la sala…"; render();
+      peer.destroy();
+      setTimeout(() => host(code), 3000);
+    } else { status = "Error de conexión: " + e.type; render(); }
+  });
+  peer.on("disconnected", () => !peer.destroyed && peer.reconnect());
+  peer.on("connection", c => {
+    let pid = null;
+    c.on("data", msg => {
+      if (msg.type === "join") {
+        if (String(msg.id) === me.id) return c.close();
+        pid = String(msg.id);
+        const name = String(msg.name || "").trim().slice(0, 20) || "Sin nombre";
+        let p = game.players.find(x => x.id === pid);
+        if (!p) game.players.push(p = { id: pid, char: "", guessed: false });
+        p.name = name;
+        conns.set(pid, c);
+        broadcast();
+      } else if (pid) action(pid, msg);
+    });
+  });
+}
+
+/* ---------- Invitado ---------- */
+function join(roomCode) {
+  isHost = false;
+  code = roomCode;
+  status = "Conectando…";
+  render();
+  if (peer) peer.destroy();
+  const current = peer = new Peer();
+  const retry = () => {
+    if (current !== peer) return;
+    status = "Sin conexión con el anfitrión, reintentando…";
+    render();
+    setTimeout(() => current === peer && join(code), 3000);
+  };
+  current.on("open", () => {
+    hostConn = current.connect(PREFIX + code, { reliable: true });
+    hostConn.on("open", () => {
+      save("aq-session", { code, isHost: false });
+      hostConn.send({ type: "join", id: me.id, name: me.name });
+    });
+    hostConn.on("data", v => {
+      if (v.type === "emote") return showEmote(v.from, v.e);
+      view = v; status = ""; render();
+    });
+    hostConn.on("close", retry);
+  });
+  current.on("error", retry);
+}
+
+const send = msg => isHost ? action(me.id, msg) : hostConn?.open && hostConn.send(msg);
+
+/* ---------- Pantallas ---------- */
+function render() {
+  const typing = document.activeElement?.id;
+  if (!view) return code ? renderWaiting() : renderHome();
+  celebrate();
+  document.body.classList.remove("home");
+
+  let html = `<div class="card room"><small>Código de sala</small><div class="code">${esc(code)}</div>
+    <button class="sec" id="share">Copiar link</button></div>`;
+  if (status) html += `<p>${esc(status)}</p>`;
+
+  if (view.started && view.target && !view.target.done) {
+    html += `<div class="card">Ponle un personaje a <b>${esc(view.target.name)}</b>
+      <input id="char" maxlength="40" placeholder="Ej: Shrek" value="${esc(draft)}">
+      <button id="sendChar">Enviar</button></div>`;
+  }
+
+  if (view.mode === "live") {
+    html += `<div class="card">🎙️ <b>Modo en persona o con voz</b><br><small>Recomendamos usar Discord o jugar con quienes estén contigo.</small></div>`;
+  } else if (view.started && view.turn) {
+    const myTurn = view.turn === view.you;
+    const playing = view.players.some(p => p.id === view.you && !p.guessed) || !!view.target;
+    const canWrite = view.ready && playing && (myTurn ? !view.chat.length : view.chat.length);
+    const hint = !view.ready ? "Esperando que todos tengan personaje…"
+      : myTurn ? (view.chat.length ? "Ya hiciste tu pregunta. Toca Terminar turno." : "Tienes 1 sola pregunta") : view.chat.length ? "Responde" : `Esperando la pregunta de ${view.turnName}…`;
+    html += `<div class="card chat"><b>💬 ${myTurn ? "¡Es tu turno, pregunta!" : "Turno de " + esc(view.turnName)}</b>
+      <div class="msgs">${view.chat.map(m => `<div class="msg${m.q ? " q" : ""}"><small>${esc(m.name)}</small><br>${esc(m.text)}</div>`).join("")}</div>
+      <small>${esc(hint)}</small>
+      ${canWrite ? `${myTurn ? "" : `<div class="row"><button data-say="Sí">Sí</button><button data-say="No">No</button></div>`}
+        <input id="msg" maxlength="120" placeholder="${myTurn ? "¿Soy…?" : "Tu respuesta"}" value="${esc(chatDraft)}">
+        <button id="sendMsg">Enviar</button>` : ""}
+      ${myTurn && view.ready ? `<button class="sec" id="endTurn">Terminar turno</button>` : ""}
+      ${isHost && !myTurn ? `<button class="sec" id="skip">Saltar turno</button>` : ""}</div>`;
+  }
+
+  const card = p => {
+    const isMe = p.id === view.you;
+    let char = "⏳ esperando personaje";
+    if (!view.started) char = "En la sala";
+    else if (p.hasChar) char = p.char === null ? "❓❓❓" : p.char;
+    const hue = [...p.name].reduce((h, c) => (h * 31 + c.codePointAt(0)) % 360, 7);
+    return `<div class="card${isMe ? " me" : ""}${p.guessed ? " won" : ""}"><div class="top"><span class="av" style="--h:${hue}">${esc([...p.name][0]?.toUpperCase() || "?")}</span><span class="who">${esc(p.name)}${isMe ? " (tú)" : ""}${p.guessed ? " ✅" : ""}</span><span class="emote" data-id="${esc(p.id)}">${active[p.id] || ""}</span></div>
+      <div class="char">${esc(char)}</div>
+      ${isHost && p.hasChar && !p.guessed ? `<button class="sec reveal" data-id="${esc(p.id)}">Revelar</button>` : ""}
+      ${isMe ? `<div class="emotes">${EMOTES.map(e => `<button data-emote="${e}">${e}</button>`).join("")}</div>` : ""}</div>`;
+  };
+  view.players.filter(p => !p.guessed).forEach(p => html += card(p));
+  const done = view.players.filter(p => p.guessed).sort((a, b) => a.place - b.place);
+  if (done.length) {
+    html += `<section class="podium"><h2>🏆 Aquí los wekitos que adivinaron</h2>`;
+    done.forEach((p, i) => html += `<div class="place">${["🥇", "🥈", "🥉"][i] || "🎖️"} ${i + 1}° lugar</div>` + card(p));
+    html += `</section>`;
+  }
+
+  if (isHost) html += `<button id="round">${view.started ? "Nueva ronda" : "Empezar juego"}</button>`;
+  else if (!view.started) html += `<p>Esperando que el anfitrión empiece…</p>`;
+  html += `<button class="sec" id="leave">Salir</button>`;
+  app.innerHTML = html;
+
+  $("#share").onclick = () => {
+    const url = location.origin + location.pathname + "?sala=" + code;
+    navigator.clipboard?.writeText(url).then(() => $("#share").textContent = "¡Copiado!", () => prompt("Copia el link", url));
+  };
+  const input = $("#char");
+  if (input) {
+    input.oninput = () => draft = input.value;
+    if (typing === "char") input.focus();
+    $("#sendChar").onclick = () => { if (!draft.trim()) return; const text = draft; draft = ""; send({ type: "char", text }); };
+  }
+  const msg = $("#msg");
+  if (msg) {
+    const sendMsg = () => { if (!chatDraft.trim()) return; const text = chatDraft; chatDraft = ""; msg.value = ""; send({ type: "say", text }); };
+    msg.oninput = () => chatDraft = msg.value;
+    msg.onkeydown = e => { if (e.key === "Enter") sendMsg(); };
+    if (typing === "msg") { msg.focus(); msg.setSelectionRange(msg.value.length, msg.value.length); }
+    $("#sendMsg").onclick = sendMsg;
+  }
+  app.querySelectorAll("[data-say]").forEach(b => b.onclick = () => send({ type: "say", text: b.dataset.say }));
+  const end = $("#endTurn");
+  if (end) end.onclick = () => send({ type: "endturn" });
+  const skip = $("#skip");
+  if (skip) skip.onclick = () => { if (confirm("¿Saltar este turno?")) { nextTurn(); broadcast(); } };
+  const list = app.querySelector?.(".msgs");
+  if (list) list.scrollTop = list.scrollHeight;
+  app.querySelectorAll("[data-emote]").forEach(b => b.onclick = () => send({ type: "emote", e: b.dataset.emote }));
+  app.querySelectorAll(".reveal").forEach(b => b.onclick = () =>
+    confirm("¿Revelar este personaje a su dueño?") && reveal(b.dataset.id));
+  const r = $("#round");
+  if (r) r.onclick = () => (!view.started || confirm("¿Empezar otra ronda?")) && newRound();
+  $("#leave").onclick = leave;
+}
+
+function leave() {
+  save("aq-session", null);
+  location.href = location.pathname;
+}
+
+function renderWaiting() {
+  document.body.classList.remove("home");
+  app.innerHTML = `<p>${esc(status)}</p><button class="sec" id="leave">Salir</button>`;
+  $("#leave").onclick = leave;
+}
+
+function renderHome() {
+  document.body.classList.add("home");
+  app.innerHTML = `<button class="play" id="play">JUGAR</button>
+    <aside class="rules"><h2>📜 Reglas</h2><ol class="steps">
+      <li>Solo preguntas que se respondan con sí o no.</li>
+      <li>Solo 1 pregunta por persona en cada turno.</li>
+      <li>No hay más reglas.</li>
+    </ol></aside>`;
+  $("#play").onclick = renderForm;
+}
+
+function renderForm() {
+  document.body.classList.remove("home");
+  const sala = new URLSearchParams(location.search).get("sala") || "";
+  app.innerHTML = `<div class="card"><input id="name" maxlength="20" placeholder="Tu nombre" value="${esc(me.name)}">
+    <button class="mode" data-mode="live">🎙️ En persona o con voz<small>Sin chat. Usen Discord o junten a la gente que esté contigo.</small></button>
+    <button class="mode" data-mode="chat">💬 A distancia con chat<small>Por turnos, preguntas y respuestas escritas.</small></button>
+    <button id="create">🎉 Crear sala privada</button></div>
+    <div class="card"><input id="code" maxlength="4" placeholder="Código de sala" value="${esc(sala)}">
+    <button class="sec" id="join">Entrar a una sala</button></div>`;
+  const modes = app.querySelectorAll(".mode");
+  const pick = () => modes.forEach(b => b.classList.toggle("on", b.dataset.mode === newMode));
+  modes.forEach(b => b.onclick = () => { newMode = b.dataset.mode; pick(); });
+  pick();
+  const ready = () => {
+    me.name = $("#name").value.trim();
+    if (!me.name) { alert("Escribe tu nombre"); return false; }
+    save("aq-me", me);
+    return true;
+  };
+  $("#create").onclick = () => ready() && host(Math.random().toString(36).slice(2, 6).toUpperCase(), newMode);
+  $("#join").onclick = () => {
+    const c = $("#code").value.trim().toUpperCase();
+    if (c.length === 4 && ready()) join(c);
+  };
+}
+
+const pad = $("#pad");
+pad.value = load("aq-notes") || "";
+pad.oninput = () => save("aq-notes", pad.value);
+$("#clear").onclick = () => { if (confirm("¿Borrar tus notas?")) { pad.value = ""; save("aq-notes", ""); } };
+
+Array(10).fill("🍌").forEach((emoji, i) => {
+  const f = document.createElement("span");
+  f.className = "float";
+  f.textContent = emoji;
+  f.setAttribute("aria-hidden", "true");
+  f.style.left = (i * 10 + 2) + "vw";
+  f.style.animationDuration = (12 + Math.random() * 10) + "s";
+  f.style.animationDelay = -Math.random() * 20 + "s";
+  document.body.prepend(f);
+});
+
+save("aq-me", me);
+const session = load("aq-session");
+const wanted = new URLSearchParams(location.search).get("sala")?.toUpperCase();
+if (session && me.name && (!wanted || wanted === session.code)) (session.isHost ? host : join)(session.code);
+else render();
+</script>
+<script data-goatcounter-settings='{"path":"/adivinaquien/quien"}' data-goatcounter="https://adivinaquien.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La Pirámide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--yellow:#ffd43b;--pink:#ff5fa2;--ink:#1d1140;--glass:rgba(255,255,255,.08);--line:rgba(255,255,255,.14)}
+  html{background:#170d36}
+  body{margin:0;min-height:100vh;font-family:Nunito,system-ui,sans-serif;color:#fff}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 10% 0,#7b2ff7aa,transparent 45%),radial-gradient(circle at 100% 30%,#ff5fa266,transparent 45%),radial-gradient(circle at 30% 100%,#1fb6ff55,transparent 50%)}
+  main{max-width:440px;margin:auto;padding:20px 16px}
+  header{text-align:center;margin-bottom:18px}
+  .logo{font-size:52px;display:inline-block;animation:wiggle 3s ease-in-out infinite}
+  h1{font-family:Fredoka,system-ui,sans-serif;font-size:38px;line-height:1.05;margin:4px 0;color:var(--yellow);text-shadow:0 4px 0 #b4471f,0 8px 24px #0008}
+  header p{margin:10px 0 0;opacity:.8;font-weight:700}
+  input,button{box-sizing:border-box;width:100%;padding:14px;margin:6px 0;border-radius:16px;font:700 16px Nunito,system-ui,sans-serif}
+  input{border:2px solid var(--line);background:#0d0724aa;color:#fff;text-align:center}
+  input:focus{outline:none;border-color:var(--yellow)}
+  button{border:0;cursor:pointer;background:linear-gradient(180deg,#ffe16b,#ffbe1f);color:var(--ink);font-weight:900;box-shadow:0 5px 0 #b97a00;transition:transform .08s,box-shadow .08s}
+  button:active{transform:translateY(4px);box-shadow:0 1px 0 #b97a00}
+  button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  button.sec{background:#43317e;color:#fff;box-shadow:0 5px 0 #271a52}
+  .card{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:16px;margin:14px 0;backdrop-filter:blur(8px);box-shadow:0 10px 30px #0005}
+  .steps{padding-left:0;list-style:none;counter-reset:s;margin:0}
+  .steps li{counter-increment:s;display:flex;gap:10px;align-items:center;margin:8px 0;font-weight:700}
+  .steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--pink);font-weight:900}
+  .room{text-align:center;border:2px dashed var(--yellow)}
+  .code{font:700 46px Fredoka,monospace;letter-spacing:10px;color:var(--yellow)}
+  .top{display:flex;align-items:center;gap:10px;font-weight:900}
+  .av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 20px Fredoka,sans-serif;background:hsl(var(--h),75%,55%);border:3px solid #fff8}
+  .who{flex:1;overflow-wrap:anywhere}
+  .card.me{border:2px solid var(--yellow)}
+  .card.won{background:linear-gradient(135deg,#ffd43b33,#ff5fa222)}
+  .char{font:700 30px Fredoka,system-ui,sans-serif;text-align:center;margin:12px 0 4px;padding:12px;border-radius:16px;background:#0d072488;overflow-wrap:anywhere}
+  small{opacity:.75}
+  .emote{font-size:40px;line-height:40px;animation:pop .3s}
+  .emotes{display:flex;gap:8px;margin-top:10px}
+  .emotes button{background:#43317e;box-shadow:0 4px 0 #271a52;font-size:26px;padding:8px;margin:0}
+  .podium h2{font:700 20px Fredoka,sans-serif;text-align:center;margin:18px 0 10px;color:var(--yellow)}
+  .place{font-weight:900;font-size:18px}
+  #notes{max-width:440px;margin:auto;padding:0 16px 30px;box-sizing:border-box}
+  #notes textarea{box-sizing:border-box;width:100%;min-height:200px;padding:14px;border:0;border-radius:6px 6px 22px 22px;border-top:12px solid #ffbe1f;color:#33260a;font:700 16px/28px Nunito,system-ui,sans-serif;resize:vertical;background:repeating-linear-gradient(#fff6b8 0 27px,#e8d77a 27px 28px);background-attachment:local}
+  main,#notes{position:relative;z-index:1}
+  .float{position:fixed;bottom:-60px;font-size:36px;opacity:.35;pointer-events:none;animation:up linear infinite}
+  @keyframes up{to{transform:translateY(-115vh) rotate(360deg)}}
+  @keyframes wiggle{50%{transform:rotate(12deg) scale(1.08)}}
+  @keyframes pop{from{transform:scale(0)}}
+  @media(min-width:1000px){
+    #notes{position:fixed;right:20px;top:90px;width:250px;padding:0}#notes textarea{min-height:55vh}
+    .podium{position:fixed;left:20px;top:90px;width:250px;max-height:80vh;overflow:auto}
+  }
+  @media(prefers-reduced-motion:reduce){.float{display:none}.logo,.emote{animation:none}}
+  button.play{font:700 34px Fredoka,system-ui,sans-serif;letter-spacing:5px;padding:26px;border-radius:24px;box-shadow:0 7px 0 #b97a00,0 0 45px #ffd43b88;animation:glow 2s ease-in-out infinite}
+  .rules{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:18px;margin:22px 0;backdrop-filter:blur(8px);box-shadow:0 10px 30px #0005}
+  .rules h2{font:700 22px Fredoka,sans-serif;color:var(--yellow);margin:0 0 10px;text-align:center}
+  body.home #notes{display:none}
+  @keyframes glow{50%{filter:brightness(1.1);box-shadow:0 7px 0 #b97a00,0 0 70px #ff5fa2aa}}
+  @media(min-width:1000px){
+    body.home .rules{position:fixed;left:40px;top:40%;width:260px;margin:0}
+    body.home main{padding-top:18vh}
+  }
+  @media(prefers-reduced-motion:reduce){button.play{animation:none}}
+  .mode{background:#43317e;color:#fff;box-shadow:0 5px 0 #271a52;text-align:left;border:3px solid transparent}
+  .mode small{display:block;font-weight:700;margin-top:4px}
+  .mode.on{border-color:var(--yellow)}
+  .chat{border:2px solid var(--pink)}
+  .msgs{max-height:220px;overflow:auto;margin:10px 0}
+  .msg{background:#0d072488;border-radius:14px;padding:8px 12px;margin:6px 0;overflow-wrap:anywhere}
+  .msg.q{background:var(--yellow);color:var(--ink);font-weight:900}
+  .row{display:flex;gap:8px}
+  .row button{margin:6px 0}
+</style>
+<style>.back{display:inline-block;color:#fff;font-weight:900;text-decoration:none;opacity:.8;padding:6px 0}</style>
+<style>
+  main{max-width:640px}
+  .pyr{overflow-x:auto;text-align:center;padding:4px 0}
+  .fila{display:flex;justify-content:center;gap:3px;margin:4px 0}
+  .c{flex:1 1 0;max-width:52px;min-width:0;aspect-ratio:5/7;border-radius:6px;background:#fff;color:#1d1140;display:flex;align-items:center;justify-content:center;font:900 clamp(10px,3.6vw,20px) Nunito,sans-serif;white-space:nowrap}
+  .c.red{color:#d6203f}
+  .c.back-card{background:repeating-linear-gradient(45deg,#ff5fa2 0 4px,#7b2ff7 4px 8px);border:1px solid #fff8}
+  .c.now{outline:3px solid var(--yellow);animation:pop .3s}
+  .hand{display:flex;gap:10px;justify-content:center;margin-top:10px}
+  .hand .c{flex:0 0 62px;font-size:24px}
+  .c.hit{outline:4px solid var(--yellow);box-shadow:0 0 24px var(--yellow);animation:latir .8s ease-in-out infinite}
+  .call{text-align:center;font:700 26px Fredoka,sans-serif;color:var(--yellow)}
+  .acc{text-align:center;font-weight:900;font-size:20px;margin:6px 0}
+  @keyframes latir{50%{transform:scale(1.12)}}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./">← Juegos</a>
+  <header><span class="logo">🔺</span><h1>La Pirámide</h1><p>Alcohólicos Aquí</p></header>
+  <div id="app"></div>
+</main>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+const PREFIX = "piramide-cc-";
+const LEVELS = { 4: "Fácil", 6: "Normal", 10: "Difícil" };
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const load = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+const me = load("aq-me") || { id: Math.random().toString(36).slice(2) + Date.now().toString(36), name: "" };
+let isHost = false, code = "", peer, view = null, status = "", rows = 4;
+let game = null;               // solo lo tiene el anfitrión
+const conns = new Map();
+
+/* ---------- Anfitrión ---------- */
+function deck(needed) {
+  const cards = [];
+  while (cards.length < needed)          // pirámides grandes usan más de un mazo
+    for (const s of "♠♥♦♣") for (const r of ["A","2","3","4","5","6","7","8","9","10","J","Q","K"]) cards.push({ r, s });
+  for (let i = cards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [cards[i], cards[j]] = [cards[j], cards[i]];
+  }
+  return cards;
+}
+function newRound() {
+  const total = game.rows * (game.rows + 1) / 2;
+  const cards = deck(total + game.players.length * 3);
+  game.players.forEach(p => p.hand = cards.splice(0, 3));
+  game.pyramid = cards.splice(0, total);
+  game.open = 0;
+  broadcast();
+}
+// Posición de la carta n: se destapa desde la fila de abajo, de izquierda a derecha
+function place(n) {
+  let row = 1, size = game.rows;
+  while (n >= size) { n -= size; row++; size--; }
+  return { row, col: n, action: n % 2 ? "regala" : "toma" };
+}
+function viewFor(id) {
+  const last = game.open ? game.pyramid[game.open - 1] : null;
+  return {
+    you: game.players.find(p => p.id === id)?.pub,
+    rows: game.rows,
+    started: !!game.pyramid,
+    open: game.open || 0,
+    cards: (game.pyramid || []).map((c, i) => i < game.open ? c : null),   // las tapadas nunca se envían
+    last: last && { ...last, ...place(game.open - 1) },
+    players: game.players.map(p => ({ id: p.pub, name: p.name, hand: p.hand || [] }))
+  };
+}
+function broadcast() {
+  save("pi-game-" + code, game);
+  conns.forEach((c, id) => c.open && c.send(viewFor(id)));
+  view = viewFor(me.id);
+  render();
+}
+function flip() {
+  if (!isHost || !game.pyramid || game.open >= game.pyramid.length) return;
+  game.open++;
+  broadcast();
+}
+function addPlayer(id, name) {
+  let p = game.players.find(x => x.id === id);
+  if (!p) {
+    game.players.push(p = { id, pub: Math.random().toString(36).slice(2, 10) });
+    if (game.pyramid) p.hand = deck(3).slice(0, 3);       // llegó tarde: recibe cartas igual
+  }
+  p.name = name;
+}
+function host(roomCode, level) {
+  isHost = true;
+  code = roomCode;
+  game = load("pi-game-" + code) || { players: [], rows: level || 4 };
+  addPlayer(me.id, me.name);
+  status = "Creando sala…";
+  render();
+  peer = new Peer(PREFIX + code);
+  peer.on("open", () => { status = ""; save("pi-session", { code, isHost: true }); broadcast(); });
+  peer.on("error", e => {
+    if (e.type === "unavailable-id") {
+      status = "Recuperando la sala…"; render();
+      peer.destroy();
+      setTimeout(() => host(code), 3000);
+    } else { status = "Error de conexión: " + e.type; render(); }
+  });
+  peer.on("disconnected", () => !peer.destroyed && peer.reconnect());
+  peer.on("connection", c => c.on("data", msg => {
+    const id = String(msg.id);
+    if (msg.type !== "join" || id === me.id) return;
+    addPlayer(id, String(msg.name || "").trim().slice(0, 20) || "Sin nombre");
+    conns.set(id, c);
+    broadcast();
+  }));
+}
+
+/* ---------- Invitado ---------- */
+function join(roomCode) {
+  isHost = false;
+  code = roomCode;
+  status = "Conectando…";
+  render();
+  if (peer) peer.destroy();
+  const current = peer = new Peer();
+  const retry = () => {
+    if (current !== peer) return;
+    status = "Sin conexión con el anfitrión, reintentando…";
+    render();
+    setTimeout(() => current === peer && join(code), 3000);
+  };
+  current.on("open", () => {
+    const c = current.connect(PREFIX + code, { reliable: true });
+    c.on("open", () => { save("pi-session", { code, isHost: false }); c.send({ type: "join", id: me.id, name: me.name }); });
+    c.on("data", v => { view = v; status = ""; render(); });
+    c.on("close", retry);
+  });
+  current.on("error", retry);
+}
+
+/* ---------- Pantallas ---------- */
+const face = (c, cls = "") => c
+  ? `<div class="c ${"♥♦".includes(c.s) ? "red" : ""} ${cls}">${c.r}${c.s}</div>`
+  : `<div class="c back-card ${cls}"></div>`;
+
+function render() {
+  if (!view) return code ? renderWaiting() : renderForm();
+  const last = view.last;
+  let html = `<div class="card room"><small>Código de sala · ${LEVELS[view.rows]}</small><div class="code">${esc(code)}</div>
+    <button class="sec" id="share">Copiar link</button></div>`;
+  if (status) html += `<p>${esc(status)}</p>`;
+
+  if (view.started) {
+    if (last) {
+      const hits = view.players.map(p => ({ p, n: p.hand.filter(c => c.r === last.r).length })).filter(h => h.n);
+      html += `<div class="card"><div class="call">${last.action === "toma" ? "🍺 TOMA" : "🎁 REGALA"} ${last.row}</div>
+        ${hits.map(h => `<div class="acc">👉 ${esc(h.p.name)} ${last.action} ${last.row * h.n}</div>`).join("") || `<div class="acc">Nadie tiene ${last.r} 😮‍💨</div>`}</div>`;
+    }
+    let start = 0;
+    const filas = [];
+    for (let row = 1; row <= view.rows; row++) {
+      const size = view.rows - row + 1;
+      filas.unshift(`<div class="fila">${view.cards.slice(start, start + size).map((c, i) => face(c, start + i === view.open - 1 ? "now" : "")).join("")}</div>`);
+      start += size;
+    }
+    html += `<div class="pyr">${filas.join("")}</div>`;
+    if (isHost && view.open < view.cards.length) html += `<button id="flip">Destapar carta</button>`;
+    else if (view.open >= view.cards.length) html += `<div class="call">🏁 ¡Se acabó la pirámide!</div>`;
+    else html += `<p style="text-align:center">El anfitrión destapa las cartas</p>`;
+  }
+
+  [...view.players].sort((a, b) => (b.id === view.you) - (a.id === view.you)).forEach(p => {
+    html += `<div class="card${p.id === view.you ? " me" : ""}"><b>${esc(p.name)}${p.id === view.you ? " (tú)" : ""}</b>
+      <div class="hand">${p.hand.map(c => face(c, last && c.r === last.r ? "hit" : "")).join("") || "<small>En la sala</small>"}</div></div>`;
+  });
+
+  if (isHost) html += `<button class="${view.started ? "sec" : ""}" id="round">${view.started ? "Nueva ronda" : "Empezar ronda"}</button>`;
+  else if (!view.started) html += `<p>Esperando que el anfitrión empiece…</p>`;
+  html += `<button class="sec" id="leave">Salir</button>`;
+  app.innerHTML = html;
+
+  $("#share").onclick = () => {
+    const url = location.origin + location.pathname + "?sala=" + code;
+    navigator.clipboard?.writeText(url).then(() => $("#share").textContent = "¡Copiado!", () => prompt("Copia el link", url));
+  };
+  if ($("#flip")) $("#flip").onclick = flip;
+  if ($("#round")) $("#round").onclick = () => (!view.started || confirm("¿Empezar otra ronda?")) && newRound();
+  $("#leave").onclick = leave;
+}
+function leave() { save("pi-session", null); location.href = location.pathname; }
+function renderWaiting() {
+  app.innerHTML = `<p>${esc(status)}</p><button class="sec" id="leave">Salir</button>`;
+  $("#leave").onclick = leave;
+}
+function renderForm() {
+  const sala = new URLSearchParams(location.search).get("sala") || "";
+  app.innerHTML = `<div class="card"><input id="name" maxlength="20" placeholder="Tu nombre" value="${esc(me.name)}">
+    ${Object.entries(LEVELS).map(([n, t]) => `<button class="mode" data-rows="${n}">${t}<small>${n} filas</small></button>`).join("")}
+    <button id="create">🎉 Crear sala</button></div>
+    <div class="card"><input id="code" maxlength="4" placeholder="Código de sala" value="${esc(sala)}">
+    <button class="sec" id="join">Entrar a una sala</button></div>`;
+  const modes = app.querySelectorAll(".mode");
+  const pick = () => modes.forEach(b => b.classList.toggle("on", +b.dataset.rows === rows));
+  modes.forEach(b => b.onclick = () => { rows = +b.dataset.rows; pick(); });
+  pick();
+  const ready = () => {
+    me.name = $("#name").value.trim();
+    if (!me.name) { alert("Escribe tu nombre"); return false; }
+    save("aq-me", me);
+    return true;
+  };
+  $("#create").onclick = () => ready() && host(Math.random().toString(36).slice(2, 6).toUpperCase(), rows);
+  $("#join").onclick = () => { const c = $("#code").value.trim().toUpperCase(); if (c.length === 4 && ready()) join(c); };
+}
+
+save("aq-me", me);
+const session = load("pi-session");
+const wanted = new URLSearchParams(location.search).get("sala")?.toUpperCase();
+if (session && me.name && (!wanted || wanted === session.code)) (session.isHost ? host : join)(session.code);
+else render();
+</script>
+<script data-goatcounter-settings='{"path":"/adivinaquien/piramide"}' data-goatcounter="https://adivinaquien.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
