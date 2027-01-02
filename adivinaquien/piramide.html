@@ -144,7 +144,8 @@ function newRound() {
 function place(n) {
   let row = 1, size = game.rows;
   while (n >= size) { n -= size; row++; size--; }
-  return { row, col: n, action: n % 2 ? "regala" : "toma" };
+  const seco = row === game.rows;        // la carta de la punta: siempre se toma al seco
+  return { row, col: n, seco, action: !seco && n % 2 ? "regala" : "toma" };
 }
 function viewFor(id) {
   const last = game.open ? game.pyramid[game.open - 1] : null;
@@ -251,8 +252,8 @@ function render() {
   if (view.started) {
     if (last) {
       const hits = view.players.map(p => ({ p, n: p.hand.filter(c => c.r === last.r).length })).filter(h => h.n);
-      html += `<div class="card"><div class="call">${last.action === "toma" ? "🍺 TOMA" : "🎁 REGALA"} ${last.row}</div>
-        ${hits.map(h => `<div class="acc">👉 ${esc(h.p.name)} ${last.action} ${last.row * h.n}</div>`).join("") || `<div class="acc">Nadie tiene ${last.r} 😮‍💨</div>`}</div>`;
+      html += `<div class="card"><div class="call">${last.seco ? "🔥 AL SECO 🔥" : (last.action === "toma" ? "🍺 TOMA" : "🎁 REGALA") + " " + last.row}</div>
+        ${hits.map(h => `<div class="acc">👉 ${esc(h.p.name)} ${last.action} ${last.seco ? "al seco" : last.row * h.n}</div>`).join("") || `<div class="acc">Nadie tiene ${last.r} 😮‍💨</div>`}</div>`;
     }
     let start = 0;
     const filas = [];
