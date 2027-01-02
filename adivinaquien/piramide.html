@@ -77,14 +77,24 @@
 <style>
   main{max-width:640px}
   .pyr{overflow-x:auto;text-align:center;padding:4px 0}
-  .fila{display:flex;justify-content:center;gap:3px;margin:4px 0}
-  .c{flex:1 1 0;max-width:52px;min-width:0;aspect-ratio:5/7;border-radius:6px;background:#fff;color:#1d1140;display:flex;align-items:center;justify-content:center;font:900 clamp(10px,3.6vw,20px) Nunito,sans-serif;white-space:nowrap}
+  .fila{display:flex;justify-content:center;gap:4px;margin:5px 0}
+  .c{position:relative;flex:none;aspect-ratio:5/7;container-type:inline-size;border-radius:7px;background:linear-gradient(160deg,#fff 60%,#e9e4f7);color:#1d1140;box-shadow:0 4px 8px #0007,inset 0 0 0 1px #0002;font-family:Fredoka,system-ui,sans-serif}
+  .pyr .c{width:min(56px,calc((100% - (var(--n) - 1) * 4px) / var(--n)))}
+  .c i{position:absolute;top:5cqw;left:8cqw;font-style:normal;font-weight:700;font-size:30cqw;line-height:1;text-align:center}
+  .c i small{display:block;opacity:1;color:inherit;font-size:22cqw}
+  .c b{position:absolute;inset:18cqw 0 0 12cqw;display:grid;place-items:center;font-size:66cqw;line-height:1;font-weight:400}
   .c.red{color:#d6203f}
-  .c.back-card{background:repeating-linear-gradient(45deg,#ff5fa2 0 4px,#7b2ff7 4px 8px);border:1px solid #fff8}
-  .c.now{outline:3px solid var(--yellow);animation:pop .3s}
-  .hand{display:flex;gap:10px;justify-content:center;margin-top:10px}
-  .hand .c{flex:0 0 62px;font-size:24px}
-  .c.hit{outline:4px solid var(--yellow);box-shadow:0 0 24px var(--yellow);animation:latir .8s ease-in-out infinite}
+  .c.back-card{background:repeating-linear-gradient(45deg,#ffffff1f 0 3px,transparent 3px 7px),repeating-linear-gradient(-45deg,#ffffff1f 0 3px,transparent 3px 7px),linear-gradient(160deg,#8b3dff,#ff5fa2);box-shadow:0 4px 8px #0007,inset 0 0 0 2px #ffd43b,inset 0 0 0 4px #4b1d8f}
+  .c.back-card::after{content:"★";position:absolute;inset:0;display:grid;place-items:center;color:#ffd43b;font-size:48cqw;text-shadow:0 1px 3px #0008}
+  .c.now{outline:3px solid var(--yellow);animation:voltear .45s}
+  .hand{display:flex;gap:10px;justify-content:center;margin-top:12px}
+  .hand .c{width:68px}
+  .hand .c:nth-child(1){transform:rotate(-6deg) translateY(4px)}
+  .hand .c:nth-child(3){transform:rotate(6deg) translateY(4px)}
+  .hand .c.hit{outline:4px solid var(--yellow);box-shadow:0 0 26px var(--yellow);animation:latir .8s ease-in-out infinite}
+  .levels{display:flex;gap:8px}
+  .levels .mode{text-align:center;font-size:15px;padding:10px 4px;margin:6px 0}
+  @keyframes voltear{from{transform:rotateY(90deg) scale(1.2)}}
   .call{text-align:center;font:700 26px Fredoka,sans-serif;color:var(--yellow)}
   .acc{text-align:center;font-weight:900;font-size:20px;margin:6px 0}
   @keyframes latir{50%{transform:scale(1.12)}}
@@ -99,7 +109,7 @@
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
 const PREFIX = "piramide-cc-";
-const LEVELS = { 4: "Fácil", 6: "Normal", 10: "Difícil" };
+const LEVELS = { 4: "Fácil", 6: "Normal", 8: "Difícil" };
 const $ = s => document.querySelector(s);
 const app = $("#app");
 const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
@@ -171,6 +181,7 @@ function host(roomCode, level) {
   isHost = true;
   code = roomCode;
   game = load("pi-game-" + code) || { players: [], rows: level || 4 };
+  if (!LEVELS[game.rows]) { game.rows = 8; delete game.pyramid; game.open = 0; }
   addPlayer(me.id, me.name);
   status = "Creando sala…";
   render();
@@ -191,6 +202,13 @@ function host(roomCode, level) {
     conns.set(id, c);
     broadcast();
   }));
+}
+
+function setLevel(n) {
+  if (!isHost || !LEVELS[n] || n === game.rows) return;
+  if (game.pyramid && !confirm(`¿Cambiar a ${LEVELS[n]}? Se reparte todo de nuevo`)) return;
+  game.rows = n;
+  game.pyramid ? newRound() : broadcast();
 }
 
 /* ---------- Invitado ---------- */
@@ -218,7 +236,7 @@ function join(roomCode) {
 
 /* ---------- Pantallas ---------- */
 const face = (c, cls = "") => c
-  ? `<div class="c ${"♥♦".includes(c.s) ? "red" : ""} ${cls}">${c.r}${c.s}</div>`
+  ? `<div class="c ${"♥♦".includes(c.s) ? "red" : ""} ${cls}" aria-label="${c.r}${c.s}"><i>${c.r}<small>${c.s}</small></i><b>${c.s}</b></div>`
   : `<div class="c back-card ${cls}"></div>`;
 
 function render() {
@@ -227,6 +245,8 @@ function render() {
   let html = `<div class="card room"><small>Código de sala · ${LEVELS[view.rows]}</small><div class="code">${esc(code)}</div>
     <button class="sec" id="share">Copiar link</button></div>`;
   if (status) html += `<p>${esc(status)}</p>`;
+  if (isHost) html += `<div class="card"><small>Cambiar modo (empieza de cero)</small><div class="levels">${Object.entries(LEVELS).map(([n, t]) =>
+    `<button class="mode${+n === view.rows ? " on" : ""}" data-level="${n}">${t}<small>${n} filas</small></button>`).join("")}</div></div>`;
 
   if (view.started) {
     if (last) {
@@ -241,7 +261,7 @@ function render() {
       filas.unshift(`<div class="fila">${view.cards.slice(start, start + size).map((c, i) => face(c, start + i === view.open - 1 ? "now" : "")).join("")}</div>`);
       start += size;
     }
-    html += `<div class="pyr">${filas.join("")}</div>`;
+    html += `<div class="pyr" style="--n:${view.rows}">${filas.join("")}</div>`;
     if (isHost && view.open < view.cards.length) html += `<button id="flip">Destapar carta</button>`;
     else if (view.open >= view.cards.length) html += `<div class="call">🏁 ¡Se acabó la pirámide!</div>`;
     else html += `<p style="text-align:center">El anfitrión destapa las cartas</p>`;
@@ -261,6 +281,7 @@ function render() {
     const url = location.origin + location.pathname + "?sala=" + code;
     navigator.clipboard?.writeText(url).then(() => $("#share").textContent = "¡Copiado!", () => prompt("Copia el link", url));
   };
+  app.querySelectorAll("[data-level]").forEach(b => b.onclick = () => setLevel(+b.dataset.level));
   if ($("#flip")) $("#flip").onclick = flip;
   if ($("#round")) $("#round").onclick = () => (!view.started || confirm("¿Empezar otra ronda?")) && newRound();
   $("#leave").onclick = leave;
